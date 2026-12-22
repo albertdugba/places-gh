@@ -1,0 +1,525 @@
+---
+// The hero's Ghana: a field of dots on a canvas. The dots gather into the
+// country, brighter where places are dense, then the map replays real API
+// queries: a pulse spreads from a city and the places it returns light up
+// nearest first. Data comes from scripts/generate-data.ts.
+import map from '../data/map.json';
+import queries from '../data/queries.json';
+
+const PAD = 12;
+const WIDTH = map.width + PAD * 2;
+const HEIGHT = map.height + PAD * 2;
+
+const data = {
+  width: map.width,
+  height: map.height,
+  country: map.country,
+  regions: map.regions.map((region) => region.d),
+  places: map.places,
+  settlements: map.settlements,
+  queries,
+};
+---
+
+
+<div class="live" data-live style={`aspect-ratio: ${WIDTH} / ${HEIGHT}`}>
+  <div class="tilt" data-tilt>
+    <canvas data-canvas aria-hidden="true"></canvas>
+    <div class="card" data-card aria-hidden="true">
+      <p class="req"><span>GET</span><code data-path></code></p>
+      <p class="res">
+        <span data-city></span>
+        <span><b data-count>0</b> results · <i data-ms></i></span>
+      </p>
+    </div>
+  </div>
+  <p class="sr-only">
+    A map of Ghana made of dots, brighter where there are more places, replaying API queries such as the
+    hospitals nearest Kumasi.
+  </p>
+  <script type="application/json" data-live-data set:html={JSON.stringify(data)} />
+</div>
+
+<script>
+  type Query = { city: string; path: string; at: number[]; radius: number; total: number; points: number[][] };
+
+  type Data = {
+    width: number;
+    height: number;
+    country: string;
+    regions: string[];
+    places: [number, number, number][];
+    settlements: [number, number][];
+    queries: Query[];
+  };
+
+  type Dot = { x: number; y: number; weight: number; startX: number; startY: number; delay: number; phase: number };
+
+  type Point = { x: number; y: number };
+
+  const PAD = 12;
+  const GRID = 6.2; // map units between dots, about 6 km
+  const INTRO_MS = 1700;
+  const QUERY_MS = 4600;
+  const DOT_ARRIVAL_MS = 1100;
+  const SETTLEMENT_WEIGHT = 0.35;
+  const CURSOR_RADIUS = 46;
+  const PULSE_MS = 1500;
+  const PULSE_LAGS = [0, 450];
+  const RESULTS_SPREAD_MS = 1500;
+  const FULL_CIRCLE = Math.PI * 2;
+
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const root = document.querySelector<HTMLElement>('[data-live]')!;
+  const data: Data = JSON.parse(root.querySelector('[data-live-data]')!.textContent!);
+  const canvas = root.querySelector<HTMLCanvasElement>('[data-canvas]')!;
+  const ctx = canvas.getContext('2d')!;
+  const tilt = root.querySelector<HTMLElement>('[data-tilt]')!;
+  const card = root.querySelector<HTMLElement>('[data-card]')!;
+  const WIDTH = data.width + PAD * 2;
+  const HEIGHT = data.height + PAD * 2;
+
+  const country = new Path2D(data.country);
+  const regions = new Path2D();
+  for (const d of data.regions) regions.addPath(new Path2D(d));
+
+  const ease = (t: number) => 1 - (1 - Math.min(1, Math.max(0, t))) ** 3;
+
+  const cellKey = (column: number, row: number) => `${column},${row}`;
+
+  function buildDensity() {
+    const density = new Map<string, number>();
+
+    const add = (x: number, y: number, weight: number) => {
+      const key = cellKey(Math.round(x / GRID), Math.round(y / GRID));
+      density.set(key, (density.get(key) ?? 0) + weight);
+    };
+
+    for (const [x, y, count] of data.places) add(x, y, count);
+    for (const [x, y] of data.settlements) add(x, y, SETTLEMENT_WEIGHT);
+
+    return density;
+  }
+
+  // The cell itself plus half of each neighbour, a little blur.
+  function densityAround(density: Map<string, number>, x: number, y: number) {
+    const column = Math.round(x / GRID);
+    const row = Math.round(y / GRID);
+    let sum = 0;
+
+    for (let i = -1; i <= 1; i++) {
+      for (let j = -1; j <= 1; j++) {
+        sum += (density.get(cellKey(column + i, row + j)) ?? 0) * (i || j ? 0.5 : 1);
+      }
+    }
+
+    return sum;
+  }
+
+  function gridInsideGhana() {
+    const probe = document.createElement('canvas').getContext('2d')!;
+    const points: Point[] = [];
+
+    for (let y = GRID / 2; y < data.height; y += GRID) {
+      for (let x = GRID / 2; x < data.width; x += GRID) {
+        if (probe.isPointInPath(country, x, y)) points.push({ x, y });
+      }
+    }
+
+    return points;
+  }
+
+  function toDot({ x, y }: Point, weight: number): Dot {
+    const angle = Math.random() * FULL_CIRCLE;
+    const distance = 60 + Math.random() * 160;
+
+    return {
+      x,
+      y,
+      weight,
+      startX: x + Math.cos(angle) * distance,
+      startY: y + Math.sin(angle) * distance,
+      // North to south with some scatter, so the country fills in.
+      delay: (y / data.height) * 700 + Math.random() * 350,
+      phase: Math.random() * FULL_CIRCLE,
+    };
+  }
+
+  function buildDots(): Dot[] {
+    const density = buildDensity();
+    const points = gridInsideGhana();
+    const values = points.map(({ x, y }) => Math.log1p(densityAround(density, x, y)));
+    const max = Math.max(0, ...values);
+
+    return points.map((point, index) => toDot(point, values[index]! / max));
+  }
+
+  const dots = buildDots();
+
+  let colors = { dot: '#f7d58c', hot: '#fbf5e6', line: '#9d917a' };
+
+  // Pale dots vanish on the cream page, so the light theme starts them darker.
+  let baseAlpha = 0.14;
+
+  function readColors() {
+    const style = getComputedStyle(root);
+
+    colors = {
+      dot: style.getPropertyValue('--accent').trim(),
+      hot: style.getPropertyValue('--hi').trim(),
+      line: style.getPropertyValue('--muted').trim(),
+    };
+    baseAlpha = document.documentElement.dataset.theme === 'light' ? 0.3 : 0.14;
+  }
+
+  readColors();
+
+  let scale = 1;
+  let running = false;
+
+  function resize() {
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    const width = canvas.clientWidth;
+
+    canvas.width = Math.round(width * pixelRatio);
+    canvas.height = Math.round(width * (HEIGHT / WIDTH) * pixelRatio);
+    scale = (width / WIDTH) * pixelRatio;
+
+    if (reducedMotion || !running) draw(performance.now());
+  }
+
+  let cursor: Point | null = null;
+
+  function setTilt(rotateX: string, rotateY: string) {
+    tilt.style.setProperty('--ry', rotateY);
+    tilt.style.setProperty('--rx', rotateX);
+  }
+
+  // Dots near the cursor lift, and the whole map tilts a little.
+  function onPointerMove(event: PointerEvent) {
+    const bounds = canvas.getBoundingClientRect();
+    const across = (event.clientX - bounds.left) / bounds.width;
+    const down = (event.clientY - bounds.top) / bounds.height;
+
+    cursor = { x: across * WIDTH - PAD, y: down * HEIGHT - PAD };
+
+    if (reducedMotion) return;
+
+    setTilt(`${(-(down - 0.5) * 7).toFixed(2)}deg`, `${((across - 0.5) * 9).toFixed(2)}deg`);
+  }
+
+  function onPointerLeave() {
+    cursor = null;
+    setTilt('0deg', '0deg');
+  }
+
+  root.addEventListener('pointermove', onPointerMove);
+  root.addEventListener('pointerleave', onPointerLeave);
+
+  let shownQuery = -1;
+  const fakeTimings = data.queries.map(() => 18 + Math.round(Math.random() * 40));
+
+  function showCard(index: number) {
+    const query = data.queries[index]!;
+    const left = (query.at[0]! + PAD) / WIDTH;
+    const top = (query.at[1]! + PAD) / HEIGHT;
+
+    shownQuery = index;
+    card.querySelector('[data-path]')!.textContent = query.path;
+    card.querySelector('[data-city]')!.textContent = `near ${query.city}`;
+    card.querySelector('[data-ms]')!.textContent = `${fakeTimings[index]} ms`;
+    card.style.left = `${(left * 100).toFixed(2)}%`;
+    card.style.top = `${(top * 100).toFixed(2)}%`;
+    card.classList.toggle('left', left > 0.55);
+  }
+
+  function circle(x: number, y: number, radius: number) {
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, FULL_CIRCLE);
+  }
+
+  function clear() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(scale, 0, 0, scale, PAD * scale, PAD * scale);
+  }
+
+  function drawBorders(t: number) {
+    const intro = ease((t - 300) / INTRO_MS);
+
+    ctx.globalAlpha = 0.16 * intro;
+    ctx.strokeStyle = colors.line;
+    ctx.lineWidth = 0.6;
+    ctx.stroke(regions);
+
+    ctx.globalAlpha = 0.35 * intro;
+    ctx.stroke(country);
+  }
+
+  // A slow diagonal band of light, and a faint shimmer.
+  function shimmer(dot: Dot, alpha: number, t: number) {
+    const band = Math.sin((dot.x * 0.55 + dot.y * 0.85) / 70 - t * 0.0011);
+    const lit = band > 0.82 ? alpha + (band - 0.82) * 1.6 : alpha;
+
+    return lit * (0.88 + 0.12 * Math.sin(t * 0.0018 + dot.phase));
+  }
+
+  // Lifts dots near the cursor and nudges them away from it.
+  function liftNearCursor(dot: Dot, shape: { x: number; y: number; alpha: number; radius: number }) {
+    if (!cursor) return shape;
+
+    const dx = dot.x - cursor.x;
+    const dy = dot.y - cursor.y;
+    const distance = Math.hypot(dx, dy);
+
+    if (distance >= CURSOR_RADIUS) return shape;
+
+    const lift = 1 - distance / CURSOR_RADIUS;
+
+    return {
+      x: shape.x + (dx / (distance || 1)) * 4 * lift,
+      y: shape.y + (dy / (distance || 1)) * 4 * lift,
+      alpha: shape.alpha + 0.6 * lift,
+      radius: shape.radius + 1.1 * lift,
+    };
+  }
+
+  function drawDot(dot: Dot, t: number) {
+    const arrived = ease((t - dot.delay) / DOT_ARRIVAL_MS);
+    if (arrived <= 0) return;
+
+    const alpha = (baseAlpha + 0.62 * dot.weight) * arrived;
+
+    const shape = liftNearCursor(dot, {
+      x: dot.startX + (dot.x - dot.startX) * arrived,
+      y: dot.startY + (dot.y - dot.startY) * arrived,
+      alpha: reducedMotion ? alpha : shimmer(dot, alpha, t),
+      radius: 0.75 + 1.35 * dot.weight,
+    });
+
+    ctx.globalAlpha = Math.min(1, shape.alpha);
+    circle(shape.x, shape.y, shape.radius);
+    ctx.fill();
+  }
+
+  function drawField(t: number) {
+    ctx.fillStyle = colors.dot;
+
+    for (const dot of dots) drawDot(dot, t);
+  }
+
+  // Fades in over 300 ms and out over the last 600 ms of each query.
+  const cardFade = (elapsed: number) =>
+    elapsed < 300 ? elapsed / 300 : elapsed > QUERY_MS - 600 ? (QUERY_MS - elapsed) / 600 : 1;
+
+  function drawPulses(query: Query, elapsed: number, fade: number) {
+    const [x, y] = query.at as [number, number];
+    ctx.strokeStyle = colors.dot;
+
+    for (const lag of PULSE_LAGS) {
+      const progress = (elapsed - lag) / PULSE_MS;
+      if (progress <= 0 || progress >= 1) continue;
+
+      ctx.globalAlpha = (1 - progress) * 0.7 * fade;
+      ctx.lineWidth = 0.8;
+      circle(x, y, Math.max(query.radius, 10) * ease(progress));
+      ctx.stroke();
+    }
+  }
+
+  function drawResult(x: number, y: number, progress: number, fade: number) {
+    ctx.fillStyle = colors.dot;
+    ctx.globalAlpha = 0.22 * progress * fade;
+    circle(x, y, 4.5 * progress);
+    ctx.fill();
+
+    ctx.fillStyle = colors.hot;
+    ctx.globalAlpha = progress * fade;
+    circle(x, y, 1.7);
+    ctx.fill();
+  }
+
+  // Nearest first, each with a soft halo. Returns how many are lit so far.
+  function drawResults(query: Query, elapsed: number, fade: number) {
+    let lit = 0;
+
+    query.points.forEach(([x, y], index) => {
+      const appearsAt = 300 + (index / query.points.length) * RESULTS_SPREAD_MS;
+      const progress = ease((elapsed - appearsAt) / 350);
+      if (progress <= 0) return;
+
+      lit++;
+      drawResult(x!, y!, progress, fade);
+    });
+
+    return lit;
+  }
+
+  function drawQueryPoint(query: Query, fade: number) {
+    const [x, y] = query.at as [number, number];
+
+    ctx.globalAlpha = fade;
+    ctx.fillStyle = colors.hot;
+    circle(x, y, 2.4);
+    ctx.fill();
+
+    ctx.strokeStyle = colors.hot;
+    ctx.lineWidth = 0.7;
+    circle(x, y, 4.6);
+    ctx.stroke();
+  }
+
+  // The card's count rises with the dots, scaled up to the query's real total.
+  function showCount(query: Query, lit: number) {
+    const count = Math.round((query.total * lit) / Math.max(1, query.points.length));
+    card.querySelector('[data-count]')!.textContent = String(count);
+  }
+
+  function drawQuery(t: number) {
+    const sinceIntro = t - INTRO_MS;
+    if (sinceIntro <= 0) return;
+
+    const index = Math.floor(sinceIntro / QUERY_MS) % data.queries.length;
+    const elapsed = sinceIntro % QUERY_MS;
+    const query = data.queries[index]!;
+
+    if (index !== shownQuery) showCard(index);
+
+    const fade = cardFade(elapsed);
+    card.style.opacity = String(fade);
+
+    drawPulses(query, elapsed, fade);
+    showCount(query, drawResults(query, elapsed, fade));
+    drawQueryPoint(query, fade);
+  }
+
+  let start = performance.now();
+
+  function draw(now: number) {
+    const t = reducedMotion ? INTRO_MS + QUERY_MS * 0.6 : now - start;
+
+    clear();
+    drawBorders(t);
+    drawField(t);
+    drawQuery(t);
+    ctx.globalAlpha = 1;
+  }
+
+  let onScreen = true;
+  let frame = 0;
+
+  function loop(now: number) {
+    draw(now);
+    frame = requestAnimationFrame(loop);
+  }
+
+  // Animate only while the map is on screen and the tab is visible.
+  function updateRunning() {
+    const shouldRun = !reducedMotion && onScreen && !document.hidden;
+
+    if (shouldRun && !running) {
+      running = true;
+      frame = requestAnimationFrame(loop);
+    } else if (!shouldRun && running) {
+      running = false;
+      cancelAnimationFrame(frame);
+    }
+  }
+
+  new IntersectionObserver(([entry]) => {
+    onScreen = !!entry?.isIntersecting;
+    updateRunning();
+  }).observe(root);
+
+  document.addEventListener('visibilitychange', updateRunning);
+
+  new ResizeObserver(resize).observe(canvas);
+
+  window.addEventListener('themechange', () => {
+    readColors();
+    if (!running) draw(performance.now());
+  });
+
+  start = performance.now();
+  resize();
+  updateRunning();
+</script>
+
+
+<style>
+  .live {
+    position: relative;
+    width: 100%;
+    perspective: 1400px;
+  }
+  .tilt {
+    position: absolute;
+    inset: 0;
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transform-style: preserve-3d;
+    transition: transform 0.6s var(--ease);
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .card {
+    position: absolute;
+    /* Sits just above-right of the city; .left flips it to the other side. */
+    transform: translate(14px, calc(-100% - 10px)) translateZ(40px);
+    display: grid;
+    gap: 0.3rem;
+    min-width: 15rem;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--card-line-strong);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--panel) 88%, transparent);
+    backdrop-filter: blur(8px);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    line-height: 1.35;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      left 0.5s var(--ease),
+      top 0.5s var(--ease);
+  }
+  .card.left {
+    transform: translate(calc(-100% - 14px), calc(-100% - 10px)) translateZ(40px);
+  }
+  .card p {
+    margin: 0;
+  }
+  .req span {
+    color: var(--accent);
+    margin-right: 0.45rem;
+  }
+  .req code {
+    color: var(--hi);
+    font: inherit;
+  }
+  .res {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--muted);
+  }
+  .res b {
+    color: var(--hi);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .res i {
+    font-style: normal;
+    color: var(--accent);
+  }
+  @media (max-width: 600px) {
+    .card {
+      min-width: 0;
+      font-size: 0.6rem;
+    }
+  }
+</style>
