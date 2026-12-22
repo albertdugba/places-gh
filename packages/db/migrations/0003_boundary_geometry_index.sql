@@ -1,0 +1,1 @@
+CREATE INDEX "admin_areas_boundary_geom_gist" ON "admin_areas" USING gist ((boundary::geometry));
