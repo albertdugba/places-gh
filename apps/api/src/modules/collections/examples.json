@@ -1,0 +1,590 @@
+{
+  "schools": {
+    "id": "gh_pl_ye3vf4rk7j2g",
+    "name": "Prempeh College",
+    "display_name": "Prempeh College",
+    "alt_names": [],
+    "category": "education.school.shs",
+    "location": {
+      "lat": 6.7045963,
+      "lng": -1.6460801
+    },
+    "area": {
+      "region": {
+        "id": "GH-AH",
+        "name": "Ashanti"
+      },
+      "district": {
+        "id": "gh_ds_qgavs4rvh63t",
+        "name": "Kumasi Metropolitan District",
+        "type": "metropolitan"
+      },
+      "locality": {
+        "id": "gh_lc_pd8cxp7t1182",
+        "name": "Kumasi",
+        "type": "city"
+      },
+      "neighbourhood": {
+        "id": "gh_lc_meq35pvd26d2",
+        "name": "Sofoline"
+      }
+    },
+    "digital_address": null,
+    "attributes": {
+      "operator": "Ghana Education Service",
+      "religion": "christian",
+      "wikidata": "Q7240509",
+      "isced:level": "3",
+      "operator:type": "public"
+    },
+    "status": "active",
+    "verification": "unverified",
+    "confidence": 0.6,
+    "last_verified_at": null,
+    "updated_at": "2026-12-21T14:25:03.860Z",
+    "distance_m": null
+  },
+  "churches": {
+    "id": "gh_pl_jykfcjwm9pnp",
+    "name": "Wesley Methodist Cathedral",
+    "display_name": "Wesley Methodist Cathedral",
+    "alt_names": [],
+    "category": "religion.church",
+    "location": {
+      "lat": 6.6937257,
+      "lng": -1.6234282
+    },
+    "area": {
+      "region": {
+        "id": "GH-AH",
+        "name": "Ashanti"
+      },
+      "district": {
+        "id": "gh_ds_qgavs4rvh63t",
+        "name": "Kumasi Metropolitan District",
+        "type": "metropolitan"
+      },
+      "locality": {
+        "id": "gh_lc_pd8cxp7t1182",
+        "name": "Kumasi",
+        "type": "city"
+      },
+      "neighbourhood": {
+        "id": "gh_lc_vhz6vq8ejf8y",
+        "name": "Adum"
+      }
+    },
+    "digital_address": null,
+    "attributes": {
+      "religion": "christian",
+      "wikidata": "Q386380",
+      "denomination": "methodist",
+      "denomination_from": "name"
+    },
+    "status": "active",
+    "verification": "unverified",
+    "confidence": 0.55,
+    "last_verified_at": null,
+    "updated_at": "2026-12-21T15:19:15.421Z",
+    "distance_m": null
+  },
+  "mosques": {
+    "id": "gh_pl_8jc3wep7yh59",
+    "name": "Central Mosque",
+    "display_name": "Central Mosque",
+    "alt_names": ["Tamale Central Mosque"],
+    "category": "religion.mosque",
+    "location": {
+      "lat": 9.401801,
+      "lng": -0.8411023
+    },
+    "area": {
+      "region": {
+        "id": "GH-NP",
+        "name": "Northern"
+      },
+      "district": {
+        "id": "gh_ds_5q7b08rmdz74",
+        "name": "Tamale Metropolitan District",
+        "type": "metropolitan"
+      },
+      "locality": {
+        "id": "gh_lc_fcdy3001ncrg",
+        "name": "Tamale",
+        "type": "city"
+      },
+      "neighbourhood": {
+        "id": "gh_lc_7k8pmnbyv3jb",
+        "name": "Dagbandabo Fong"
+      }
+    },
+    "digital_address": null,
+    "attributes": {
+      "phone": "+233240462537",
+      "religion": "muslim"
+    },
+    "status": "active",
+    "verification": "corroborated",
+    "confidence": 0.75,
+    "last_verified_at": null,
+    "updated_at": "2026-12-21T22:29:07.363Z",
+    "distance_m": 227
+  },
+  "banks": {
+    "id": "gh_pl_2s47pjy9tbr1",
+    "name": "Ecobank",
+    "display_name": "Ecobank",
+    "alt_names": [],
+    "category": "finance.bank",
+    "location": {
+      "lat": 5.5486113,
+      "lng": -0.2146632
+    },
+    "area": {
+      "region": {
+        "id": "GH-AA",
+        "name": "Greater Accra"
+      },
+      "district": {
+        "id": "gh_ds_q6cpjs91ehrn",
+        "name": "Accra Metropolitan District",
+        "type": "metropolitan"
+      },
+      "locality": {
+        "id": "gh_lc_kmt11z8kscbq",
+        "name": "Accra",
+        "type": "city"
+      },
+      "neighbourhood": {
+        "id": "gh_lc_ckha142sg6zk",
+        "name": "Korle Dudor"
+      }
+    },
+    "digital_address": null,
+    "attributes": {
+      "brand": "Ecobank",
+      "operator": "Ecobank Ghana PLC",
+      "opening_hours": "Mo-Fr 08:30-16:00; Sa 09:00-14:00; PH off"
+    },
+    "status": "active",
+    "verification": "unverified",
+    "confidence": 0.6,
+    "last_verified_at": null,
+    "updated_at": "2026-12-21T14:23:11.314Z",
+    "distance_m": null
+  },
+  "atms": {
+    "id": "gh_pl_5tmvp1p33xh4",
+    "name": "Absa ATM",
+    "display_name": "Absa ATM",
+    "alt_names": [],
+    "category": "finance.atm",
+    "location": {
+      "lat": 5.6222561,
+      "lng": -0.1732067
+    },
+    "area": {
+      "region": {
+        "id": "GH-AA",
+        "name": "Greater Accra"
+      },
+      "district": {
+        "id": "gh_ds_kxb11k4hf35z",
+        "name": "La-Dade-Kotopon Municipal District",
+        "type": "municipal"
+      },
+      "locality": {
+        "id": "gh_lc_3ssy3f8spvxa",
+        "name": "Legon",
+        "type": "town"
+      },
+      "neighbourhood": {
+        "id": "gh_lc_6njhntctw42n",
+        "name": "Shiashie"
+      }
+    },
+    "digital_address": null,
+    "attributes": {
+      "brand": "Absa",
+      "operator": "Absa",
+      "opening_hours": "24/7"
+    },
+    "status": "active",
+    "verification": "unverified",
+    "confidence": 0.6,
+    "last_verified_at": null,
+    "updated_at": "2026-12-21T14:23:08.723Z",
+    "distance_m": 79
+  },
+  "hospitals": {
+    "id": "gh_pl_jcxb392b38zb",
+    "name": "Komfo Anokye Teaching Hospital",
+    "display_name": "Komfo Anokye Teaching Hospital",
+    "alt_names": [],
+    "category": "health.hospital",
+    "location": {
+      "lat": 6.6967953,
+      "lng": -1.6297951
+    },
+    "area": {
+      "region": {
+        "id": "GH-AH",
+        "name": "Ashanti"
+      },
+      "district": {
+        "id": "gh_ds_qgavs4rvh63t",
+        "name": "Kumasi Metropolitan District",
+        "type": "metropolitan"
+      },
+      "locality": {
+        "id": "gh_lc_pd8cxp7t1182",
+        "name": "Kumasi",
+        "type": "city"
+      },
+      "neighbourhood": {
+        "id": "gh_lc_vhz6vq8ejf8y",
+        "name": "Adum"
+      }
+    },
+    "digital_address": null,
+    "attributes": {
+      "website": "http://www.kathhsp.org",
+      "wikidata": "Q6428308",
+      "emergency": "yes",
+      "ownership": "government",
+      "emergency_from": "tag",
+      "ownership_from": "name"
+    },
+    "status": "active",
+    "verification": "unverified",
+    "confidence": 0.55,
+    "last_verified_at": null,
+    "updated_at": "2026-12-21T16:31:51.993Z",
+    "distance_m": 920
+  },
+  "clinics": {
+    "id": "gh_pl_3sv28nzmndtr",
+    "name": "Pong-Tamale CHPS Clinic",
+    "display_name": "Pong-Tamale CHPS Clinic",
+    "alt_names": [],
+    "category": "health.chps",
+    "location": {
+      "lat": 9.6806869,
+      "lng": -0.8300194
+    },
+    "area": {
+      "region": {
+        "id": "GH-NP",
+        "name": "Northern"
+      },
+      "district": {
+        "id": "gh_ds_jyrf41j80b8z",
+        "name": "Savelugu Municipal District",
+        "type": "municipal"
+      },
+      "locality": {
+        "id": "gh_lc_zq4m2dz8t1mm",
+        "name": "Pong Tamale",
+        "type": "town"
+      },
+      "neighbourhood": null
+    },
+    "digital_address": null,
+    "attributes": {
+      "ownership": "government",
+      "ownership_from": "name"
+    },
+    "status": "active",
+    "verification": "unverified",
+    "confidence": 0.55,
+    "last_verified_at": null,
+    "updated_at": "2026-12-21T16:31:50.259Z",
+    "distance_m": null
+  },
+  "pharmacies": {
+    "id": "gh_pl_tmttb458qgjd",
+    "name": "Jinlet Pharmacy",
+    "display_name": "Jinlet Pharmacy",
+    "alt_names": [],
+    "category": "health.pharmacy",
+    "location": {
+      "lat": 5.6166671,
+      "lng": -0.181997
+    },
+    "area": {
+      "region": {
+        "id": "GH-AA",
+        "name": "Greater Accra"
+      },
+      "district": {
+        "id": "gh_ds_v3ctxvddek1m",
+        "name": "Ayawaso West Municipal District",
+        "type": "municipal"
+      },
+      "locality": {
+        "id": "gh_lc_3ssy3f8spvxa",
+        "name": "Legon",
+        "type": "town"
+      },
+      "neighbourhood": {
+        "id": "gh_lc_nzm0e6sbrfrt",
+        "name": "Airport West"
+      }
+    },
+    "digital_address": null,
+    "attributes": {},
+    "status": "active",
+    "verification": "unverified",
+    "confidence": 0.55,
+    "last_verified_at": null,
+    "updated_at": "2026-12-21T16:07:12.342Z",
+    "distance_m": 1088
+  },
+  "emergency": {
+    "id": "gh_pl_wb8jx2sekpmt",
+    "name": "Airport Police Station",
+    "display_name": "Airport Police Station",
+    "alt_names": [],
+    "category": "emergency.police",
+    "location": {
+      "lat": 5.6074516,
+      "lng": -0.1766364
+    },
+    "area": {
+      "region": {
+        "id": "GH-AA",
+        "name": "Greater Accra"
+      },
+      "district": {
+        "id": "gh_ds_kxb11k4hf35z",
+        "name": "La-Dade-Kotopon Municipal District",
+        "type": "municipal"
+      },
+      "locality": {
+        "id": "gh_lc_3ssy3f8spvxa",
+        "name": "Legon",
+        "type": "town"
+      },
+      "neighbourhood": {
+        "id": "gh_lc_pwp1f82st61m",
+        "name": "Airport City"
+      }
+    },
+    "digital_address": null,
+    "attributes": {},
+    "status": "active",
+    "verification": "unverified",
+    "confidence": 0.55,
+    "last_verified_at": null,
+    "updated_at": "2026-12-21T16:17:20.144Z",
+    "distance_m": 1221
+  },
+  "government": {
+    "id": "gh_pl_5hyd3zvj34wb",
+    "name": "Passport Head Office",
+    "display_name": "Passport Head Office",
+    "alt_names": [],
+    "category": "government.office",
+    "location": {
+      "lat": 5.5619149,
+      "lng": -0.192567
+    },
+    "area": {
+      "region": {
+        "id": "GH-AA",
+        "name": "Greater Accra"
+      },
+      "district": {
+        "id": "gh_ds_q9dpna6p9zb4",
+        "name": "Korle-Klottey Municipal District",
+        "type": "municipal"
+      },
+      "locality": {
+        "id": "gh_lc_kmt11z8kscbq",
+        "name": "Accra",
+        "type": "city"
+      },
+      "neighbourhood": {
+        "id": "gh_lc_2tw480ef2b6w",
+        "name": "Ridge"
+      }
+    },
+    "digital_address": null,
+    "attributes": {
+      "agency": "passport"
+    },
+    "status": "active",
+    "verification": "unverified",
+    "confidence": 0.55,
+    "last_verified_at": null,
+    "updated_at": "2026-12-21T16:17:29.528Z",
+    "distance_m": null
+  },
+  "courts": {
+    "id": "gh_pl_nrade23r1w2b",
+    "name": "Supreme Court of Ghana",
+    "display_name": "Supreme Court of Ghana",
+    "alt_names": [],
+    "category": "justice.court",
+    "location": {
+      "lat": 5.545502,
+      "lng": -0.2048258
+    },
+    "area": {
+      "region": {
+        "id": "GH-AA",
+        "name": "Greater Accra"
+      },
+      "district": {
+        "id": "gh_ds_q6cpjs91ehrn",
+        "name": "Accra Metropolitan District",
+        "type": "metropolitan"
+      },
+      "locality": {
+        "id": "gh_lc_kmt11z8kscbq",
+        "name": "Accra",
+        "type": "city"
+      },
+      "neighbourhood": {
+        "id": "gh_lc_3dskqyapnvy3",
+        "name": "Accra Central"
+      }
+    },
+    "digital_address": null,
+    "attributes": {
+      "wikidata": "Q1513611",
+      "court_level": "supreme"
+    },
+    "status": "active",
+    "verification": "unverified",
+    "confidence": 0.55,
+    "last_verified_at": null,
+    "updated_at": "2026-12-21T16:17:20.371Z",
+    "distance_m": null
+  },
+  "tourism": {
+    "id": "gh_pl_fmnsdj604trr",
+    "name": "Cape Coast Castle",
+    "display_name": "Cape Coast Castle",
+    "alt_names": [],
+    "category": "tourism.heritage",
+    "location": {
+      "lat": 5.1036866,
+      "lng": -1.2409744
+    },
+    "area": {
+      "region": {
+        "id": "GH-CP",
+        "name": "Central"
+      },
+      "district": {
+        "id": "gh_ds_44bw7y7p7mvy",
+        "name": "Cape Coast Metropolitan District",
+        "type": "metropolitan"
+      },
+      "locality": {
+        "id": "gh_lc_nvkj29yaq7s1",
+        "name": "Cape Coast",
+        "type": "city"
+      },
+      "neighbourhood": null
+    },
+    "digital_address": null,
+    "attributes": {
+      "heritage": "1",
+      "wikidata": "Q1254826",
+      "wikimedia_commons": "Category:Cape Coast Castle"
+    },
+    "status": "active",
+    "verification": "unverified",
+    "confidence": 0.55,
+    "last_verified_at": null,
+    "updated_at": "2026-12-21T19:05:00.518Z",
+    "distance_m": null
+  },
+  "telecom": {
+    "id": "gh_pl_1y27g2vsp32p",
+    "name": "MTN Service Centre",
+    "display_name": "MTN Service Centre",
+    "alt_names": [],
+    "category": "telecom.service_centre",
+    "location": {
+      "lat": 5.5944459,
+      "lng": -0.1805073
+    },
+    "area": {
+      "region": {
+        "id": "GH-AA",
+        "name": "Greater Accra"
+      },
+      "district": {
+        "id": "gh_ds_v3ctxvddek1m",
+        "name": "Ayawaso West Municipal District",
+        "type": "municipal"
+      },
+      "locality": {
+        "id": "gh_lc_mzp54ahp2zn1",
+        "name": "La",
+        "type": "town"
+      },
+      "neighbourhood": {
+        "id": "gh_lc_pwp1f82st61m",
+        "name": "Airport City"
+      }
+    },
+    "digital_address": "G4-007-8127",
+    "attributes": {
+      "brand": "MTN",
+      "phone": "+233 24 430 0000",
+      "network": "mtn",
+      "website": "https://mtn.com.gh/",
+      "operator": "Scancom PLC (MTN Ghana)",
+      "opening_hours": "Mo-Fr 08:00-17:00; Sa 10:00-15:00"
+    },
+    "status": "active",
+    "verification": "unverified",
+    "confidence": 0.55,
+    "last_verified_at": null,
+    "updated_at": "2026-12-21T19:04:59.028Z",
+    "distance_m": null
+  },
+  "markets": {
+    "id": "gh_pl_hak1jqkpeh7w",
+    "name": "Kejetia",
+    "display_name": "Kejetia",
+    "alt_names": [],
+    "category": "shopping.market",
+    "location": {
+      "lat": 6.6986629,
+      "lng": -1.6230163
+    },
+    "area": {
+      "region": {
+        "id": "GH-AH",
+        "name": "Ashanti"
+      },
+      "district": {
+        "id": "gh_ds_qgavs4rvh63t",
+        "name": "Kumasi Metropolitan District",
+        "type": "metropolitan"
+      },
+      "locality": {
+        "id": "gh_lc_pd8cxp7t1182",
+        "name": "Kumasi",
+        "type": "city"
+      },
+      "neighbourhood": {
+        "id": "gh_lc_vhz6vq8ejf8y",
+        "name": "Adum"
+      }
+    },
+    "digital_address": null,
+    "attributes": {},
+    "status": "active",
+    "verification": "unverified",
+    "confidence": 0.55,
+    "last_verified_at": null,
+    "updated_at": "2026-12-21T19:05:00.778Z",
+    "distance_m": null
+  }
+}
