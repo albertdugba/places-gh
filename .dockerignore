@@ -1,0 +1,11 @@
+**/node_modules
+**/dist
+**/.turbo
+**/.astro
+**/.env
+.git
+.claude
+packages/ingest/.cache
+packages/categories/src/generated
+snapshots
+*.log

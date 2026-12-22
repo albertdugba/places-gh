@@ -87,9 +87,39 @@ const hospitals = await gh.hospitals({ near: '6.6885,-1.6244', ownership: 'missi
 const here = await gh.where(5.6037, -0.187);
 ```
 
-## Run it locally
+## Run it with Docker
 
-You need Node 22+, pnpm 10+ and Docker.
+All you need is Docker:
+
+```bash
+git clone https://github.com/albertdugba/places-gh.git && cd places-gh
+docker compose up
+```
+
+This starts Postgres, Redis and the API on http://localhost:3000 (docs at `/docs`). The app image comes ready-made from `ghcr.io/albertdugba/places-gh`, so nothing is built on your machine. If the image can't be pulled, Compose builds it from the code instead.
+
+On the first run, a one-off `data` container fills the database:
+
+- It downloads the latest data snapshot from the [GitHub releases](https://github.com/albertdugba/places-gh/releases), which takes a few seconds.
+- If no snapshot is available, it imports every open source from scratch instead, which takes about 10 minutes.
+
+After that the data lives in a Docker volume, and later runs skip loading. `docker compose down -v` deletes the volume, so the next start loads the data again.
+
+| Variable | What it does |
+| --- | --- |
+| `API_PORT`, `POSTGRES_PORT`, `REDIS_PORT` | Ports on your machine (defaults 3000, 5435, 6381) |
+| `PLACESGH_SNAPSHOT_URL` | Where to fetch the snapshot. Set it empty to always import from the sources |
+| `PLACESGH_TAG` | Which image to run: `latest` (default), a version such as `1.2.0`, or `sha-<commit>` |
+
+`docker compose pull` fetches the newest image. If you changed the code, `docker compose up --build` runs your own build instead.
+
+**Publishing the image:** [`.github/workflows/docker.yml`](.github/workflows/docker.yml) builds it for amd64 and arm64. It pushes `latest` on every push to `main`, and a version tag such as `1.2.0` when you push a `v1.2.0` tag. Pull requests that touch the Dockerfile only check that it builds.
+
+**Publishing a new snapshot:** run `pnpm db:snapshot`, then attach `snapshots/placesgh-data.sql.gz` to a new GitHub release. The snapshot holds places, towns, areas and their sources. It leaves out place suggestions and reports, which people send in.
+
+## Run it for development
+
+You need Node 22+, pnpm 10+ and Docker. `pnpm services:up` starts only Postgres and Redis, so the API and site run from your code.
 
 ```bash
 pnpm install

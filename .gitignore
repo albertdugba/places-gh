@@ -14,3 +14,6 @@ packages/ingest/.cache
 
 # Local Claude Code settings
 .claude/settings.local.json
+
+# Database snapshots (published as GitHub release files)
+snapshots

@@ -1,5 +1,21 @@
-# Local development services. Production uses the same images.
+# `docker compose up` runs everything: the database, Redis, a one-off data
+# loader and the API on http://localhost:3000. For local development,
+# `pnpm services:up` starts only the database and Redis.
 name: placesgh # fixed, so the database volume keeps its name if the folder is renamed
+
+# The app image is published to GHCR by .github/workflows/docker.yml. Compose
+# pulls it when it isn't on your machine, and builds from this folder only if
+# the pull fails; `docker compose build` builds your own changes instead.
+# Settings such as SUGGESTION_SALT and OVERPASS_URLS come from .env when it
+# exists; the addresses below point at the containers instead of localhost.
+x-app: &app
+  image: ghcr.io/albertdugba/places-gh:${PLACESGH_TAG:-latest}
+  pull_policy: missing
+  build: .
+  env_file:
+    - path: .env
+      required: false
+
 services:
   postgres:
     image: imresamu/postgis:17-3.5 # multi-arch build of postgis/postgis (works on Apple Silicon)
@@ -8,11 +24,12 @@ services:
       POSTGRES_PASSWORD: placesgh
       POSTGRES_DB: placesgh
     ports:
-      - "5435:5432" # 5435 on your machine, so it won't clash with other Postgres containers
+      - "${POSTGRES_PORT:-5435}:5432" # 5435 on your machine, so it won't clash with other Postgres containers
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U placesgh"]
+      # Over TCP: on first boot Postgres answers on its socket before it is ready.
+      test: ["CMD-SHELL", "pg_isready -U placesgh -h 127.0.0.1"]
       interval: 2s
       timeout: 5s
       retries: 30
@@ -20,12 +37,40 @@ services:
   redis:
     image: redis:7-alpine
     ports:
-      - "6381:6379"
+      - "${REDIS_PORT:-6381}:6379"
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 2s
       timeout: 5s
       retries: 30
+
+  # Fills an empty database once, from the latest snapshot or the open sources.
+  data:
+    <<: *app
+    command: ["sh", "docker/load-data.sh"]
+    environment:
+      DATABASE_URL: postgres://placesgh:placesgh@postgres:5432/placesgh
+      PLACESGH_SNAPSHOT_URL: ${PLACESGH_SNAPSHOT_URL-https://github.com/albertdugba/places-gh/releases/latest/download/placesgh-data.sql.gz}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    <<: *app
+    environment:
+      DATABASE_URL: postgres://placesgh:placesgh@postgres:5432/placesgh
+      REDIS_URL: redis://redis:6379
+      PORT: 3000
+      NODE_ENV: production
+    ports:
+      - "${API_PORT:-3000}:3000"
+    depends_on:
+      data:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
 
 volumes:
   pgdata:
