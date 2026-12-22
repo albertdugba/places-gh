@@ -1,0 +1,16 @@
+node_modules
+dist
+.turbo
+.env
+*.log
+.DS_Store
+packages/categories/src/generated
+
+# Astro
+.astro
+
+# Ingest caches (third-party answers)
+packages/ingest/.cache
+
+# Local Claude Code settings
+.claude/settings.local.json

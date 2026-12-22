@@ -1,0 +1,31 @@
+# Local development services. Production uses the same images.
+name: placesgh # fixed, so the database volume keeps its name if the folder is renamed
+services:
+  postgres:
+    image: imresamu/postgis:17-3.5 # multi-arch build of postgis/postgis (works on Apple Silicon)
+    environment:
+      POSTGRES_USER: placesgh
+      POSTGRES_PASSWORD: placesgh
+      POSTGRES_DB: placesgh
+    ports:
+      - "5435:5432" # 5435 on your machine, so it won't clash with other Postgres containers
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U placesgh"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6381:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  pgdata:

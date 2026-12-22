@@ -1,0 +1,32 @@
+{
+  "name": "placesgh",
+  "private": true,
+  "description": "One open dataset and API for places in Ghana.",
+  "license": "MIT",
+  "packageManager": "pnpm@10.34.5",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "services:up": "docker compose up -d --wait",
+    "services:down": "docker compose down",
+    "db:generate": "pnpm --filter @placesgh/db generate",
+    "db:migrate": "pnpm --filter @placesgh/db migrate",
+    "db:seed": "pnpm --filter @placesgh/db seed",
+    "db:studio": "pnpm --filter @placesgh/db studio",
+    "ingest": "pnpm --filter @placesgh/ingest ingest"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "turbo": "^2.11.17",
+    "typescript": "^7.1.2"
+  }
+}

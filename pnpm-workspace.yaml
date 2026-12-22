@@ -1,0 +1,12 @@
+packages:
+  - apps/*
+  - packages/*
+onlyBuiltDependencies:
+  - esbuild
+# Astro's type checker (astro check) loads a WebAssembly runtime whose peers
+# pnpm doesn't link on its own. Declaring them as dependencies fixes that.
+packageExtensions:
+  "@napi-rs/wasm-runtime":
+    dependencies:
+      "@emnapi/core": 2.0.0-beta.3
+      "@emnapi/runtime": 2.0.0-beta.3
