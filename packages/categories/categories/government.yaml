@@ -1,0 +1,30 @@
+# State organisations. `agency` is a standard key (gra, dvla, nia…) where the
+# office belongs to a known agency; see packages/ingest/src/sources/classify-public.ts.
+- id: government.assembly
+  name: District assembly
+  description: Offices of the metropolitan, municipal and district assemblies (MMDAs)
+  osm: { amenity: townhall }
+  attributes: [operator]
+
+- id: government.ministry
+  name: Ministry
+  description: Government ministries and their regional and district directorates
+  attributes: [operator]
+
+- id: government.office
+  name: Government office
+  description: State agencies such as GRA, DVLA, NIA, the Passport Office, SSNIT and NHIA
+  osm: { office: government }
+  attributes: [agency, operator, opening_hours]
+
+- id: government.post_office
+  name: Post office
+  description: Ghana Post offices
+  osm: { amenity: post_office }
+  attributes: [operator, opening_hours]
+
+- id: government.prison
+  name: Prison
+  description: Ghana Prisons Service facilities
+  osm: { amenity: prison }
+  attributes: [operator]

@@ -1,0 +1,5 @@
+- id: justice.court
+  name: Court
+  description: Supreme Court, Court of Appeal, High, Circuit and District courts
+  osm: { amenity: courthouse }
+  attributes: [court_level, operator]

@@ -1,0 +1,46 @@
+# Tourism and places to stay. The importer reads the name as well as the tags
+# (see packages/ingest/src/sources/classify-tourism.ts).
+- id: tourism.hotel
+  name: Hotel
+  osm: { tourism: hotel }
+  attributes: [stars, rooms, operator, brand, phone, website]
+
+- id: tourism.guest_house
+  name: Guest house or lodge
+  description: Guest houses, lodges and motels (student hostels are left out)
+  osm: { tourism: guest_house }
+  attributes: [stars, rooms, operator, phone, website]
+
+- id: tourism.resort
+  name: Resort
+  description: Beach and holiday resorts
+  osm: { leisure: resort }
+  attributes: [stars, operator, phone, website]
+
+- id: tourism.heritage
+  name: Fort, castle or heritage site
+  description: Cape Coast and Elmina castles, the coastal forts, chiefs' palaces, shrines and monuments
+  osm: { historic: castle }
+  attributes: [heritage, wikidata, opening_hours, website]
+
+- id: tourism.museum
+  name: Museum
+  osm: { tourism: museum }
+  attributes: [opening_hours, operator, website]
+
+- id: tourism.park
+  name: National park or reserve
+  description: National parks, forest and wildlife reserves, sanctuaries
+  osm: { boundary: national_park }
+  attributes: [operator, wikidata, website]
+
+- id: tourism.attraction
+  name: Attraction
+  description: Waterfalls, viewpoints, zoos, canopy walks and other sights
+  osm: { tourism: attraction }
+  attributes: [opening_hours, wikidata, website]
+
+- id: tourism.beach
+  name: Beach
+  osm: { natural: beach }
+  attributes: []

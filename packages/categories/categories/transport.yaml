@@ -1,0 +1,8 @@
+- id: transport.lorry_station
+  name: Lorry or tro-tro station
+  attributes: [destinations]
+
+- id: transport.fuel_station
+  name: Fuel station
+  osm: { amenity: fuel }
+  attributes: [brand]

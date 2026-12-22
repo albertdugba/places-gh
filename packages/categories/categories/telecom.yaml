@@ -1,0 +1,7 @@
+# Mobile network service centres. `network` is mtn, telecel, at or glo.
+# Vodafone Ghana became Telecel in 2024; AirtelTigo became AT the same year.
+- id: telecom.service_centre
+  name: Network service centre
+  description: MTN, Telecel, AT and Glo shops and customer service centres
+  osm: { shop: mobile_phone }
+  attributes: [network, opening_hours, phone, website]

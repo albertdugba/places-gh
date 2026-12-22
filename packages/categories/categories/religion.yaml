@@ -1,0 +1,17 @@
+# Places of worship. `denomination` keeps OSM's value where mappers set it
+# (catholic, methodist, presbyterian, anglican, pentecostal, seventh_day_adventist, …).
+- id: religion.church
+  name: Church
+  osm: { amenity: place_of_worship, religion: christian }
+  attributes: [denomination]
+
+- id: religion.mosque
+  name: Mosque
+  osm: { amenity: place_of_worship, religion: muslim }
+  attributes: [denomination]
+
+- id: religion.other
+  name: Other place of worship
+  description: Traditional shrines and other faiths
+  osm: { amenity: place_of_worship }
+  attributes: [religion, denomination]

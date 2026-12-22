@@ -1,0 +1,16 @@
+# Markets and places to shop.
+- id: shopping.market
+  name: Market
+  description: Open-air and covered markets, from Makola and Kejetia to village markets
+  osm: { amenity: marketplace }
+  attributes: [market_days, operator]
+
+- id: shopping.mall
+  name: Shopping mall
+  osm: { shop: mall }
+  attributes: [opening_hours, operator, website]
+
+- id: shopping.supermarket
+  name: Supermarket
+  osm: { shop: supermarket }
+  attributes: [brand, opening_hours, phone]

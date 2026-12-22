@@ -1,0 +1,65 @@
+# Education, from crèche to university. Ghana's path:
+# crèche → kindergarten → primary → JHS → SHS / TVET → tertiary.
+# Many schools are "Basic Schools" (KG + primary + JHS on one site), so
+# `education.school.basic` exists alongside the individual levels.
+
+- id: education.childcare
+  name: Crèche / daycare
+  description: Care and early learning for children under 4
+  osm: { amenity: childcare }
+  attributes: [ownership, age_range]
+
+- id: education.school.kindergarten
+  name: Kindergarten
+  description: KG1 and KG2
+  osm: { amenity: kindergarten }
+  attributes: [ownership]
+
+- id: education.school.basic
+  name: Basic school
+  description: KG, primary and JHS on one site
+  attributes: [ownership, levels, ges_code]
+
+- id: education.school.primary
+  name: Primary school
+  description: Primary 1–6
+  attributes: [ownership, ges_code]
+
+- id: education.school.jhs
+  name: Junior high school
+  description: JHS 1–3
+  attributes: [ownership, ges_code]
+
+- id: education.school.shs
+  name: Senior high school
+  description: SHS, including SHS/Technical schools
+  attributes: [ownership, gender, boarding, cssps_code, programmes]
+
+- id: education.tvet
+  name: Technical / vocational institute
+  description: TVET institutes, technical institutes, vocational training centres
+  attributes: [ownership, programmes, accreditation]
+
+- id: education.college
+  name: College
+  description: Other tertiary colleges
+  osm: { amenity: college }
+  attributes: [ownership, accreditation]
+
+- id: education.college.education
+  name: College of education
+  description: Teacher training colleges
+  attributes: [ownership, affiliated_university]
+
+- id: education.college.nursing
+  name: Nursing and midwifery training college
+  attributes: [ownership, programmes]
+
+- id: education.university
+  name: University
+  osm: { amenity: university }
+  attributes: [ownership, accreditation]
+
+- id: education.university.technical
+  name: Technical university
+  attributes: [ownership]

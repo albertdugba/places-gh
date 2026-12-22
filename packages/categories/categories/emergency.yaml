@@ -1,0 +1,18 @@
+# Emergency services. Ghana's numbers: 112 (all), 191 police, 192 fire, 193 ambulance.
+- id: emergency.police
+  name: Police station
+  description: Ghana Police Service stations, posts and divisional commands
+  osm: { amenity: police }
+  attributes: [operator, phone, opening_hours]
+
+- id: emergency.fire_station
+  name: Fire station
+  description: Ghana National Fire Service stations
+  osm: { amenity: fire_station }
+  attributes: [operator, phone]
+
+- id: emergency.ambulance
+  name: Ambulance station
+  description: National Ambulance Service stations
+  osm: { emergency: ambulance_station }
+  attributes: [operator, phone]

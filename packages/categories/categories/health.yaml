@@ -1,0 +1,54 @@
+# Health. `osm` lists the OpenStreetMap tags that map to each category; the
+# importer also reads the name (see packages/ingest/src/sources/classify-health.ts).
+- id: health.hospital
+  name: Hospital
+  description: Teaching, regional, district, mission and private hospitals
+  osm: { amenity: hospital }
+  attributes: [ownership, emergency, beds, operator, opening_hours]
+
+- id: health.polyclinic
+  name: Polyclinic
+  attributes: [ownership, operator, opening_hours]
+
+- id: health.clinic
+  name: Clinic or health centre
+  description: Clinics, health centres and medical centres
+  osm: { amenity: clinic }
+  attributes: [ownership, operator, opening_hours, speciality]
+
+- id: health.chps
+  name: CHPS compound
+  description: Community-based Health Planning and Services
+  attributes: [ownership]
+
+- id: health.maternity
+  name: Maternity home
+  description: Maternity homes and birthing centres
+  osm: { healthcare: birthing_centre }
+  attributes: [ownership, operator]
+
+- id: health.pharmacy
+  name: Pharmacy
+  osm: { amenity: pharmacy }
+  attributes: [opening_hours, operator, brand]
+
+- id: health.chemical_seller
+  name: Licensed chemical seller
+  description: Over-the-counter medicine shops ("chemical shops")
+  osm: { shop: chemist }
+  attributes: [opening_hours]
+
+- id: health.laboratory
+  name: Diagnostic laboratory
+  description: Medical laboratories and diagnostic or imaging centres
+  osm: { healthcare: laboratory }
+  attributes: [opening_hours, operator]
+
+- id: health.dentist
+  name: Dental clinic
+  osm: { amenity: dentist }
+  attributes: [opening_hours, operator]
+
+- id: health.eye_clinic
+  name: Eye clinic
+  attributes: [opening_hours, operator]

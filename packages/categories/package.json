@@ -1,0 +1,19 @@
+{
+  "name": "@placesgh/categories",
+  "version": "0.0.0",
+  "description": "PlacesGH place categories. Edit the YAML files in categories/.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsx scripts/build.ts",
+    "typecheck": "tsc",
+    "test": "tsx --test src/*.test.ts"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  }
+}

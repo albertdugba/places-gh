@@ -1,0 +1,22 @@
+# Finance. Add a category by copying an entry. `osm` lists the OpenStreetMap
+# tags that map to it (used by the importer).
+- id: finance.bank
+  name: Bank
+  description: Bank branch (universal bank, rural/community bank)
+  osm: { amenity: bank }
+  attributes: [operator, brand, opening_hours]
+
+- id: finance.atm
+  name: ATM
+  osm: { amenity: atm }
+  attributes: [operator, brand, network, cash_in, opening_hours]
+
+- id: finance.mobile_money
+  name: Mobile money agent
+  description: MTN MoMo, Telecel Cash, AT Money agents
+  attributes: [providers]
+
+- id: finance.forex_bureau
+  name: Forex bureau
+  osm: { amenity: bureau_de_change }
+  attributes: [operator]
