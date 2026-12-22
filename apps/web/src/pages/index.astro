@@ -1,0 +1,25 @@
+---
+import ApiConsole from '../components/ApiConsole.astro';
+import Features from '../components/Features.astro';
+import Footer from '../components/Footer.astro';
+import Hero from '../components/Hero.astro';
+import Nav from '../components/Nav.astro';
+import OpenSource from '../components/OpenSource.astro';
+import Playground from '../components/Playground.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="PlacesGH: open API for schools, hospitals, churches, banks and every place in Ghana"
+  description="Free, open-source API and dataset of schools, hospitals, clinics, pharmacies, churches, mosques, banks and ATMs in Ghana, with the region, district and town for every place. All 16 regions and 261 MMDAs."
+>
+  <Nav />
+  <main id="main">
+    <Hero />
+    <Features />
+    <Playground />
+    <ApiConsole />
+    <OpenSource />
+  </main>
+  <Footer />
+</Base>

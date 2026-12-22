@@ -1,0 +1,104 @@
+---
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import '../styles/global.css';
+import { API_URL, GITHUB_URL, SITE_NAME } from '../config';
+import stats from '../data/stats.json';
+
+interface Props {
+  title: string;
+  description: string;
+  // The social preview image, relative to the site root.
+  image?: string;
+}
+
+const { title, description, image = '/og.png' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const imageUrl = new URL(image, Astro.site);
+
+// Structured data: search engines (incl. Google Dataset Search) read this.
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_NAME,
+    url: Astro.site?.href,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: 'PlacesGH: places in Ghana',
+    description:
+      'Open dataset of schools, churches, mosques, banks, ATMs and forex bureaus in Ghana, with region, district and town for every place.',
+    url: Astro.site?.href,
+    sameAs: GITHUB_URL,
+    keywords: [
+      'Ghana',
+      'schools',
+      'churches',
+      'mosques',
+      'banks',
+      'ATMs',
+      'districts',
+      'MMDAs',
+      'open data',
+      'API',
+    ],
+    license: 'https://opendatacommons.org/licenses/odbl/1-0/',
+    isAccessibleForFree: true,
+    creator: { '@type': 'Organization', name: 'PlacesGH contributors', url: Astro.site?.href },
+    spatialCoverage: {
+      '@type': 'Place',
+      name: 'Ghana',
+      geo: { '@type': 'GeoShape', box: '4.74 -3.26 11.17 1.20' },
+    },
+    variableMeasured: ['name', 'category', 'location', 'region', 'district', 'locality', 'confidence'],
+    dateModified: stats.generated_at,
+    distribution: [
+      { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${API_URL}/v1/places` },
+    ],
+  },
+];
+---
+
+<!doctype html>
+<html lang="en-GH">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#0a0907" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#faf6ec" media="(prefers-color-scheme: light)" />
+    <!-- Apply the saved theme before first paint (no flash). -->
+    <script is:inline>
+      try {
+        const savedTheme = localStorage.getItem('theme');
+        document.documentElement.dataset.theme = savedTheme === 'light' ? 'light' : 'dark';
+      } catch {}
+    </script>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_GH" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <slot />
+  </body>
+</html>

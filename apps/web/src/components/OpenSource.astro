@@ -1,0 +1,83 @@
+---
+import { API_HOST, DOCS_URL, GITHUB_URL } from '../config';
+import Funnel from './Funnel.astro';
+---
+
+<section class="cta">
+  <div class="wrap grid">
+    <div class="art"><Funnel /></div>
+    <div class="text">
+      <h2>Your first request is in the docs</h2>
+      <a class="first" href={DOCS_URL}>
+        <span>$</span> curl "{API_HOST}/v1/emergency?type=police&amp;near=5.6037,-0.1870"
+      </a>
+      <div class="buttons">
+        <a class="btn primary" href={DOCS_URL}>Open the API reference</a>
+        <a class="btn" href={GITHUB_URL}>Star on GitHub</a>
+      </div>
+      <p class="body">
+        Open source and free to use. Add a category, fix a school's location, write an importer for a new
+        official list, or host the whole thing yourself.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    border-top: 1px solid var(--line);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .art {
+    height: 380px;
+  }
+  h2 {
+    max-width: 12ch;
+    background: linear-gradient(100deg, var(--hi) 30%, var(--accent) 75%, color-mix(in srgb, var(--accent) 40%, transparent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .first {
+    display: block;
+    margin-top: 1.75rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--line-2);
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .first span {
+    color: var(--accent);
+  }
+  .first:hover {
+    border-color: var(--accent);
+  }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 2rem;
+  }
+  .body {
+    margin-top: 2rem;
+  }
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .art {
+      height: 240px;
+    }
+  }
+</style>

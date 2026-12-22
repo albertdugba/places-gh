@@ -1,0 +1,888 @@
+---
+// The API section: a console that replays real requests (src/data/examples.json,
+// from scripts/fetch-examples.ts). Pick a kind of place, read the response, and
+// hover a field or a note to see what it means and where it came from.
+import { API_HOST, DOCS_URL, GITHUB_URL } from '../config';
+import examples from '../data/examples.json';
+import { formatDistance } from '../lib/format';
+
+type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
+
+type JsonObject = { [key: string]: Json };
+
+type Line = { html: string; group?: string };
+
+type Example = (typeof examples)[number];
+
+type AreaRef = { name: string } | undefined;
+
+type ShownPlace = {
+  id: string;
+  name: string;
+  category: string;
+  distance_m: number;
+  confidence: number;
+  verification: string;
+  attributes?: Record<string, unknown>;
+  area?: { region?: AreaRef; district?: AreaRef; locality?: AreaRef; neighbourhood?: AreaRef };
+};
+
+const MAX_INLINE_LENGTH = 64;
+
+const LEVELS = ['unverified', 'corroborated', 'field_verified', 'official'];
+
+// The fields the notes explain. Lines with these keys light up together.
+const FIELD_GROUP: Record<string, string> = {
+  distance_m: 'distance',
+  area: 'area',
+  category: 'category',
+  attributes: 'attributes',
+  verification: 'trust',
+  confidence: 'trust',
+};
+
+// Query options that light up with a note.
+const PARAM_GROUP: Record<string, string> = { near: 'distance', level: 'category', type: 'category' };
+
+const escapeHtml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+const punctuation = (text: string) => `<span class="p">${text}</span>`;
+
+const PRIMITIVE_HTML: Record<string, (value: Json) => string> = {
+  string: (value) => `<span class="s">"${escapeHtml(value as string)}"</span>`,
+  number: (value) => `<span class="n">${value}</span>`,
+};
+
+const primitiveHtml = (value: Json) =>
+  PRIMITIVE_HTML[typeof value]?.(value) ?? `<span class="b">${String(value)}</span>`;
+
+const keyHtml = (key: string) => `<span class="k">"${escapeHtml(key)}"</span>${punctuation(': ')}`;
+
+const isObject = (value: Json): value is JsonObject =>
+  !!value && typeof value === 'object' && !Array.isArray(value);
+
+const isContainer = (value: Json) => isObject(value) || Array.isArray(value);
+
+// A small flat object on one line, so the response reads at a glance.
+function inlineHtml(value: Json): string | null {
+  if (Array.isArray(value)) return null;
+  if (!isObject(value)) return primitiveHtml(value);
+
+  const fields = Object.entries(value);
+  if (fields.some(([, child]) => isContainer(child))) return null;
+  if (JSON.stringify(value).length > MAX_INLINE_LENGTH) return null;
+
+  const parts = fields.map(([key, child]) => keyHtml(key) + primitiveHtml(child));
+
+  return `${punctuation('{ ')}${parts.join(punctuation(', '))}${punctuation(' }')}`;
+}
+
+// Pretty-prints JSON as highlighted lines, each tagged with the note it belongs to.
+function toLines(value: Json): Line[] {
+  const lines: Line[] = [];
+
+  function render(node: Json, depth: number, prefix: string, comma: boolean, group?: string) {
+    const end = comma ? punctuation(',') : '';
+    const indent = '  '.repeat(depth);
+    const inline = inlineHtml(node);
+
+    if (inline !== null && depth > 1) {
+      lines.push({ html: indent + prefix + inline + end, group });
+      return;
+    }
+
+    if (Array.isArray(node)) {
+      lines.push({ html: `${indent}${prefix}${punctuation('[')}`, group });
+      node.forEach((child, index) => {
+        render(child, depth + 1, '', index < node.length - 1, group);
+      });
+      lines.push({ html: `${indent}${punctuation(']')}${end}`, group });
+      return;
+    }
+
+    if (isObject(node)) {
+      const fields = Object.entries(node);
+      lines.push({ html: `${indent}${prefix}${punctuation('{')}`, group });
+      fields.forEach(([key, child], index) => {
+        const childGroup = group ?? (depth === 2 ? FIELD_GROUP[key] : undefined);
+        render(child, depth + 1, keyHtml(key), index < fields.length - 1, childGroup);
+      });
+      lines.push({ html: `${indent}${punctuation('}')}${end}`, group });
+      return;
+    }
+
+    lines.push({ html: indent + prefix + primitiveHtml(node) + end, group });
+  }
+
+  render(value, 0, '', false);
+
+  return lines;
+}
+
+const isNumber = (text: string) => /^\d+$/.test(text);
+
+const paramsOf = (example: Example) => [...Object.entries(example.params), ['limit', '1']];
+
+const paramGroupAttr = (key: string) => (PARAM_GROUP[key] ? `data-k="${PARAM_GROUP[key]}"` : '');
+
+function curlHtml(example: Example) {
+  const query = paramsOf(example)
+    .map(
+      ([key, value]) =>
+        `<span class="q" ${paramGroupAttr(key!)}><i>${key}</i>${punctuation('=')}<b>${escapeHtml(value!)}</b></span>`,
+    )
+    .join(punctuation('&amp;'));
+
+  return `<span class="c">curl</span> <span class="u">"${API_HOST}${example.path}${punctuation('?')}</span>${query}<span class="u">"</span>`;
+}
+
+function typescriptHtml(example: Example) {
+  const valueHtml = (value: string) =>
+    isNumber(value) ? `<em>${value}</em>` : `<b>'${escapeHtml(value)}'</b>`;
+  const args = paramsOf(example)
+    .map(
+      ([key, value]) =>
+        `<span class="q" ${paramGroupAttr(key!)}><i>${key}</i>${punctuation(': ')}${valueHtml(value!)}</span>`,
+    )
+    .join(punctuation(', '));
+
+  return `<span class="c">const</span> { data } = <span class="c">await</span> <span class="v">gh</span>${punctuation('.')}<span class="m">${example.method}</span>({ ${args} });`;
+}
+
+function plainRequests(example: Example) {
+  const args = paramsOf(example)
+    .map(([key, value]) => `${key}: ${isNumber(value!) ? value : `'${value}'`}`)
+    .join(', ');
+
+  return {
+    curl: `curl "${API_HOST}${example.query}"`,
+    ts: `const { data } = await gh.${example.method}({ ${args} });`,
+  };
+}
+
+// display_name is shown only when it differs from name. Built as one string,
+// because whitespace inside <pre> would show.
+function responseHtml(example: Example) {
+  const shown = structuredClone(example.response) as { data: Record<string, Json>[] };
+
+  for (const place of shown.data) {
+    if (place.display_name === place.name) delete place.display_name;
+  }
+
+  return toLines(shown as unknown as Json)
+    .map(
+      (line, index) =>
+        `<span class="line"${line.group ? ` data-k="${line.group}"` : ''} style="--n: ${index}"><span class="ln">${index + 1}</span>${line.html}</span>`,
+    )
+    .join('');
+}
+
+function areaTrail(place: ShownPlace) {
+  const area = place.area ?? {};
+
+  return [area.region?.name, area.district?.name, area.locality?.name, area.neighbourhood?.name].filter(
+    Boolean,
+  );
+}
+
+const attributeNames = (place: ShownPlace) =>
+  Object.keys(place.attributes ?? {}).filter((key) => !key.endsWith('_from'));
+
+function toPanel(example: Example) {
+  const place = example.response.data[0] as ShownPlace;
+
+  return {
+    example,
+    place,
+    json: responseHtml(example),
+    curl: curlHtml(example),
+    ts: typescriptHtml(example),
+    plain: plainRequests(example),
+    trail: areaTrail(place),
+    attrs: attributeNames(place),
+  };
+}
+
+const panels = examples.map(toPanel);
+---
+
+
+<section id="api" class="api">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>One request.<br />The whole answer.</h2>
+        <p class="sub">Every place says what it is, where it is, and where we got it.</p>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href={DOCS_URL}>API reference</a>
+        <a class="btn" href={`${GITHUB_URL}/tree/main/packages/sdk`}>TypeScript SDK</a>
+      </div>
+    </div>
+
+    <div class="frame ticks console" data-console data-lang="curl">
+      <div class="bar">
+        <div class="examples" role="tablist" aria-label="Example requests">
+          {
+            panels.map(({ example }, index) => (
+              <button type="button" role="tab" aria-selected={index === 0 ? 'true' : 'false'} data-ex={example.id}>
+                <b>{example.label}</b>
+                <span>{example.where}</span>
+              </button>
+            ))
+          }
+        </div>
+        <div class="lang" role="group" aria-label="Request language">
+          <button type="button" data-lang="curl" aria-pressed="true">cURL</button>
+          <button type="button" data-lang="ts" aria-pressed="false">TypeScript</button>
+        </div>
+      </div>
+
+      {
+        panels.map(({ example, place, json, curl, ts, plain, trail, attrs }, index) => (
+          <div class="panel" data-panel={example.id} hidden={index !== 0}>
+            <div class="request">
+              <span class="verb">GET</span>
+              <code class="req curl" set:html={curl} />
+              <code class="req ts" set:html={ts} />
+              <button type="button" class="copy" data-copy-curl={plain.curl} data-copy-ts={plain.ts} aria-label="Copy request">
+                Copy
+              </button>
+            </div>
+
+            <div class="out">
+              <pre class="json" aria-label="Response" set:html={json} />
+
+              <ol class="notes">
+                <li data-k="distance">
+                  <span class="t">Nearest first</span>
+                  <p><code>near</code> sorts by distance. This one is <b>{formatDistance(place.distance_m)}</b> from the point.</p>
+                </li>
+                <li data-k="area">
+                  <span class="t">Where it is</span>
+                  <p class="trail">{trail.map((name) => <span>{name}</span>)}</p>
+                  <p>From official boundaries. Filter with <code>region</code>, <code>district</code> or <code>locality</code>.</p>
+                </li>
+                <li data-k="category">
+                  <span class="t">What it is</span>
+                  <p><b>{place.category}</b>, from one category tree shared by every endpoint.</p>
+                </li>
+                {attrs.length > 0 && (
+                  <li data-k="attributes">
+                    <span class="t">What the source adds</span>
+                    <p>{attrs.map((name, position) => <>{position > 0 && ', '}<code>{name}</code></>)}</p>
+                  </li>
+                )}
+                <li data-k="trust">
+                  <span class="t">How sure we are</span>
+                  <div class="meter" style={`--v: ${place.confidence}`}>
+                    <span />
+                    <b>{place.confidence}</b>
+                  </div>
+                  <div class="levels">
+                    {LEVELS.map((level) => <span class:list={{ on: level === place.verification }}>{level}</span>)}
+                  </div>
+                  <p>Filter with <code>min_confidence</code>.</p>
+                </li>
+              </ol>
+            </div>
+
+            <div class="foot">
+              <span class="ok">200 OK</span>
+              <span class="src">
+                source
+                {example.sources.map((source) => (
+                  <a href={source.url} rel="noopener">{source.source} {source.source_id} ↗</a>
+                  <small>{source.license}</small>
+                ))}
+              </span>
+              <a class="fix" href={`${GITHUB_URL}/issues/new?title=${encodeURIComponent(`Correction: ${place.name} (${place.id})`)}`}>
+                Report a mistake ↗
+              </a>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <dl class="options">
+      <div><dt>near</dt><dd>Sort by distance from a point and get <code>distance_m</code>.</dd></div>
+      <div><dt>q</dt><dd>Search names. Forgives typos.</dd></div>
+      <div><dt>region, district, locality</dt><dd>Keep results inside one area.</dd></div>
+      <div><dt>min_confidence</dt><dd>Leave out places we are less sure of.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<script>
+  const ARROW_STEP: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1 };
+
+  const COPIED_FOR_MS = 1400;
+
+  // Restarting the animation replays the response coming in.
+  function replayEntrance(panel: HTMLElement) {
+    panel.classList.remove('in');
+    void panel.offsetWidth;
+    panel.classList.add('in');
+  }
+
+  function setUpTabs(tabs: HTMLButtonElement[], panels: HTMLElement[]) {
+    function show(id: string, focus = false) {
+      for (const tab of tabs) {
+        const selected = tab.dataset.ex === id;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        if (selected && focus) tab.focus();
+      }
+
+      for (const panel of panels) {
+        const visible = panel.dataset.panel === id;
+        panel.hidden = !visible;
+        if (visible) replayEntrance(panel);
+      }
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => show(tab.dataset.ex!));
+
+      tab.addEventListener('keydown', (event) => {
+        const step = ARROW_STEP[event.key];
+        if (!step) return;
+
+        event.preventDefault();
+        show(tabs[(index + step + tabs.length) % tabs.length]!.dataset.ex!, true);
+      });
+    });
+
+    for (const tab of tabs.slice(1)) tab.tabIndex = -1;
+  }
+
+  function setUpLanguages(root: HTMLElement) {
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('.lang button')];
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        root.dataset.lang = button.dataset.lang;
+        buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+      });
+    }
+  }
+
+  // Hovering a field, a note or a query option lights up all three.
+  function setUpHighlights(root: HTMLElement) {
+    function light(group: string | undefined) {
+      root.toggleAttribute('data-focus', !!group);
+
+      for (const element of root.querySelectorAll<HTMLElement>('[data-k]')) {
+        element.classList.toggle('lit', !!group && element.dataset.k === group);
+      }
+    }
+
+    root.addEventListener('pointerover', (event) =>
+      light((event.target as HTMLElement).closest<HTMLElement>('[data-k]')?.dataset.k),
+    );
+    root.addEventListener('pointerleave', () => light(undefined));
+  }
+
+  function setUpCopyButtons(root: HTMLElement) {
+    for (const button of root.querySelectorAll<HTMLButtonElement>('.copy')) {
+      button.addEventListener('click', async () => {
+        const text = root.dataset.lang === 'ts' ? button.dataset.copyTs : button.dataset.copyCurl;
+
+        await navigator.clipboard.writeText(text ?? '');
+        button.textContent = 'Copied';
+        setTimeout(() => {
+          button.textContent = 'Copy';
+        }, COPIED_FOR_MS);
+      });
+    }
+  }
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-console]')) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-ex]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+
+    setUpTabs(tabs, panels);
+    setUpLanguages(root);
+    setUpHighlights(root);
+    setUpCopyButtons(root);
+  }
+</script>
+
+
+<style>
+  .head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  }
+  .actions {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  /* A black console in both themes: the dark palette, set on the console itself. */
+  .console {
+    --panel: #0b0a08;
+    --raise: #1a1712;
+    --hi: var(--d-hi);
+    --text: var(--d-text);
+    --muted: #b6ab94; /* raised from the page's muted for contrast on black */
+    --syn-key: #8cc8ff; /* keys, parameter names */
+    --syn-str: #a8e0a0; /* strings */
+    --syn-num: #ffb86b; /* numbers */
+    --syn-lit: #d4a6ff; /* true, false, null; keywords */
+    --syn-fn: #7ee0d6; /* methods */
+    --syn-punc: #8d8573; /* braces, commas */
+    --accent: var(--d-accent);
+    --line: rgb(247 213 140 / 0.16);
+    --card-line: rgb(233 223 200 / 0.08);
+    --card-line-strong: rgb(233 223 200 / 0.16);
+    --card-head: #121009;
+    font-family: var(--mono);
+    background: var(--panel);
+    border-color: #0b0a08;
+    color: var(--text);
+  }
+  :global([data-theme='dark']) .console {
+    border-color: rgb(233 223 200 / 0.1);
+  }
+
+  /* Example picker and language toggle */
+  .bar {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--card-line);
+    background: var(--card-head);
+  }
+  /* The selected tab's fill must follow the card's rounded corner. */
+  .examples {
+    border-top-left-radius: calc(var(--card-radius) - 1px);
+  }
+  .examples button:first-child {
+    border-top-left-radius: calc(var(--card-radius) - 1px);
+  }
+  .examples {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .examples button {
+    position: relative;
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.95rem 1.25rem 0.9rem;
+    border: 0;
+    border-right: 1px solid var(--card-line);
+    background: none;
+    text-align: left;
+    white-space: nowrap;
+    font: inherit;
+    cursor: pointer;
+    color: var(--muted);
+    transition: color 0.15s ease, background 0.15s ease;
+  }
+  .examples b {
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .examples span {
+    font-size: 0.68rem;
+  }
+  .examples button:hover b,
+  .examples button[aria-selected='true'] b {
+    color: var(--hi);
+  }
+  .examples button[aria-selected='true'] {
+    background: var(--panel);
+  }
+  .examples button[aria-selected='true']::after {
+    content: '';
+    position: absolute;
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: -1px;
+    height: 2px;
+    background: var(--accent);
+  }
+  .examples button:focus-visible,
+  .lang button:focus-visible,
+  .copy:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+  .lang {
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+    padding: 0 0.8rem;
+    flex-shrink: 0;
+  }
+  .lang button {
+    padding: 0.4rem 0.7rem;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    font: inherit;
+    font-size: 0.75rem;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .lang button[aria-pressed='true'] {
+    color: var(--hi);
+    background: var(--raise);
+  }
+
+  /* The request line */
+  .request {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--card-line);
+    font-size: 0.8rem;
+  }
+  .verb {
+    padding: 0.2rem 0.45rem;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    color: var(--hi);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .req {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+    color: var(--text);
+  }
+  [data-lang='curl'] .req.ts,
+  [data-lang='ts'] .req.curl {
+    display: none;
+  }
+  [data-lang='ts'] .verb {
+    visibility: hidden;
+    width: 0;
+    padding: 0;
+    margin-right: -0.9rem;
+  }
+  .req :global(.q) {
+    border-radius: 3px;
+    transition: background 0.15s ease;
+  }
+  .req :global(.q i) {
+    font-style: normal;
+    color: var(--syn-key);
+  }
+  .req :global(.q b) {
+    font-weight: 400;
+    color: var(--syn-str);
+  }
+  .req :global(.q em) {
+    font-style: normal;
+    color: var(--syn-num);
+  }
+  .req :global(.q[data-k]) {
+    cursor: help;
+  }
+  .copy {
+    flex-shrink: 0;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--card-line-strong);
+    border-radius: 6px;
+    background: none;
+    font: inherit;
+    font-size: 0.72rem;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .copy:hover {
+    color: var(--hi);
+  }
+
+  /* Response and notes */
+  .out {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+  .json {
+    margin: 0;
+    padding: 1.1rem 0;
+    font-size: 0.76rem;
+    line-height: 1.75;
+    overflow-x: auto;
+    border-right: 1px solid var(--card-line);
+  }
+  .json :global(.line) {
+    display: block;
+    padding-right: 1.25rem;
+    white-space: pre;
+    transition: background 0.15s ease, opacity 0.2s ease;
+  }
+  .json :global(.ln) {
+    display: inline-block;
+    width: 3.2em;
+    padding-right: 1.1em;
+    text-align: right;
+    color: #6f685a;
+    user-select: none;
+  }
+  .json :global(.k) {
+    color: var(--syn-key);
+  }
+  .json :global(.s) {
+    color: var(--syn-str);
+  }
+  .json :global(.n) {
+    color: var(--syn-num);
+  }
+  .json :global(.b) {
+    color: var(--syn-lit);
+  }
+  .json :global(.p),
+  .req :global(.p) {
+    color: var(--syn-punc);
+  }
+  .req :global(.u) {
+    color: var(--text);
+  }
+  .req :global(.c) {
+    color: var(--syn-lit);
+  }
+  .req :global(.v) {
+    color: var(--hi);
+  }
+  .req :global(.m) {
+    color: var(--syn-fn);
+  }
+
+  .notes {
+    list-style: none;
+    margin: 0;
+    padding: 0.4rem 0;
+  }
+  .notes li {
+    padding: 0.9rem 1.4rem;
+    cursor: default;
+    transition: background 0.15s ease, opacity 0.2s ease;
+  }
+  .notes li + li {
+    border-top: 1px solid var(--card-line);
+  }
+  .t {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-family: var(--sans);
+    font-size: 0.98rem;
+    letter-spacing: -0.01em;
+    color: var(--hi);
+  }
+  .notes p {
+    margin: 0;
+    font-size: 0.74rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .notes p + p {
+    margin-top: 0.35rem;
+  }
+  .notes b,
+  .notes code {
+    font-weight: 500;
+    color: var(--text);
+  }
+  .trail span {
+    color: var(--text);
+  }
+  .trail span + span::before {
+    content: ' › ';
+    color: var(--muted);
+  }
+  .meter {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.74rem;
+    color: var(--hi);
+  }
+  .meter span {
+    position: relative;
+    flex: 1;
+    max-width: 160px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--line);
+  }
+  .meter span::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--v) * 100%);
+    border-radius: 2px;
+    background: var(--accent);
+  }
+  .levels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin: 0.55rem 0 0.45rem;
+  }
+  .levels span {
+    padding: 0.1rem 0.45rem;
+    border: 1px solid var(--card-line-strong);
+    border-radius: 999px;
+    font-size: 0.66rem;
+    color: var(--muted);
+  }
+  .levels span.on {
+    border-color: var(--accent);
+    color: var(--hi);
+  }
+
+  /* Linked highlight: everything else steps back. */
+  [data-focus] .json :global(.line:not(.lit)),
+  [data-focus] .notes li:not(.lit) {
+    opacity: 0.35;
+  }
+  .json :global(.line.lit),
+  .notes li.lit {
+    background: color-mix(in srgb, var(--accent) 9%, transparent);
+  }
+  .req :global(.q.lit) {
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+
+  /* The footer: status, where it came from, how to fix it */
+  .foot {
+    border-radius: 0 0 calc(var(--card-radius) - 1px) calc(var(--card-radius) - 1px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.5rem;
+    padding: 0.85rem 1.25rem;
+    border-top: 1px solid var(--card-line);
+    background: var(--card-head);
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+  .ok {
+    color: #3ccb84;
+    font-weight: 700;
+  }
+  .src {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .src a,
+  .fix {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .src a:hover,
+  .fix:hover {
+    text-decoration: underline;
+  }
+  .fix {
+    margin-left: auto;
+  }
+
+  /* Replay: the response lines arrive top to bottom. */
+  @media (prefers-reduced-motion: no-preference) {
+    .panel.in .json :global(.line) {
+      animation: arrive 0.35s var(--ease) backwards;
+      animation-delay: calc(var(--n) * 14ms);
+    }
+    .panel.in .notes li {
+      animation: arrive 0.4s var(--ease) backwards;
+      animation-delay: 120ms;
+    }
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+
+  /* The options every list takes */
+  .options {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: clamp(2rem, 4vw, 2.75rem) 0 0;
+  }
+  .options div {
+    padding: 0 1.5rem;
+  }
+  .options div:first-child {
+    padding-left: 0;
+  }
+  .options div + div {
+    border-left: 1px solid var(--line);
+  }
+  .options dt {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--hi);
+  }
+  .options dd {
+    margin: 0.4rem 0 0;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .options code {
+    font-size: 0.8rem;
+    color: var(--text);
+  }
+
+  @media (max-width: 900px) {
+    .out {
+      grid-template-columns: 1fr;
+    }
+    .json {
+      border-right: 0;
+      border-bottom: 1px solid var(--card-line);
+    }
+    .options {
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem 0;
+    }
+    .options div:nth-child(odd) {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+  @media (max-width: 640px) {
+    .bar {
+      flex-direction: column;
+      gap: 0;
+    }
+    .lang {
+      padding: 0.5rem 0.8rem;
+      border-top: 1px solid var(--card-line);
+    }
+    .options {
+      grid-template-columns: 1fr;
+    }
+    .options div {
+      padding: 0;
+      border-left: 0 !important;
+    }
+    .fix {
+      margin-left: 0;
+    }
+  }
+</style>

@@ -1,0 +1,379 @@
+[
+  {
+    "id": "schools",
+    "label": "Schools",
+    "method": "schools",
+    "path": "/v1/schools",
+    "params": {
+      "level": "shs",
+      "near": "6.6885,-1.6244"
+    },
+    "where": "Adum, Kumasi",
+    "query": "/v1/schools?level=shs&near=6.6885,-1.6244&limit=1",
+    "response": {
+      "data": [
+        {
+          "id": "gh_pl_kqjwfrnqh8sv",
+          "name": "Armed Forces Senior High/Technical School",
+          "display_name": "Armed Forces Senior High/Technical School",
+          "category": "education.school.shs",
+          "location": {
+            "lat": 6.6921547,
+            "lng": -1.6295063
+          },
+          "area": {
+            "region": {
+              "id": "GH-AH",
+              "name": "Ashanti"
+            },
+            "district": {
+              "id": "gh_ds_qgavs4rvh63t",
+              "name": "Kumasi Metropolitan District",
+              "type": "metropolitan"
+            },
+            "locality": {
+              "id": "gh_lc_pd8cxp7t1182",
+              "name": "Kumasi",
+              "type": "city"
+            },
+            "neighbourhood": {
+              "id": "gh_lc_vhz6vq8ejf8y",
+              "name": "Adum"
+            }
+          },
+          "attributes": {
+            "website": "http://afshts.edu.gh/",
+            "operator": "Ghana Education Service",
+            "isced:level": "3",
+            "operator:type": "public"
+          },
+          "status": "active",
+          "verification": "unverified",
+          "confidence": 0.6,
+          "updated_at": "2026-12-21T14:25:04.173Z",
+          "distance_m": 694
+        }
+      ]
+    },
+    "sources": [
+      {
+        "source": "osm",
+        "source_id": "way/614482168",
+        "license": "ODbL-1.0",
+        "url": "https://www.openstreetmap.org/way/614482168"
+      }
+    ]
+  },
+  {
+    "id": "churches",
+    "label": "Churches",
+    "method": "churches",
+    "path": "/v1/churches",
+    "params": {
+      "q": "icgc",
+      "near": "5.5560,-0.1795"
+    },
+    "where": "Osu, Christiansborg",
+    "query": "/v1/churches?q=icgc&near=5.5560,-0.1795&limit=1",
+    "response": {
+      "data": [
+        {
+          "id": "gh_pl_g5axgbch4xw8",
+          "name": "ICGC",
+          "display_name": "ICGC, Osu",
+          "category": "religion.church",
+          "location": {
+            "lat": 5.5542216,
+            "lng": -0.1804974
+          },
+          "area": {
+            "region": {
+              "id": "GH-AA",
+              "name": "Greater Accra"
+            },
+            "district": {
+              "id": "gh_ds_q9dpna6p9zb4",
+              "name": "Korle-Klottey Municipal District",
+              "type": "municipal"
+            },
+            "locality": {
+              "id": "gh_lc_jz38wkkg6p76",
+              "name": "Christiansborg",
+              "type": "hamlet"
+            },
+            "neighbourhood": {
+              "id": "gh_lc_dkmr574sqtvj",
+              "name": "Osu"
+            }
+          },
+          "attributes": {
+            "religion": "christian",
+            "denomination": "icgc",
+            "denomination_from": "name"
+          },
+          "status": "active",
+          "verification": "unverified",
+          "confidence": 0.55,
+          "updated_at": "2026-12-21T15:19:07.813Z",
+          "distance_m": 226
+        }
+      ]
+    },
+    "sources": [
+      {
+        "source": "osm",
+        "source_id": "node/6710409694",
+        "license": "ODbL-1.0",
+        "url": "https://www.openstreetmap.org/node/6710409694"
+      }
+    ]
+  },
+  {
+    "id": "banks",
+    "label": "Banks",
+    "method": "banks",
+    "path": "/v1/banks",
+    "params": {
+      "near": "4.8975,-1.7553"
+    },
+    "where": "Chapel Hill, Sekondi-Takoradi",
+    "query": "/v1/banks?near=4.8975,-1.7553&limit=1",
+    "response": {
+      "data": [
+        {
+          "id": "gh_pl_acvtk2z34hde",
+          "name": "National Investment Bank",
+          "display_name": "National Investment Bank",
+          "category": "finance.bank",
+          "location": {
+            "lat": 4.8954787,
+            "lng": -1.7552716
+          },
+          "area": {
+            "region": {
+              "id": "GH-WP",
+              "name": "Western"
+            },
+            "district": {
+              "id": "gh_ds_e9cpejtgcs0f",
+              "name": "Sekondi Takoradi Metropolitan District",
+              "type": "metropolitan"
+            },
+            "locality": {
+              "id": "gh_lc_pczqypw18ed3",
+              "name": "Sekondi-Takoradi",
+              "type": "city"
+            },
+            "neighbourhood": {
+              "id": "gh_lc_9ygsh95f2smy",
+              "name": "Chapel Hill"
+            }
+          },
+          "digital_address": "WS-247-1701",
+          "attributes": {
+            "brand": "National Investment Bank",
+            "operator": "National Investment Bank Limited",
+            "opening_hours": "Mo-Fr 08:30-16:00; PH off"
+          },
+          "status": "active",
+          "verification": "unverified",
+          "confidence": 0.6,
+          "updated_at": "2026-12-21T16:23:31.980Z",
+          "distance_m": 224
+        }
+      ]
+    },
+    "sources": [
+      {
+        "source": "osm",
+        "source_id": "node/2024377650",
+        "license": "ODbL-1.0",
+        "url": "https://www.openstreetmap.org/node/2024377650"
+      }
+    ]
+  },
+  {
+    "id": "hospitals",
+    "label": "Hospitals",
+    "method": "hospitals",
+    "path": "/v1/hospitals",
+    "params": {
+      "near": "6.6920,-1.6230"
+    },
+    "where": "Adum, Kumasi",
+    "query": "/v1/hospitals?near=6.6920,-1.6230&limit=1",
+    "response": {
+      "data": [
+        {
+          "id": "gh_pl_jcxb392b38zb",
+          "name": "Komfo Anokye Teaching Hospital",
+          "display_name": "Komfo Anokye Teaching Hospital",
+          "category": "health.hospital",
+          "location": {
+            "lat": 6.6967953,
+            "lng": -1.6297951
+          },
+          "area": {
+            "region": {
+              "id": "GH-AH",
+              "name": "Ashanti"
+            },
+            "district": {
+              "id": "gh_ds_qgavs4rvh63t",
+              "name": "Kumasi Metropolitan District",
+              "type": "metropolitan"
+            },
+            "locality": {
+              "id": "gh_lc_pd8cxp7t1182",
+              "name": "Kumasi",
+              "type": "city"
+            },
+            "neighbourhood": {
+              "id": "gh_lc_vhz6vq8ejf8y",
+              "name": "Adum"
+            }
+          },
+          "attributes": {
+            "website": "http://www.kathhsp.org",
+            "wikidata": "Q6428308",
+            "emergency": "yes",
+            "ownership": "government",
+            "emergency_from": "tag",
+            "ownership_from": "name"
+          },
+          "status": "active",
+          "verification": "unverified",
+          "confidence": 0.55,
+          "updated_at": "2026-12-21T16:31:51.993Z",
+          "distance_m": 920
+        }
+      ]
+    },
+    "sources": [
+      {
+        "source": "osm",
+        "source_id": "way/556253601",
+        "license": "ODbL-1.0",
+        "url": "https://www.openstreetmap.org/way/556253601"
+      }
+    ]
+  },
+  {
+    "id": "police",
+    "label": "Police",
+    "method": "emergency",
+    "path": "/v1/emergency",
+    "params": {
+      "type": "police",
+      "near": "5.6037,-0.1870"
+    },
+    "where": "Airport Residential Area, Legon",
+    "query": "/v1/emergency?type=police&near=5.6037,-0.1870&limit=1",
+    "response": {
+      "data": [
+        {
+          "id": "gh_pl_wb8jx2sekpmt",
+          "name": "Airport Police Station",
+          "display_name": "Airport Police Station",
+          "category": "emergency.police",
+          "location": {
+            "lat": 5.6074516,
+            "lng": -0.1766364
+          },
+          "area": {
+            "region": {
+              "id": "GH-AA",
+              "name": "Greater Accra"
+            },
+            "district": {
+              "id": "gh_ds_kxb11k4hf35z",
+              "name": "La-Dade-Kotopon Municipal District",
+              "type": "municipal"
+            },
+            "locality": {
+              "id": "gh_lc_3ssy3f8spvxa",
+              "name": "Legon",
+              "type": "town"
+            },
+            "neighbourhood": {
+              "id": "gh_lc_pwp1f82st61m",
+              "name": "Airport City"
+            }
+          },
+          "status": "active",
+          "verification": "unverified",
+          "confidence": 0.55,
+          "updated_at": "2026-12-21T16:17:20.144Z",
+          "distance_m": 1221
+        }
+      ]
+    },
+    "sources": [
+      {
+        "source": "osm",
+        "source_id": "node/30729986",
+        "license": "ODbL-1.0",
+        "url": "https://www.openstreetmap.org/node/30729986"
+      }
+    ]
+  },
+  {
+    "id": "heritage",
+    "label": "Heritage",
+    "method": "tourism",
+    "path": "/v1/tourism",
+    "params": {
+      "type": "heritage",
+      "near": "5.0847,-1.3509"
+    },
+    "where": "Elmina",
+    "query": "/v1/tourism?type=heritage&near=5.0847,-1.3509&limit=1",
+    "response": {
+      "data": [
+        {
+          "id": "gh_pl_t93rkep6y1b9",
+          "name": "Fort Coenraadsburg",
+          "display_name": "Fort Coenraadsburg",
+          "category": "tourism.heritage",
+          "location": {
+            "lat": 5.0848366,
+            "lng": -1.3507923
+          },
+          "area": {
+            "region": {
+              "id": "GH-CP",
+              "name": "Central"
+            },
+            "district": {
+              "id": "gh_ds_4hkvmh5vjqws",
+              "name": "Komenda/Edina/Eguafo/Abirem Municipal District",
+              "type": "municipal"
+            },
+            "locality": {
+              "id": "gh_lc_jy6bszcmwkwp",
+              "name": "Elmina",
+              "type": "town"
+            }
+          },
+          "attributes": {
+            "heritage": "1",
+            "wikidata": "Q478471"
+          },
+          "status": "active",
+          "verification": "unverified",
+          "confidence": 0.55,
+          "updated_at": "2026-12-21T19:05:01.158Z",
+          "distance_m": 19
+        }
+      ]
+    },
+    "sources": [
+      {
+        "source": "osm",
+        "source_id": "way/515964037",
+        "license": "ODbL-1.0",
+        "url": "https://www.openstreetmap.org/way/515964037"
+      }
+    ]
+  }
+]

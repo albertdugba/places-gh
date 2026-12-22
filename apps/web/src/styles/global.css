@@ -1,0 +1,393 @@
+/*
+ * PlacesGH site styles.
+ * One hue (gold, for the Gold Coast) in tints, thin large type, monospace for
+ * anything you'd click or copy. Dark by default; light mode swaps the palettes,
+ * and `.flip` sections always use the opposite one for contrast.
+ */
+:root {
+  /* dark palette */
+  --d-bg: #0a0907;
+  --d-panel: #12100c;
+  --d-raise: #19160f;
+  --d-hi: #fbf5e6; /* headings */
+  --d-text: #e9dfc8; /* body */
+  --d-muted: #9d917a;
+  --d-accent: #f7d58c; /* subtitles, highlights */
+  --d-line: rgb(247 213 140 / 0.14);
+  --d-line-2: rgb(247 213 140 / 0.26);
+  --d-btn: #f6ecd6;
+  --d-btn-ink: #0a0907;
+
+  /* light palette */
+  --l-bg: #faf6ec;
+  --l-panel: #ffffff;
+  --l-raise: #f2ecdd;
+  --l-hi: #0b0a08;
+  --l-text: #2a251b;
+  --l-muted: #74695a;
+  --l-accent: #a8812a;
+  --l-line: rgb(42 37 27 / 0.12);
+  --l-line-2: rgb(42 37 27 / 0.22);
+  --l-btn: #16130d;
+  --l-btn-ink: #faf6ec;
+
+  --sans: "Geist Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+  --max: 1200px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Page palette. Names used by components: --bg --panel --raise --hi --text
+   --muted --accent --line --line-2 --btn --btn-ink, plus --green/--red/--gold
+   for data colours (map dots, markers). */
+:root,
+:root[data-theme="dark"] {
+  --bg: var(--d-bg);
+  --panel: var(--d-panel);
+  --raise: var(--d-raise);
+  --hi: var(--d-hi);
+  --text: var(--d-text);
+  --muted: var(--d-muted);
+  --accent: var(--d-accent);
+  --line: var(--d-line);
+  --line-2: var(--d-line-2);
+  --btn: var(--d-btn);
+  --btn-ink: var(--d-btn-ink);
+  --f-bg: var(--l-bg);
+  --f-panel: var(--l-panel);
+  --f-raise: var(--l-raise);
+  --f-hi: var(--l-hi);
+  --f-text: var(--l-text);
+  --f-muted: var(--l-muted);
+  --f-accent: var(--l-accent);
+  --f-line: var(--l-line);
+  --f-line-2: var(--l-line-2);
+  --f-btn: var(--l-btn);
+  --f-btn-ink: var(--l-btn-ink);
+  --gold: #f7d58c;
+  --green: #5fd39a;
+  --red: #ff7a6b;
+  --shadow: #000000;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: var(--l-bg);
+  --panel: var(--l-panel);
+  --raise: var(--l-raise);
+  --hi: var(--l-hi);
+  --text: var(--l-text);
+  --muted: var(--l-muted);
+  --accent: var(--l-accent);
+  --line: var(--l-line);
+  --line-2: var(--l-line-2);
+  --btn: var(--l-btn);
+  --btn-ink: var(--l-btn-ink);
+  --f-bg: var(--d-bg);
+  --f-panel: var(--d-panel);
+  --f-raise: var(--d-raise);
+  --f-hi: var(--d-hi);
+  --f-text: var(--d-text);
+  --f-muted: var(--d-muted);
+  --f-accent: var(--d-accent);
+  --f-line: var(--d-line);
+  --f-line-2: var(--d-line-2);
+  --f-btn: var(--d-btn);
+  --f-btn-ink: var(--d-btn-ink);
+  --gold: #b58300;
+  --green: #138a57;
+  --red: #c23a2f;
+  --shadow: #3a3320;
+  color-scheme: light;
+}
+
+/* The page palette, captured at the root so a block inside .flip can switch back. */
+:root {
+  --p-bg: var(--bg);
+  --p-panel: var(--panel);
+  --p-raise: var(--raise);
+  --p-hi: var(--hi);
+  --p-text: var(--text);
+  --p-muted: var(--muted);
+  --p-accent: var(--accent);
+  --p-line: var(--line);
+  --p-line-2: var(--line-2);
+}
+.unflip {
+  --bg: var(--p-bg);
+  --panel: var(--p-panel);
+  --raise: var(--p-raise);
+  --hi: var(--p-hi);
+  --text: var(--p-text);
+  --muted: var(--p-muted);
+  --accent: var(--p-accent);
+  --line: var(--p-line);
+  --line-2: var(--p-line-2);
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* The contrast section: always the other palette. */
+.flip {
+  --bg: var(--f-bg);
+  --panel: var(--f-panel);
+  --raise: var(--f-raise);
+  --hi: var(--f-hi);
+  --text: var(--f-text);
+  --muted: var(--f-muted);
+  --accent: var(--f-accent);
+  --line: var(--f-line);
+  --line-2: var(--f-line-2);
+  --btn: var(--f-btn);
+  --btn-ink: var(--f-btn-ink);
+  background: var(--bg);
+  color: var(--text);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+a {
+  color: inherit;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 10;
+  background: var(--btn);
+  color: var(--btn-ink);
+  padding: 0.5rem 1rem;
+}
+
+.wrap {
+  width: min(100% - 3rem, var(--max));
+  margin-inline: auto;
+}
+
+section {
+  padding-block: clamp(5rem, 12vw, 10rem);
+}
+
+/* Type: very large, very light. */
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 300;
+  color: var(--hi);
+}
+h1 {
+  font-size: clamp(3rem, 7vw, 5.25rem);
+  font-weight: 200;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+h2 {
+  font-size: clamp(2.25rem, 4.6vw, 3.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+h3 {
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+/* The tinted subtitle under a heading. */
+.sub {
+  margin: 0.9rem 0 0;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 250;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  max-width: 30ch;
+}
+
+.body {
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  max-width: 52ch;
+}
+
+/* Monospace buttons and chips. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 46px;
+  padding: 0 1.35rem;
+  border-radius: 6px;
+  border: 1px solid var(--card-line-strong);
+  font-family: var(--mono);
+  font-size: 0.86rem;
+  letter-spacing: 0.02em;
+  color: var(--hi);
+  text-decoration: none;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+.btn:hover {
+  border-color: color-mix(in srgb, var(--text) 30%, transparent);
+}
+.btn.primary {
+  background: var(--btn);
+  border-color: var(--btn);
+  color: var(--btn-ink);
+}
+.btn.primary:hover {
+  background: color-mix(in srgb, var(--btn) 88%, var(--bg));
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--card-line-strong);
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--hi);
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+.chip:hover {
+  border-color: color-mix(in srgb, var(--text) 30%, transparent);
+}
+.chip::after {
+  content: "↗";
+  color: var(--muted);
+}
+
+/* Read by screen readers, not shown. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Small monospace caption. */
+.caption {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+
+/* Cards. Tokens are declared again on .flip/.unflip so they follow the palette. */
+:root,
+.flip,
+.unflip {
+  /* Neutral hairlines (not gold) so cards sit quietly on the page. */
+  --card-line: color-mix(in srgb, var(--text) 9%, transparent);
+  --card-line-strong: color-mix(in srgb, var(--text) 14%, transparent);
+  /* A faint wash for a card's header and footer strips. */
+  --card-head: color-mix(in srgb, var(--text) 2.5%, transparent);
+  --card-radius: 14px;
+}
+
+/* Product UI panels: API previews, the code sample, the map. */
+.frame {
+  position: relative;
+  border: 1px solid var(--card-line);
+  border-radius: var(--card-radius);
+  background: var(--panel);
+}
+/* No overflow clipping (the ticks sit outside the card), so round the
+   first and last strips to match the corners instead. */
+.frame > :first-child {
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+}
+.frame > :last-child {
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+}
+/* Corner ticks, like a viewfinder. */
+.ticks::before,
+.ticks::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--accent);
+  opacity: 0.7;
+  pointer-events: none;
+}
+.ticks::before {
+  top: -6px;
+  left: -6px;
+  border-right: 0;
+  border-bottom: 0;
+}
+.ticks::after {
+  right: -6px;
+  bottom: -6px;
+  border-left: 0;
+  border-top: 0;
+}
+/* Header and footer strips inside a card. */
+.card-head,
+.card-foot {
+  background: var(--card-head);
+}
+
+/* Honour the system setting: !important beats per-component animations. */
+/* biome-ignore-start lint/complexity/noImportantStyles: must override component styles */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+/* biome-ignore-end lint/complexity/noImportantStyles: must override component styles */

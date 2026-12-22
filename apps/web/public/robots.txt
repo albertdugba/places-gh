@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://placesgh.dev/sitemap-index.xml

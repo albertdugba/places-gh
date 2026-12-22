@@ -1,0 +1,42 @@
+{
+  "name": "@placesgh/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 4321",
+    "build": "astro build",
+    "preview": "astro preview --port 4321",
+    "data": "tsx --env-file=../../.env scripts/generate-data.ts && tsx scripts/og-image.ts",
+    "typecheck": "astro check",
+    "og": "tsx scripts/og-image.ts",
+    "examples": "tsx scripts/fetch-examples.ts"
+  },
+  "dependencies": {
+    "@astrojs/react": "^6.0.6",
+    "@astrojs/sitemap": "^3.7.8",
+    "@base-ui/react": "^1.10.0",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@placesgh/categories": "workspace:*",
+    "@placesgh/sdk": "workspace:*",
+    "@remold-ui/canvas": "0.2.2",
+    "@remold-ui/core": "0.2.2",
+    "@remold-ui/dom": "0.2.2",
+    "astro": "^6.4.8",
+    "lucide-static": "^1.94.0",
+    "mapbox-gl": "^3.37.1",
+    "maplibre-gl": "^6.23.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@placesgh/db": "workspace:*",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "drizzle-orm": "^0.45.4",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3"
+  }
+}

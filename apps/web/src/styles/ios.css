@@ -1,0 +1,358 @@
+/* iOS 26 look for the Playground inside the iPad: system colours,
+   SF type, Liquid Glass and its controls. */
+
+.ios {
+  --bg: #fff;
+  --grouped: #f2f2f7;
+  --cell: #fff;
+  --label: #000;
+  --label2: rgb(60 60 67 / 0.6);
+  --label3: rgb(60 60 67 / 0.3);
+  --sep: rgb(60 60 67 / 0.16);
+  --fill: rgb(120 120 128 / 0.12);
+  --fill2: rgb(120 120 128 / 0.2);
+  --green: #34c759;
+  --red: #ff3b30;
+  --orange: #ff9500;
+  --glass: rgb(255 255 255 / 0.66);
+  --glass-edge: rgb(255 255 255 / 0.9);
+  --seg-on: #fff;
+  --tint: #007aff;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Inter", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.29;
+  letter-spacing: -0.41px;
+  color: var(--label);
+  -webkit-font-smoothing: antialiased;
+}
+[data-theme="dark"] .ios {
+  --bg: #000;
+  --grouped: #000;
+  --cell: #1c1c1e;
+  --label: #fff;
+  --label2: rgb(235 235 245 / 0.6);
+  --label3: rgb(235 235 245 / 0.3);
+  --sep: rgb(84 84 88 / 0.55);
+  --fill: rgb(120 120 128 / 0.24);
+  --fill2: rgb(120 120 128 / 0.32);
+  --green: #30d158;
+  --red: #ff453a;
+  --orange: #ff9f0a;
+  --glass: rgb(40 40 44 / 0.62);
+  --glass-edge: rgb(255 255 255 / 0.16);
+  --seg-on: #636366;
+}
+:where(.ios) :where(button, input, select) {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+:where(.ios) :where(button) {
+  cursor: pointer;
+}
+.ios svg {
+  display: block;
+}
+
+/* Liquid Glass */
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(16px) saturate(1.8);
+  -webkit-backdrop-filter: blur(16px) saturate(1.8);
+  box-shadow:
+    inset 0 1px 0.5px var(--glass-edge),
+    inset 0 0 0 0.5px color-mix(in srgb, var(--glass-edge) 60%, transparent),
+    0 8px 24px -6px rgb(0 0 0 / 0.18);
+}
+.glass-circle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--label);
+}
+.glass-circle svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2.2;
+}
+
+/* Type */
+.ios-large {
+  margin: 0;
+  font-size: 34px;
+  line-height: 41px;
+  font-weight: 700;
+  letter-spacing: 0.37px;
+}
+.ios-section {
+  margin: 0;
+  padding: 0 32px 7px;
+  font-size: 13px;
+  letter-spacing: -0.08px;
+  color: var(--label2);
+  text-transform: uppercase;
+}
+
+/* Segmented control (iOS 26 capsule). The highlight is .tab-pill, moved by Remold. */
+.ios-seg {
+  display: flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--fill);
+}
+.ios-seg [role="tab"] {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.15px;
+  white-space: nowrap;
+}
+.ios-seg [aria-selected="true"] {
+  font-weight: 600;
+}
+.ios-seg .tab-pill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--seg-on);
+  box-shadow:
+    0 3px 8px rgb(0 0 0 / 0.12),
+    0 0 0 0.5px rgb(0 0 0 / 0.04);
+}
+
+/* Filter capsules */
+.ios-chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0 16px;
+}
+.ios-chip {
+  flex: none;
+  height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fill);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.24px;
+}
+.ios-chip[aria-pressed="true"] {
+  background: var(--tint);
+  color: #fff;
+}
+
+/* Inset grouped list */
+.ios-list {
+  margin: 0 16px;
+  padding: 0;
+  list-style: none;
+  border-radius: 26px;
+  background: var(--cell);
+  overflow: hidden;
+}
+.ios-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 16px;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+button.ios-row:active {
+  background: var(--fill);
+}
+.ios-list > li + li > .ios-row {
+  box-shadow:
+    inset 58px 0.5px 0 -0.25px var(--cell),
+    inset 0 0.5px 0 0 var(--sep);
+}
+.ios-row .grow {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+.ios-row .t {
+  font-size: 17px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ios-row .s {
+  font-size: 15px;
+  letter-spacing: -0.24px;
+  color: var(--label2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ios-row .v {
+  font-size: 15px;
+  color: var(--label2);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.ios-row .chev {
+  width: 14px;
+  height: 14px;
+  color: var(--label3);
+  stroke-width: 3;
+}
+
+/* App icon tile (the coloured square in Settings rows) */
+.ios-tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--c, var(--tint));
+  color: #fff;
+}
+.ios-tile svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.2;
+}
+
+/* Buttons */
+.ios-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 52px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--tint);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.ios-btn:disabled {
+  background: var(--fill2);
+  color: var(--label3);
+}
+.ios-btn svg {
+  width: 19px;
+  height: 19px;
+}
+.ios-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--fill);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--label2);
+}
+.ios-tag.green {
+  background: color-mix(in srgb, var(--green) 18%, transparent);
+  color: var(--green);
+}
+.ios-tag.tint {
+  background: color-mix(in srgb, var(--tint) 16%, transparent);
+  color: var(--tint);
+}
+
+/* Rolling digits */
+.roll-d {
+  display: inline-block;
+  height: 1.2em;
+  line-height: 1.2em;
+  overflow: hidden;
+  vertical-align: top;
+}
+.roll-d > span {
+  display: flex;
+  flex-direction: column;
+}
+.roll-d > span > span {
+  height: 1.2em;
+}
+.roll-c {
+  display: inline-block;
+  line-height: 1.2em;
+  vertical-align: top;
+}
+
+/* Activity indicator */
+.ios-spin {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: ios-spin 0.7s linear infinite;
+}
+@keyframes ios-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* App screens inside the phone */
+.app {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--grouped);
+}
+.app[hidden],
+.app [hidden] {
+  /* biome-ignore lint/complexity/noImportantStyles: hidden must win over component display rules */
+  display: none !important;
+}
+.app .scroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 59px 0 130px;
+}
+.app .scroll::-webkit-scrollbar {
+  display: none;
+}
+/* Maps: keep attribution visible above whatever covers the bottom. */
+.app
+  .map
+  :is(
+    .mapboxgl-ctrl-bottom-left,
+    .mapboxgl-ctrl-bottom-right,
+    .maplibregl-ctrl-bottom-left,
+    .maplibregl-ctrl-bottom-right
+  ) {
+  bottom: var(--map-bottom, 0px);
+}
+/* Without the frame (on phones) there is no status bar to clear. */
+@media (max-width: 480px) {
+  .app .scroll {
+    padding-top: 20px;
+  }
+}

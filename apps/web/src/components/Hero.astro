@@ -1,0 +1,347 @@
+---
+import branch from 'lucide-static/icons/git-branch.svg?raw';
+import { DOCS_URL, GITHUB_URL } from '../config';
+import stats from '../data/stats.json';
+import { formatCount } from '../lib/format';
+import LiveMap from './LiveMap.astro';
+
+type View = [count: string, label: string];
+
+const view = (count: number, label: string): View => [formatCount(count), label];
+
+const { parts } = stats;
+
+// Each cell shows a total, then turns through two of its parts. All real counts.
+const strip: View[][] = [
+  [
+    view(stats.schools, 'schools'),
+    view(parts.shs, 'senior high schools'),
+    view(parts.universities, 'universities'),
+  ],
+  [
+    view(stats.churches + stats.mosques, 'churches & mosques'),
+    view(stats.churches, 'churches'),
+    view(stats.mosques, 'mosques'),
+  ],
+  [view(stats.banking, 'banks & ATMs'), view(parts.banks, 'bank branches'), view(parts.atms, 'ATMs')],
+  [
+    view(stats.health, 'health facilities'),
+    view(parts.hospitals, 'hospitals'),
+    view(parts.pharmacies, 'pharmacies'),
+  ],
+  [
+    view(stats.public, 'public services'),
+    view(parts.police, 'police stations'),
+    view(parts.courts, 'courts'),
+  ],
+  [
+    view(stats.tourism, 'hotels & sights'),
+    view(parts.hotels, 'hotels'),
+    view(parts.heritage, 'heritage sites'),
+  ],
+];
+---
+
+
+<div class="hero">
+  <div class="wrap inner">
+    <div class="copy">
+      <a class="oss" href={GITHUB_URL}>
+        <span class="icon" set:html={branch} />
+        <b>Open source</b>
+        <span class="lic">MIT code · ODbL data</span>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+      <h1>Every place in Ghana</h1>
+      <p class="sub">Schools, hospitals, churches, banks, police stations and courts. One open API.</p>
+      <div class="cta">
+        <a class="btn primary" href={DOCS_URL}>Explore the API docs</a>
+        <a class="btn" href="#playground">Try the live map</a>
+      </div>
+    </div>
+    <figure class="map">
+      <div class="map-frame">
+        <LiveMap />
+      </div>
+    </figure>
+  </div>
+  <div class="wrap">
+    <ul class="strip" aria-label="What's in PlacesGH" data-strip>
+      {
+        strip.map((views) => (
+          <li data-views={JSON.stringify(views)} aria-label={views.map(([count, label]) => `${count} ${label}`).join(', ')}>
+            <b aria-hidden="true">{views[0]![0]}</b>
+            <span aria-hidden="true">{views[0]![1]}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>
+
+<script>
+  import { formatCount } from '../lib/format';
+
+  // The strip counts up when it comes into view, then each cell turns through
+  // its parts, one cell after another like a wave. Letters morph with remold.
+  type View = [count: string, label: string];
+
+  type Cell = { item: HTMLElement; count: HTMLElement; label: HTMLElement; views: View[]; shown: number; hovered: boolean };
+
+  const COUNT_UP_STEPS = [0.18, 0.52, 0.86];
+  const COUNT_UP_STAGGER_MS = 90;
+  const COUNT_UP_STEP_MS = 40;
+  const WAVE_INTERVAL_MS = 1100;
+
+  const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  let morphText: typeof import('@remold-ui/dom').morphText;
+  let inView = false;
+
+  function toCell(item: HTMLElement): Cell {
+    return {
+      item,
+      count: item.querySelector('b')!,
+      label: item.querySelector('span')!,
+      views: JSON.parse(item.dataset.views ?? '[]') as View[],
+      shown: 0,
+      hovered: false,
+    };
+  }
+
+  function trackHover(cell: Cell) {
+    cell.item.addEventListener('pointerenter', () => {
+      cell.hovered = true;
+    });
+    cell.item.addEventListener('pointerleave', () => {
+      cell.hovered = false;
+    });
+  }
+
+  async function countUp(cell: Cell, index: number) {
+    const [finalCount] = cell.views[0]!;
+    const total = Number(finalCount.replaceAll(',', ''));
+
+    cell.count.textContent = '0';
+    await wait(index * COUNT_UP_STAGGER_MS);
+
+    for (const share of COUNT_UP_STEPS) {
+      await morphText(cell.count, formatCount(Math.round(total * share)));
+      await wait(COUNT_UP_STEP_MS);
+    }
+
+    await morphText(cell.count, finalCount);
+  }
+
+  async function showNextView(cell: Cell) {
+    cell.shown = (cell.shown + 1) % cell.views.length;
+    const [count, label] = cell.views[cell.shown]!;
+
+    cell.item.classList.toggle('part', cell.shown !== 0);
+    await Promise.all([morphText(cell.count, count), morphText(cell.label, label)]);
+  }
+
+  async function wave(cells: Cell[]) {
+    for (let turn = 0; ; ) {
+      await wait(WAVE_INTERVAL_MS);
+      if (document.hidden || !inView) continue;
+
+      const cell = cells[turn % cells.length]!;
+      turn += 1;
+
+      if (!cell.hovered) await showNextView(cell);
+    }
+  }
+
+  async function animate(cells: Cell[]) {
+    ({ morphText } = await import('@remold-ui/dom'));
+
+    await Promise.all(cells.map(countUp));
+    await wave(cells);
+  }
+
+  function startWhenVisible(strip: HTMLElement, cells: Cell[]) {
+    let started = false;
+
+    new IntersectionObserver(([entry]) => {
+      inView = !!entry?.isIntersecting;
+
+      if (inView && !started) {
+        started = true;
+        animate(cells).catch(() => {});
+      }
+    }).observe(strip);
+  }
+
+  const strip = document.querySelector<HTMLElement>('[data-strip]');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (strip && !reducedMotion) {
+    const cells = [...strip.querySelectorAll<HTMLElement>('li')].map(toCell);
+
+    cells.forEach(trackHover);
+    startWhenVisible(strip, cells);
+  }
+</script>
+
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+  }
+  .inner {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 2rem;
+    align-items: center;
+    min-height: min(78vh, 760px);
+    padding-block: 3rem 2rem;
+  }
+  h1 {
+    max-width: 9ch;
+  }
+  /* The open-source line above the heading: one quiet link to the repo. */
+  .oss {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.6rem;
+    padding: 0.4rem 0.85rem 0.4rem 0.6rem;
+    border: 1px solid var(--card-line-strong);
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .oss:hover {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+  .oss .icon {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    color: var(--accent);
+  }
+  .oss .icon :global(svg) {
+    width: 13px;
+    height: 13px;
+  }
+  .oss b {
+    font-weight: 500;
+    color: var(--hi);
+  }
+  .oss .lic {
+    padding-left: 0.6rem;
+    border-left: 1px solid var(--card-line-strong);
+  }
+  .oss .go {
+    color: var(--accent);
+    transition: transform 0.15s ease;
+  }
+  .oss:hover .go {
+    transform: translate(2px, -2px);
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 2.25rem;
+  }
+  .map {
+    margin: 0;
+    padding: 1rem 2.5rem;
+    animation: rise 1.1s var(--ease) both;
+  }
+  .map-frame {
+    position: relative;
+    max-width: 470px;
+    margin-inline: auto;
+  }
+  .strip {
+    list-style: none;
+    margin: 0;
+    padding: 1.6rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1rem 1.25rem;
+    border-top: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .strip li {
+    display: grid;
+    gap: 0.35rem;
+    white-space: nowrap;
+    cursor: default;
+  }
+  /* Bold numbers filled with the flag: red over gold over green. Letters that
+     remold morphs are spans of their own, so they get the same fill. */
+  .strip b {
+    font-family: var(--sans);
+    font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  .strip b,
+  .strip b :global(*) {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    background: linear-gradient(
+      to bottom,
+      var(--flag-red) 0 41%,
+      var(--flag-gold) 41% 66%,
+      var(--flag-green) 66% 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .strip {
+    --flag-red: #ef4450;
+    --flag-gold: #fcd116;
+    --flag-green: #2bb673;
+  }
+  :global([data-theme='light']) .strip {
+    --flag-red: #c0101f;
+    --flag-gold: #d9a400;
+    --flag-green: #006b3f;
+  }
+  /* A part, not the total: the label takes the accent. */
+  .strip li.part span {
+    color: var(--accent);
+  }
+  @media (max-width: 1100px) {
+    .strip {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      font-size: 0.74rem;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+  }
+  @media (max-width: 900px) {
+    .inner {
+      grid-template-columns: 1fr;
+      min-height: 0;
+    }
+    .map {
+      padding: 0 1rem;
+    }
+  }
+</style>

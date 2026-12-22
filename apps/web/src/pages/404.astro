@@ -1,0 +1,17 @@
+---
+import Footer from '../components/Footer.astro';
+import Nav from '../components/Nav.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found · PlacesGH" description="This page doesn't exist.">
+  <Nav />
+  <main id="main" class="wrap" style="padding-block: 8rem; text-align: center">
+    <p class="caption">404</p>
+    <h1 style="font-size: clamp(2rem, 5vw, 3.5rem)">This place isn't on the map.</h1>
+    <p class="body" style="margin-inline: auto">
+      Try the <a href="/">home page</a>, or the API docs to find what you need.
+    </p>
+  </main>
+  <Footer />
+</Base>
