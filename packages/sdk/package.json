@@ -1,0 +1,21 @@
+{
+  "name": "@placesgh/sdk",
+  "version": "0.0.0",
+  "description": "TypeScript client for the PlacesGH API",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "generate": "openapi-typescript http://localhost:3000/openapi.json -o src/openapi.ts",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "openapi-fetch": "^0.17.0"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.13.0",
+    "typescript": "^6.0.3"
+  }
+}
