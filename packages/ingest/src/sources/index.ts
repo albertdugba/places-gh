@@ -1,0 +1,21 @@
+import type { Source } from '../define-source';
+import mohHealthFacilities from './moh-health-facilities';
+import osmEducation from './osm-education';
+import osmFinance from './osm-finance';
+import osmHealth from './osm-health';
+import osmLeisure from './osm-leisure';
+import osmPublic from './osm-public';
+import osmWorship from './osm-worship';
+import overturePlaces, { overtureWorship } from './overture-places';
+
+export const sources: Source[] = [
+  osmFinance,
+  osmEducation,
+  osmWorship,
+  osmHealth,
+  osmPublic,
+  osmLeisure,
+  overturePlaces,
+  overtureWorship,
+  mohHealthFacilities,
+];

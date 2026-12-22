@@ -1,0 +1,23 @@
+{
+  "name": "@placesgh/ingest",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ingest": "tsx --env-file=../../.env src/run.ts",
+    "typecheck": "tsc",
+    "test": "tsx --test src/**/*.test.ts src/*.test.ts",
+    "verify:pharmacies": "tsx --env-file=../../.env src/verify/pharmacy-council.ts",
+    "suggestions": "tsx --env-file=../../.env src/suggestions.ts",
+    "merge-duplicates": "tsx --env-file=../../.env src/merge-duplicates.ts",
+    "dry-run": "tsx --env-file=../../.env src/dry-run.ts",
+    "capitals": "tsx --env-file=../../.env src/areas/apply-capitals.ts"
+  },
+  "dependencies": {
+    "@duckdb/node-api": "2.0.1-r.2",
+    "@placesgh/categories": "workspace:*",
+    "@placesgh/db": "workspace:*",
+    "csv-parse": "^7.0.3",
+    "drizzle-orm": "^0.45.4"
+  }
+}
