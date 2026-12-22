@@ -1,5 +1,5 @@
 # One image for the API and the data loader (see docker-compose.yml).
-FROM node:22-slim
+FROM node:26-slim
 
 # psql 17 to match the database, so it can read snapshots made by pg_dump 17.
 RUN apt-get update \
@@ -10,7 +10,8 @@ RUN apt-get update \
 
 ENV PNPM_HOME=/pnpm
 ENV PATH=$PNPM_HOME:$PATH
-RUN corepack enable
+# Node 25+ no longer bundles corepack; it still pins pnpm to packageManager.
+RUN npm install -g corepack@latest && corepack enable
 WORKDIR /app
 
 # Dependencies first, so code changes don't download them again.
