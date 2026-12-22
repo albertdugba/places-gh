@@ -1,0 +1,1191 @@
+---
+// The live map's markup. Its behaviour lives in src/lib/playground.
+import '../styles/ios.css';
+import {
+  AGENCIES,
+  CHRISTIAN_DENOMINATIONS,
+  categories,
+  DENOMINATIONS,
+  MUSLIM_DENOMINATIONS,
+} from '@placesgh/categories';
+import GlassSelect, { type OptionGroup } from './GlassSelect';
+import IPad from './IPad.astro';
+
+const christian = CHRISTIAN_DENOMINATIONS.toSorted((first, second) =>
+  DENOMINATIONS[first].name.localeCompare(DENOMINATIONS[second].name),
+);
+
+const tabs = [
+  { id: 'schools', label: 'Schools', color: '#f5c542' },
+  { id: 'churches', label: 'Churches', color: '#7ee0b0' },
+  { id: 'mosques', label: 'Mosques', color: '#2fb67c' },
+  { id: 'banks', label: 'Banks', color: '#ff7a7f' },
+  { id: 'atms', label: 'ATMs', color: '#e5484d' },
+  { id: 'forex-bureaus', label: 'Forex', color: '#8fb3ff' },
+  { id: 'hospitals', label: 'Hospitals', color: '#f78fb3' },
+  { id: 'clinics', label: 'Clinics', color: '#c3a6ff' },
+  { id: 'pharmacies', label: 'Pharmacies', color: '#5ed3d8' },
+  { id: 'emergency', label: 'Emergency', color: '#ff9f43' },
+  { id: 'government', label: 'Government', color: '#d6c8a8' },
+  { id: 'courts', label: 'Courts', color: '#b8c4ff' },
+  { id: 'tourism', label: 'Tourism', color: '#ffd36e' },
+  { id: 'telecom', label: 'Telecom', color: '#7ee0a0' },
+  { id: 'markets', label: 'Markets', color: '#ff8fd0' },
+];
+
+// The "Show" picker, grouped the way people think about places.
+const kindGroups: [string, string[]][] = [
+  ['Education', ['schools']],
+  ['Faith', ['churches', 'mosques']],
+  ['Money', ['banks', 'atms', 'forex-bureaus']],
+  ['Health', ['hospitals', 'clinics', 'pharmacies']],
+  ['Public services', ['emergency', 'government', 'courts']],
+  ['Everyday', ['markets', 'telecom', 'tourism']],
+];
+
+const tabLabel = Object.fromEntries(tabs.map((tab) => [tab.id, tab.label]));
+
+const kindGroupOptions: OptionGroup[] = kindGroups.map(([label, ids]) => [
+  label,
+  ids.map((id): [string, string] => [id, tabLabel[id]!]),
+]);
+
+const denominationOption = (id: keyof typeof DENOMINATIONS): [string, string] => [id, DENOMINATIONS[id].name];
+
+const churchOptions: [string, string][] = [['', 'All denominations'], ...christian.map(denominationOption)];
+
+const mosqueOptions: [string, string][] = [['', 'All'], ...MUSLIM_DENOMINATIONS.map(denominationOption)];
+
+const pharmacyTypes: [string, string][] = [
+  ['', 'Pharmacies and chemical sellers'],
+  ['pharmacy', 'Pharmacies only'],
+  ['chemical_seller', 'Chemical sellers only'],
+];
+
+const agencyOptions: [string, string][] = [
+  ['', 'Any agency'],
+  ...Object.entries(AGENCIES)
+    .map(([id, agency]): [string, string] => [id, agency.name])
+    .toSorted((first, second) => first[1].localeCompare(second[1])),
+];
+
+const tourismTypes: [string, string][] = [
+  ['', 'Everything'],
+  ['hotel,guest_house,resort', 'Places to stay'],
+  ['heritage', 'Castles, forts and palaces'],
+  ['museum', 'Museums'],
+  ['park', 'Parks and reserves'],
+  ['attraction', 'Attractions'],
+  ['beach', 'Beaches'],
+];
+
+const networks: [string, string][] = [
+  ['', 'All networks'],
+  ['mtn', 'MTN'],
+  ['telecel', 'Telecel'],
+  ['at', 'AT'],
+  ['glo', 'Glo'],
+];
+
+const marketTypes: [string, string][] = [
+  ['', 'All'],
+  ['market', 'Markets'],
+  ['mall', 'Malls'],
+  ['supermarket', 'Supermarkets'],
+];
+
+const emergencyTypes: [string, string][] = [
+  ['', 'Police, fire and ambulance'],
+  ['police', 'Police'],
+  ['fire', 'Fire'],
+  ['ambulance', 'Ambulance'],
+];
+
+const governmentTypes: [string, string][] = [
+  ['', 'All state offices'],
+  ['assembly', 'District assemblies'],
+  ['ministry', 'Ministries'],
+  ['office', 'Agencies'],
+  ['post_office', 'Post offices'],
+  ['prison', 'Prisons'],
+];
+
+const courtLevels: [string, string][] = [
+  ['', 'All courts'],
+  ['supreme', 'Supreme Court'],
+  ['appeal', 'Court of Appeal'],
+  ['high', 'High Court'],
+  ['circuit', 'Circuit court'],
+  ['district', 'District court'],
+];
+
+const clinicTypes: [string, string][] = [
+  ['', 'All types'],
+  ['clinic', 'Clinic / health centre'],
+  ['polyclinic', 'Polyclinic'],
+  ['chps', 'CHPS compound'],
+  ['maternity', 'Maternity home'],
+  ['dental', 'Dental'],
+  ['eye', 'Eye clinic'],
+  ['laboratory', 'Laboratory'],
+];
+
+const ownerships: [string, string][] = [
+  ['', 'Any'],
+  ['government', 'Government'],
+  ['mission', 'Mission (CHAG)'],
+  ['quasi_government', 'Quasi-government'],
+  ['private', 'Private'],
+];
+
+// Display names for the list, so it says "ICGC" and "CHPS compound", not raw keys.
+const names: Record<string, string> = {
+  ...Object.fromEntries(categories.map((category) => [category.id, category.name])),
+  ...Object.fromEntries(Object.entries(DENOMINATIONS).map(([id, denomination]) => [id, denomination.name])),
+  ...Object.fromEntries(Object.entries(AGENCIES).map(([id, agency]) => [`agency:${id}`, agency.name])),
+};
+
+const levels: [string, string][] = [
+  ['', 'All levels'],
+  ['creche', 'Crèche'],
+  ['kindergarten', 'Kindergarten'],
+  ['primary', 'Primary'],
+  ['jhs', 'JHS'],
+  ['shs', 'SHS'],
+  ['tvet', 'TVET'],
+  ['college_of_education', 'College of education'],
+  ['nursing_college', 'Nursing college'],
+  ['university', 'University'],
+  ['tertiary', 'All tertiary'],
+];
+
+// Every category, grouped, for the "add a missing place" form.
+const GROUP_NAMES: Record<string, string> = {
+  education: 'Education',
+  religion: 'Faith',
+  finance: 'Money',
+  health: 'Health',
+  emergency: 'Emergency services',
+  government: 'Government',
+  justice: 'Justice',
+  shopping: 'Shopping',
+  telecom: 'Telecom',
+  tourism: 'Tourism',
+  transport: 'Transport',
+};
+const categoriesByPrefix = Object.groupBy(categories, (category) => category.id.split('.')[0]!);
+
+const categoryGroups = Object.entries(GROUP_NAMES)
+  .map(([prefix, label]) => [label, categoriesByPrefix[prefix] ?? []] as const)
+  .filter(([, members]) => members.length);
+
+const cities: [string, string][] = [
+  ['5.6037,-0.1870,12.6', 'Accra'],
+  ['6.6885,-1.6244,12.8', 'Kumasi'],
+  ['9.4008,-0.8393,13', 'Tamale'],
+  ['5.1053,-1.2466,13', 'Cape Coast'],
+  ['4.9016,-1.7831,13', 'Takoradi'],
+  ['6.6110,0.4708,13.2', 'Ho'],
+  ['10.7856,-0.8514,13.4', 'Bolgatanga'],
+];
+---
+
+<section id="playground" class="playground">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Try it on the map</h2>
+        <p class="sub">Pan around. The API answers.</p>
+      </div>
+      <p class="body">
+        This map runs on the real API. Pick a kind of place, filter it, move around, or click anywhere to
+        find out which region, district and town it's in.
+      </p>
+    </div>
+
+    <IPad>
+    <div class="pg" data-playground data-names={JSON.stringify(names)}>
+      <aside class="panel glass">
+        <div class="panel-head">
+          <div>
+            <h3 data-title>Explore</h3>
+            <p data-subtitle>Live from the PlacesGH API</p>
+          </div>
+          <button type="button" class="add-btn" data-add-open aria-label="Add a missing place">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+            Add
+          </button>
+        </div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <input data-param="q" type="search" placeholder="Search by name" aria-label="Search by name" />
+        </label>
+        <div class="filters">
+          <label class="control">
+            <span>Show</span>
+            <GlassSelect client:load label="Show" attributes={{ "data-kind": "" }} groups={kindGroupOptions} />
+          </label>
+          <label class="control" data-for="schools">
+            <span>Level</span>
+            <GlassSelect client:load label="Level" attributes={{ "data-param": "level" }} groups={[[null, levels]]} />
+          </label>
+          <label class="control" data-for="churches" hidden>
+            <span>Denomination</span>
+            <GlassSelect client:load label="Denomination" attributes={{ "data-param": "denomination" }} groups={[[null, churchOptions]]} />
+          </label>
+          <label class="control" data-for="mosques" hidden>
+            <span>Tradition</span>
+            <GlassSelect client:load label="Tradition" attributes={{ "data-param": "denomination" }} groups={[[null, mosqueOptions]]} />
+          </label>
+          <label class="control" data-for="clinics" hidden>
+            <span>Type</span>
+            <GlassSelect client:load label="Type" attributes={{ "data-param": "type" }} groups={[[null, clinicTypes]]} />
+          </label>
+          <label class="control" data-for="pharmacies" hidden>
+            <span>Type</span>
+            <GlassSelect client:load label="Type" attributes={{ "data-param": "type" }} groups={[[null, pharmacyTypes]]} />
+          </label>
+          <label class="control" data-for="hospitals clinics" hidden>
+            <span>Run by</span>
+            <GlassSelect client:load label="Run by" attributes={{ "data-param": "ownership" }} groups={[[null, ownerships]]} />
+          </label>
+          <label class="control" data-for="emergency" hidden>
+            <span>Type</span>
+            <GlassSelect client:load label="Type" attributes={{ "data-param": "type" }} groups={[[null, emergencyTypes]]} />
+          </label>
+          <label class="control" data-for="government" hidden>
+            <span>Type</span>
+            <GlassSelect client:load label="Type" attributes={{ "data-param": "type" }} groups={[[null, governmentTypes]]} />
+          </label>
+          <label class="control" data-for="government" hidden>
+            <span>Agency</span>
+            <GlassSelect client:load label="Agency" attributes={{ "data-param": "agency" }} groups={[[null, agencyOptions]]} />
+          </label>
+          <label class="control" data-for="courts" hidden>
+            <span>Level</span>
+            <GlassSelect client:load label="Level" attributes={{ "data-param": "level" }} groups={[[null, courtLevels]]} />
+          </label>
+          <label class="control" data-for="tourism" hidden>
+            <span>Type</span>
+            <GlassSelect client:load label="Type" attributes={{ "data-param": "type" }} groups={[[null, tourismTypes]]} />
+          </label>
+          <label class="control" data-for="telecom" hidden>
+            <span>Network</span>
+            <GlassSelect client:load label="Network" attributes={{ "data-param": "network" }} groups={[[null, networks]]} />
+          </label>
+          <label class="control" data-for="markets" hidden>
+            <span>Type</span>
+            <GlassSelect client:load label="Type" attributes={{ "data-param": "type" }} groups={[[null, marketTypes]]} />
+          </label>
+          <label class="control" data-for="banks atms" hidden>
+            <span>Bank</span>
+            <input data-param="bank" type="search" placeholder="e.g. Ecobank, GCB, Absa" />
+          </label>
+          <label class="control">
+            <span>Jump to</span>
+            <GlassSelect client:load label="Jump to" attributes={{ "data-jump": "" }} groups={[[null, cities]]} />
+          </label>
+        </div>
+
+        <div class="meta" aria-live="polite"><span data-count>Loading…</span><span data-time></span></div>
+        <ol class="results" data-results></ol>
+
+        <form class="add" data-add hidden novalidate>
+          <div class="pin-info">
+            <div>
+              <strong data-add-where>Drag the pin onto the entrance</strong>
+              <span data-add-coords></span>
+            </div>
+            <button type="button" class="sat" data-sat hidden aria-pressed="false">Satellite</button>
+          </div>
+
+          <div class="filters">
+            <label class="control">
+              <span>Name</span>
+              <input name="name" maxlength="120" placeholder="As on the sign" autocomplete="off" />
+            </label>
+            <label class="control">
+              <span>Type</span>
+              <select name="category">
+                {
+                  categoryGroups.map(([label, cs]) => (
+                    <optgroup label={label}>
+                      {cs.map((c) => (
+                        <option value={c.id}>{c.name}</option>
+                      ))}
+                    </optgroup>
+                  ))
+                }
+              </select>
+            </label>
+            <label class="control">
+              <span>GhanaPostGPS</span>
+              <input name="digital_address" maxlength="14" placeholder="Optional" autocomplete="off" />
+            </label>
+          </div>
+
+          <div class="dupes" data-dupes hidden></div>
+
+          <p class="group-label">How do you know it's there?</p>
+          <div class="basis" role="radiogroup" aria-label="How do you know it's there?">
+            <label><input type="radio" name="basis" value="works_there" /><span>I work there</span></label>
+            <label><input type="radio" name="basis" value="visited" checked /><span>I've been</span></label>
+            <label><input type="radio" name="basis" value="local_knowledge" /><span>I live nearby</span></label>
+          </div>
+
+          <div class="filters">
+            <label class="control">
+              <span>Your name</span>
+              <input name="contributor_name" maxlength="80" placeholder="Optional, for credit" autocomplete="name" />
+            </label>
+            <label class="control note">
+              <textarea name="note" rows="2" maxlength="500" placeholder="Anything that helps the reviewer (optional)"></textarea>
+            </label>
+          </div>
+
+          <p class="fine">
+            Place the pin yourself. Please don't copy locations from Google or other maps: their terms don't allow
+            it. Every suggestion is reviewed, then published under the ODbL.
+          </p>
+          <p class="add-error" data-add-error role="alert" hidden></p>
+          <div class="add-actions">
+            <button type="button" data-add-cancel>Cancel</button>
+            <button type="submit" class="primary" data-add-send>Send for review</button>
+          </div>
+        </form>
+
+        <div class="add-done" data-add-done hidden>
+          <span class="tick" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+          </span>
+          <h4>Thanks, it's in the queue</h4>
+          <p>A maintainer checks every suggestion before it goes on the map. You can follow this one with:</p>
+          <code data-done-url></code>
+          <div class="add-actions">
+            <button type="button" data-add-again>Add another</button>
+            <button type="button" class="primary" data-add-close>Done</button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="stage">
+        <div class="map" data-map aria-label="Map of places in Ghana"></div>
+        <div class="where glass" data-where hidden>
+          <button type="button" class="close" data-where-close aria-label="Close"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+          <p class="where-title">You clicked in</p>
+          <dl data-where-body></dl>
+          <code data-where-url></code>
+        </div>
+        <div class="hint glass" data-hint>Click anywhere on the map to look up its area</div>
+        <div class="request glass">
+          <span class="verb">GET</span>
+          <code data-url>…</code>
+          <button type="button" data-copy>Copy</button>
+        </div>
+      </div>
+    </div>
+    </IPad>
+  </div>
+</section>
+
+<script>
+  import { startPlayground } from '../lib/playground';
+
+  const root = document.querySelector<HTMLElement>('[data-playground]')!;
+
+  // MapLibre loads only when the section is about to scroll into view.
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+
+      observer.disconnect();
+      startPlayground(root);
+    },
+    { rootMargin: '400px' },
+  );
+
+  observer.observe(root);
+</script>
+
+
+<style>
+  .head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: end;
+    margin-bottom: clamp(3rem, 6vw, 4.5rem);
+  }
+  .head .body {
+    margin: 0;
+  }
+
+  /* The app on the iPad: the map fills the screen, the sidebar floats over it. */
+  .pg {
+    --tint: var(--accent);
+    position: absolute;
+    inset: 0;
+  }
+  :global([data-theme='light']) .pg {
+    --tint: #a8740a;
+  }
+  .stage {
+    position: absolute;
+    inset: 0;
+  }
+  .map {
+    position: absolute;
+    inset: 0;
+    background: var(--grouped);
+  }
+
+  /* Sidebar (Liquid Glass, iPadOS 26) */
+  .panel {
+    position: absolute;
+    z-index: 3;
+    top: 32px;
+    left: 12px;
+    bottom: 12px;
+    width: 340px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 30px;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--cell) 84%, transparent);
+  }
+  .panel-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px 18px 12px 22px;
+  }
+  .add-btn {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 4px;
+    height: 32px;
+    margin-top: 2px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--tint) 16%, transparent);
+    color: var(--tint);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .panel[data-mode='add'] .add-btn {
+    display: none;
+  }
+  .panel[data-mode='add'] > :is(.search, .filters, .meta, .results) {
+    display: none;
+  }
+
+  /* Add a missing place */
+  .add,
+  .add-done {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding: 0 0 14px;
+  }
+  .add[hidden],
+  .add-done[hidden] {
+    display: none;
+  }
+  .add .filters + .filters,
+  .add .basis + .filters {
+    margin-top: 14px;
+  }
+  .pin-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 14px 12px;
+    padding: 10px 12px 10px 14px;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--tint) 10%, transparent);
+  }
+  .pin-info div {
+    display: grid;
+    min-width: 0;
+  }
+  .pin-info strong {
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pin-info span {
+    font: 12px/1.4 ui-monospace, 'SF Mono', var(--mono);
+    color: var(--label2);
+  }
+  .sat {
+    flex: none;
+    height: 30px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--label);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .sat[aria-pressed='true'] {
+    background: var(--tint);
+    color: #fff;
+  }
+  .sat[hidden] {
+    display: none;
+  }
+  .control.note {
+    padding: 8px 14px;
+  }
+  .control textarea {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 15px;
+    color: var(--label);
+    resize: none;
+    outline: none;
+  }
+  .control textarea::placeholder {
+    color: var(--label3);
+  }
+  .group-label {
+    margin: 18px 28px 6px;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--label2);
+  }
+  /* Segmented control from three radios */
+  .basis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin: 0 14px;
+    padding: 2px;
+    border-radius: 12px;
+    background: var(--fill);
+  }
+  .basis label {
+    position: relative;
+  }
+  .basis input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .basis span {
+    display: grid;
+    place-items: center;
+    height: 32px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--label);
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+  .basis input:checked + span {
+    background: var(--cell);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.12), 0 0 0 0.5px rgb(0 0 0 / 0.04);
+    font-weight: 600;
+  }
+  .basis input:focus-visible + span {
+    outline: 2px solid var(--tint);
+  }
+  .dupes {
+    margin: 12px 14px 0;
+    padding: 10px 14px;
+    border-radius: 16px;
+    background: color-mix(in srgb, #ff9f0a 14%, transparent);
+    font-size: 13px;
+  }
+  .dupes[hidden] {
+    display: none;
+  }
+  .dupes p {
+    margin: 0 0 6px;
+    font-weight: 600;
+  }
+  .dupes ul {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dupes li {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .dupes li span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .dupes em {
+    flex: none;
+    font-style: normal;
+    color: var(--label2);
+  }
+  .fine {
+    margin: 14px 24px 0;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--label2);
+  }
+  .add-error {
+    margin: 10px 24px 0;
+    font-size: 13px;
+    color: #e5484d;
+  }
+  .add-error[hidden] {
+    display: none;
+  }
+  .add-actions {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 8px;
+    margin: 14px 14px 0;
+  }
+  .add-actions button {
+    height: 44px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--label);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .add-actions .primary {
+    background: var(--tint);
+    color: #fff;
+  }
+  .add-actions button:disabled {
+    opacity: 0.6;
+  }
+  .add-done {
+    padding: 24px 22px;
+    text-align: center;
+  }
+  .add-done .tick {
+    display: inline-grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #30d158;
+    color: #fff;
+    animation: pop 0.4s cubic-bezier(0.2, 1.4, 0.3, 1);
+  }
+  .add-done h4 {
+    margin: 14px 0 6px;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .add-done p {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: var(--label2);
+  }
+  .add-done code {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--fill);
+    font: 12px/1.4 ui-monospace, 'SF Mono', var(--mono);
+    word-break: break-all;
+  }
+  .add-done .add-actions {
+    margin: 18px 0 0;
+  }
+  .playground :global(.add-pin) {
+    cursor: grab;
+    filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.35));
+  }
+  .playground :global(.add-pin path) {
+    fill: var(--accent);
+    stroke: #fff;
+    stroke-width: 2;
+  }
+  .playground :global(.add-pin circle) {
+    fill: #fff;
+  }
+  .panel-head h3 {
+    margin: 0;
+    font-size: 28px;
+    line-height: 34px;
+    font-weight: 700;
+    letter-spacing: 0.36px;
+  }
+  .panel-head p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--label2);
+  }
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    margin: 0 14px 12px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--label2);
+  }
+  .search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: none;
+    outline: none;
+    font-size: 16px;
+    color: var(--label);
+  }
+  .search input::placeholder {
+    color: var(--label2);
+  }
+  .filters {
+    margin: 0 14px;
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--cell) 72%, transparent);
+  }
+  /* Settings-style rows: label left, value right in the tint colour. */
+  .control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 14px;
+  }
+  .control + .control {
+    box-shadow: inset 0 0.5px 0 var(--sep);
+  }
+  .control[hidden] {
+    display: none;
+  }
+  .control span {
+    flex: none;
+    font-size: 15px;
+    letter-spacing: -0.24px;
+    color: var(--label);
+  }
+  .control select,
+  .control input {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 15px;
+    letter-spacing: -0.24px;
+    text-align: right;
+    text-overflow: ellipsis;
+    outline: none;
+  }
+  .control select {
+    appearance: none;
+    text-align-last: right;
+    color: var(--tint);
+    cursor: pointer;
+  }
+  .control:has(select)::after {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 13px;
+    background: var(--tint);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 13'%3E%3Cpath d='M1 4.5 4 1.5l3 3M1 8.5l3 3 3-3' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .control input {
+    color: var(--label);
+  }
+  .control input::placeholder {
+    color: var(--label3);
+  }
+  .control select option,
+  .control select optgroup {
+    color: initial;
+  }
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    padding: 18px 28px 6px;
+    font-size: 12px;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: var(--label2);
+    font-variant-numeric: tabular-nums;
+  }
+  /* Results sit in one inset card, like search suggestions: a coloured badge,
+     the name with the matched part bold, and where it is underneath. */
+  .results {
+    flex: 1;
+    margin: 0 14px 14px;
+    padding: 0;
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--cell) 72%, transparent);
+    list-style: none;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--label3) transparent;
+  }
+  .results:empty {
+    display: none;
+  }
+  .results :global(button) {
+    position: relative;
+    display: grid;
+    grid-template-columns: 30px 1fr auto;
+    align-items: center;
+    gap: 1px 11px;
+    width: 100%;
+    padding: 8px 14px 8px 12px;
+    border: 0;
+    background: none;
+    text-align: left;
+  }
+  .results :global(li + li button)::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 53px;
+    border-top: 0.5px solid var(--sep);
+  }
+  .results :global(button:hover),
+  .results :global(button:focus-visible) {
+    background: var(--fill);
+    outline: none;
+  }
+  .results :global(.icon) {
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    color: #fff;
+    box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.08);
+  }
+  .results :global(.icon svg) {
+    width: 16px;
+    height: 16px;
+    stroke-width: 2.2;
+  }
+  .results :global(.name),
+  .results :global(.detail) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .results :global(.name) {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: -0.24px;
+  }
+  .results :global(.name b) {
+    font-weight: 650;
+  }
+  .results :global(.detail) {
+    grid-column: 2 / -1;
+    font-size: 13px;
+    font-weight: 450;
+    line-height: 17px;
+    letter-spacing: -0.08px;
+    color: color-mix(in srgb, var(--label) 58%, transparent);
+  }
+  .results :global(.dist) {
+    font-size: 13px;
+    font-weight: 450;
+    color: var(--label2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Overlays on the map */
+  .hint,
+  .where,
+  .request {
+    position: absolute;
+    z-index: 2;
+    left: 364px;
+  }
+  .hint {
+    top: 32px;
+    display: flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--label2);
+    pointer-events: none;
+  }
+  .where {
+    top: 32px;
+    width: 300px;
+    padding: 16px 18px;
+    border-radius: 26px;
+    animation: pop 0.35s cubic-bezier(0.2, 1.2, 0.3, 1);
+  }
+  .where[hidden],
+  .hint[hidden] {
+    display: none;
+  }
+  .close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--fill);
+    color: var(--label2);
+  }
+  .where-title {
+    margin: 0 0 10px;
+    font-size: 13px;
+    color: var(--label2);
+  }
+  .where :global(dl) {
+    margin: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .where :global(dt) {
+    font-size: 12px;
+    color: var(--label2);
+  }
+  .where :global(dd) {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .where code {
+    display: block;
+    margin-top: 12px;
+    font: 11px/1.4 ui-monospace, 'SF Mono', var(--mono);
+    color: var(--label2);
+    word-break: break-all;
+  }
+  .request {
+    right: 12px;
+    bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 48px;
+    padding: 0 6px 0 18px;
+    border-radius: 999px;
+  }
+  .verb {
+    font: 700 13px/1 ui-monospace, 'SF Mono', var(--mono);
+    color: var(--tint);
+  }
+  .request code {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font: 13px/1 ui-monospace, 'SF Mono', var(--mono);
+    color: var(--label);
+  }
+  .request button {
+    height: 36px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--fill);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+  }
+
+  /* Map popups and controls, in the same glass. */
+  .playground :global(.og-popup .maplibregl-popup-content),
+  .playground :global(.og-popup .mapboxgl-popup-content) {
+    display: grid;
+    width: 280px;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 18px;
+    background: var(--glass);
+    backdrop-filter: blur(16px) saturate(1.8);
+    -webkit-backdrop-filter: blur(16px) saturate(1.8);
+    box-shadow: inset 0 0 0 0.5px var(--glass-edge), 0 10px 30px -8px rgb(0 0 0 / 0.3);
+    color: var(--label);
+    font: 14px/1.35 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+  .playground :global(.og-popup .ph) {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 2 / 1;
+    background: var(--fill, rgb(120 120 128 / 0.16));
+  }
+  .playground :global(.og-popup .ph img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .playground :global(.og-popup figcaption) {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 0.55);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .playground :global(.og-popup figcaption a) {
+    color: inherit;
+    text-decoration: none;
+  }
+  .playground :global(.og-popup .txt) {
+    display: grid;
+    gap: 2px;
+    padding: 10px 14px 0;
+  }
+  .playground :global(.og-popup .txt span),
+  .playground :global(.og-popup .txt em) {
+    font-style: normal;
+    font-size: 12px;
+    color: var(--label2);
+  }
+  .playground :global(.og-popup .acts) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 10px 14px 12px;
+  }
+  .playground :global(.og-popup .acts a) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border-radius: 999px;
+    background: var(--fill, rgb(120 120 128 / 0.16));
+    color: var(--label);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .playground :global(.og-popup .acts a:hover) {
+    background: rgb(120 120 128 / 0.26);
+  }
+  .playground :global(.og-popup .maplibregl-popup-tip),
+  .playground :global(.og-popup .mapboxgl-popup-tip) {
+    display: none;
+  }
+  .playground :global(:is(.maplibregl-ctrl-top-right, .mapboxgl-ctrl-top-right)) {
+    top: 24px;
+  }
+  .playground :global(:is(.maplibregl-ctrl-group, .mapboxgl-ctrl-group)) {
+    border-radius: 16px;
+    background: var(--glass);
+    backdrop-filter: blur(16px) saturate(1.8);
+    -webkit-backdrop-filter: blur(16px) saturate(1.8);
+    box-shadow: inset 0 0 0 0.5px var(--glass-edge), 0 6px 18px -6px rgb(0 0 0 / 0.25);
+  }
+  .playground :global(:is(.maplibregl-ctrl-group, .mapboxgl-ctrl-group) button) {
+    width: 36px;
+    height: 36px;
+  }
+  .playground :global(:is(.maplibregl-ctrl-group, .mapboxgl-ctrl-group) button + button) {
+    border-top-color: var(--sep);
+  }
+  /* Attribution and logo stay visible, clear of the sidebar and request bar. */
+  .playground :global(:is(.maplibregl-ctrl-bottom-left, .mapboxgl-ctrl-bottom-left)) {
+    left: 352px;
+    bottom: 60px;
+  }
+  .playground :global(:is(.maplibregl-ctrl-bottom-right, .mapboxgl-ctrl-bottom-right)) {
+    bottom: 60px;
+  }
+  .playground :global(:is(.maplibregl-ctrl-attrib, .mapboxgl-ctrl-attrib)) {
+    background: var(--glass);
+    color: var(--label2);
+    font: 11px/1.4 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+  .playground :global(:is(.maplibregl-ctrl-attrib, .mapboxgl-ctrl-attrib) a) {
+    color: var(--label);
+  }
+  /* The control icons are dark; flip them only on the dark theme. */
+  :global(html:not([data-theme='light'])) .playground :global(:is(.maplibregl-ctrl-icon, .mapboxgl-ctrl-icon)) {
+    filter: invert(1);
+  }
+
+  /* On phones: no frame; the map on top, the sidebar below it. */
+  @media (max-width: 760px) {
+    .head {
+      grid-template-columns: 1fr;
+    }
+    .pg {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .stage {
+      position: relative;
+      height: 440px;
+    }
+    .panel {
+      position: static;
+      order: 2;
+      width: auto;
+      border-radius: 0;
+      box-shadow: none;
+      backdrop-filter: none;
+      background: var(--grouped);
+    }
+    .results {
+      max-height: 320px;
+    }
+    .hint,
+    .where,
+    .request {
+      left: 12px;
+    }
+    .hint,
+    .where {
+      top: 12px;
+    }
+    .playground :global(:is(.maplibregl-ctrl-bottom-left, .mapboxgl-ctrl-bottom-left)) {
+      left: 0;
+    }
+    .playground :global(:is(.maplibregl-ctrl-top-right, .mapboxgl-ctrl-top-right)) {
+      top: 0;
+    }
+  }
+</style>
