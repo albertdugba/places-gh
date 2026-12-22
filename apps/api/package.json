@@ -1,0 +1,31 @@
+{
+  "name": "@placesgh/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file=../../.env src/index.ts",
+    "build": "tsup",
+    "start": "node dist/index.js",
+    "typecheck": "tsc",
+    "examples": "tsx scripts/fetch-examples.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.13",
+    "@hono/zod-openapi": "^1.6.5",
+    "@placesgh/categories": "workspace:*",
+    "@placesgh/db": "workspace:*",
+    "@scalar/hono-api-reference": "^0.12.34",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^5.0.4",
+    "ioredis": "6.2.0",
+    "lru-cache": "11.6.6",
+    "proxy-addr": "2.0.8",
+    "rate-limiter-flexible": "11.9.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/proxy-addr": "^2.0.3",
+    "tsup": "^9.0.0"
+  }
+}

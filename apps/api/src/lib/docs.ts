@@ -1,0 +1,150 @@
+// Text for the API docs at /docs. Written for developers seeing PlacesGH
+// for the first time: what it is, a few copy-paste examples, the conventions.
+
+export const API_DESCRIPTION = `
+Open data on **places in Ghana**: schools from crèche to university, churches and
+mosques, banks, ATMs and forex bureaus, hospitals, clinics and pharmacies, police and
+fire stations, government offices and courts, hotels and tourist sites, network service
+centres, markets and malls, across all **16 regions**, **261 districts**
+and **9,000+ towns and neighbourhoods**.
+
+## Try it
+
+\`\`\`bash
+# ATMs closest to Accra Mall
+curl "http://localhost:3000/v1/atms?near=5.6216,-0.1735"
+
+# Nearest government or mission hospitals to Kumasi
+curl "http://localhost:3000/v1/hospitals?near=6.6885,-1.6244&ownership=government,mission"
+
+# Nearest DVLA offices to central Accra
+curl "http://localhost:3000/v1/government?agency=dvla&near=5.6037,-0.1870&radius=20000"
+
+# Senior high schools in Ho
+curl "http://localhost:3000/v1/schools?level=shs&district=ho-municipal"
+
+# Methodist churches in Kumasi
+curl "http://localhost:3000/v1/churches?denomination=methodist&district=kumasi-metropolitan"
+
+# Castles, forts and museums near Cape Coast
+curl "http://localhost:3000/v1/tourism?type=heritage,museum&near=5.1053,-1.2466"
+
+# Nearest MTN service centre
+curl "http://localhost:3000/v1/telecom?network=mtn&near=5.6037,-0.1870"
+
+# Where is this point? (region, district, town, neighbourhood)
+curl "http://localhost:3000/v1/where?lat=5.6505&lng=-0.1862"
+\`\`\`
+
+## How every list works
+
+All list endpoints (\`/schools\`, \`/churches\`, \`/atms\`, \`/places\`…) accept the same
+core parameters, so you only learn them once:
+
+| Parameter | Example | What it does |
+|---|---|---|
+| \`near\` | \`5.6037,-0.1870\` | Places near a point, closest first, with \`distance_m\` |
+| \`radius\` | \`5000\` | Search radius in metres for \`near\` (default 2,000, max 50,000) |
+| \`q\` | \`achimota\` | Search by name, tolerant of typos |
+| \`region\` | \`ashanti\` | Region slug or id (\`GH-AH\`) |
+| \`district\` | \`kumasi-metropolitan\` | District slug or id |
+| \`locality\` / \`neighbourhood\` | \`gh_lc_…\` | A town or neighbourhood, from \`/v1/localities?q=\` |
+| \`digital_address\` | \`GA-183-8164\` | The place at a GhanaPostGPS address, with or without dashes |
+| \`limit\`, \`cursor\` | \`50\` | Paging: pass \`next_cursor\` back as \`cursor\` |
+
+## Every place tells you where it is and how sure we are
+
+- \`area\`: region, district (MMDA), nearest town and neighbourhood
+- \`digital_address\`: its GhanaPostGPS address, where one has been recorded
+- \`confidence\` (0–1) and \`verification\`: how much to trust the record. When two independent
+  sources describe the same place (matched by name and distance), they're merged into one record:
+  \`verification\` becomes \`corroborated\`, confidence goes up, and the other name is kept in
+  \`alt_names\`. \`GET /v1/places/{id}\` lists every source.
+- \`GET /v1/places/{id}\` adds \`sources\`: where the data came from, and its license
+
+## Errors
+
+Errors use HTTP status codes and one shape:
+\`{ "error": { "code": "bad_request", "message": "Unknown region \\"atlantis\\"…" } }\`
+
+## Data and license
+
+Code is MIT. Place data comes mostly from **OpenStreetMap** (© OpenStreetMap
+contributors, [ODbL](https://opendatacommons.org/licenses/odbl/)). If you use it,
+credit OpenStreetMap. Found a mistake? Fix it on [openstreetmap.org](https://www.openstreetmap.org)
+and PlacesGH picks it up on the next import.
+`.trim();
+
+// Sections in the docs sidebar, in this order.
+export const API_TAGS = [
+  {
+    name: 'Schools',
+    description: 'Crèche, kindergarten, primary, JHS, SHS, TVET, colleges and universities.',
+  },
+  { name: 'Places of worship', description: 'Churches (by denomination) and mosques.' },
+  { name: 'Banking', description: 'Bank branches, ATMs and forex bureaus.' },
+  {
+    name: 'Health',
+    description:
+      'Hospitals, polyclinics, clinics and health centres, CHPS compounds, maternity homes, pharmacies and chemical sellers, labs.',
+  },
+  {
+    name: 'Emergency services',
+    description: 'Police, fire and ambulance stations. In an emergency, call 112.',
+  },
+  {
+    name: 'Government',
+    description:
+      'District assemblies, ministries, state agencies (GRA, DVLA, NIA, Passport Office…), post offices, prisons.',
+  },
+  { name: 'Justice', description: 'Supreme Court, Court of Appeal, High, Circuit and District courts.' },
+  {
+    name: 'Tourism',
+    description:
+      'Hotels, guest houses, resorts, castles and forts, museums, national parks, waterfalls and beaches.',
+  },
+  { name: 'Telecom', description: 'MTN, Telecel, AT and Glo service centres.' },
+  { name: 'Markets and shopping', description: 'Markets, shopping malls and supermarkets.' },
+  {
+    name: 'Search every place',
+    description:
+      'One endpoint across every type: search by name, filter by category or area, or find what is nearby. Plus a single place with all its sources.',
+  },
+  {
+    name: 'Regions and districts',
+    description: 'Ghana’s 16 regions and 261 metropolitan, municipal and district assemblies (MMDAs).',
+  },
+  { name: 'Towns and neighbourhoods', description: 'Cities, towns, villages and neighbourhoods.' },
+  {
+    name: 'Coordinates',
+    description: 'Turn a latitude and longitude into its region, district and nearest town.',
+  },
+  { name: 'Categories and coverage', description: 'Every category id, and how many places we have.' },
+  {
+    name: 'Contribute',
+    description: 'Suggest a place that is missing. Every suggestion is reviewed before it is added.',
+  },
+];
+
+// Sidebar headings (Scalar reads x-tagGroups). Every tag must be listed.
+export const API_TAG_GROUPS = [
+  {
+    name: 'Places by type',
+    tags: [
+      'Schools',
+      'Places of worship',
+      'Banking',
+      'Health',
+      'Emergency services',
+      'Government',
+      'Justice',
+      'Tourism',
+      'Telecom',
+      'Markets and shopping',
+    ],
+  },
+  { name: 'Search', tags: ['Search every place'] },
+  { name: 'Locations', tags: ['Regions and districts', 'Towns and neighbourhoods', 'Coordinates'] },
+  { name: 'Reference', tags: ['Categories and coverage'] },
+  { name: 'Contribute', tags: ['Contribute'] },
+];

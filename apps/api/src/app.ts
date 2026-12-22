@@ -1,0 +1,97 @@
+import type { OpenAPIHono } from '@hono/zod-openapi';
+import type { Context } from 'hono';
+import { cors } from 'hono/cors';
+import { etag } from 'hono/etag';
+import { HTTPException } from 'hono/http-exception';
+import { logger } from 'hono/logger';
+import { requestId } from 'hono/request-id';
+import { secureHeaders } from 'hono/secure-headers';
+import { API_DESCRIPTION, API_TAG_GROUPS, API_TAGS } from './lib/docs';
+import { docsPage } from './lib/docs-route';
+import { errorBody } from './lib/errors';
+import { createRouter } from './lib/router';
+import { memoryCache } from './middleware/memory-cache';
+import { publicCache } from './middleware/public-cache';
+import { rateLimit } from './middleware/rate-limit';
+import { areasRoutes } from './modules/areas/routes';
+import { categoriesRoutes } from './modules/categories/routes';
+import { collectionsRoutes } from './modules/collections/routes';
+import { healthRoutes } from './modules/health/routes';
+import { placesRoutes } from './modules/places/routes';
+import { statsRoutes } from './modules/stats/routes';
+import { suggestionsRoutes } from './modules/suggestions/routes';
+
+type Router = OpenAPIHono;
+
+const MEMORY_CACHED_PATHS = [
+  '/v1/categories',
+  '/v1/categories/*',
+  '/v1/stats',
+  '/v1/regions',
+  '/v1/regions/*',
+  '/v1/districts',
+  '/v1/districts/*',
+];
+
+// Order matters: the request id comes first so every log line and error carries it.
+function useMiddleware(app: Router) {
+  app.use(requestId());
+  app.use(logger());
+  app.use(secureHeaders());
+  app.use('/v1/*', cors());
+  app.use('/v1/*', rateLimit());
+  app.use('/v1/*', etag());
+  app.use('/v1/*', publicCache());
+
+  for (const path of MEMORY_CACHED_PATHS) app.use(path, memoryCache());
+}
+
+function useRoutes(app: Router) {
+  app.route('/health', healthRoutes);
+  app.route('/v1', collectionsRoutes);
+  app.route('/v1/places', placesRoutes);
+  app.route('/v1/categories', categoriesRoutes);
+  app.route('/v1/stats', statsRoutes);
+  app.route('/v1/suggestions', suggestionsRoutes);
+  app.route('/v1', areasRoutes);
+}
+
+function useDocs(app: Router) {
+  app.doc31('/openapi.json', {
+    openapi: '3.1.0',
+    info: {
+      title: 'PlacesGH API',
+      version: '0.1.0',
+      description: API_DESCRIPTION,
+      license: { name: 'MIT (code), ODbL (OpenStreetMap-derived data)' },
+    },
+    servers: [{ url: 'http://localhost:3000', description: 'Local development' }],
+    tags: API_TAGS,
+    'x-tagGroups': API_TAG_GROUPS,
+  });
+
+  app.get('/docs', docsPage());
+  app.get('/', (c) => c.redirect('/docs'));
+}
+
+function handleError(error: Error, c: Context) {
+  if (error instanceof HTTPException) return error.getResponse();
+
+  console.error(`[${c.get('requestId')}]`, error);
+  return errorBody(c, 500, 'internal_error', `Something went wrong (request ${c.get('requestId')})`);
+}
+
+export function createApp() {
+  const app = createRouter();
+
+  useMiddleware(app);
+  useRoutes(app);
+  useDocs(app);
+
+  app.notFound((c) => errorBody(c, 404, 'not_found', `No route for ${c.req.method} ${c.req.path}`));
+  app.onError(handleError);
+
+  return app;
+}
+
+export type App = ReturnType<typeof createApp>;
