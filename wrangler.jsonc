@@ -4,6 +4,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "placesgh",
   "compatibility_date": "2026-12-01",
+  "previews": [],
   "assets": {
     "directory": "./apps/web/dist",
     "not_found_handling": "404-page"
