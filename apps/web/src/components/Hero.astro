@@ -40,6 +40,9 @@ const strip: View[][] = [
     view(parts.heritage, 'heritage sites'),
   ],
 ];
+const categories = [
+  'Education', 'Worship', 'Banking', 'Health', 'Public services', 'Tourism',
+];
 ---
 
 
@@ -52,11 +55,10 @@ const strip: View[][] = [
         <span class="lic">MIT code · ODbL data</span>
         <span class="go" aria-hidden="true">↗</span>
       </a>
-      <h1>Every place in Ghana</h1>
-      <p class="sub">Schools, hospitals, churches, banks, police stations and courts. One open API.</p>
+      <h1>Ghana's places, in one open API.</h1>
+      <p class="sub">Build with location data for schools, hospitals, banks and more. Search by name, find places nearby, and filter by region or district.</p>
       <div class="cta">
         <a class="btn primary" href={DOCS_URL}>Explore the API docs</a>
-        <a class="btn" href="#playground">Try the live map</a>
       </div>
       <p class="made">Built in Ghana, by a Ghanaian developer — for developers.</p>
     </div>
@@ -66,13 +68,20 @@ const strip: View[][] = [
       </div>
     </figure>
   </div>
-  <div class="wrap">
+  <div class="wrap snapshot">
+    <div class="snapshot-heading">
+      <div>
+        <h2>Places in the dataset</h2>
+      </div>
+      <a href="#data">Explore the data <span aria-hidden="true">↗</span></a>
+    </div>
     <ul class="strip" aria-label="What's in PlacesGH" data-strip>
       {
-        strip.map((views) => (
+        strip.map((views, index) => (
           <li data-views={JSON.stringify(views)} aria-label={views.map(([count, label]) => `${count} ${label}`).join(', ')}>
+            <small aria-hidden="true">{categories[index]}</small>
             <b aria-hidden="true">{views[0]![0]}</b>
-            <span aria-hidden="true">{views[0]![1]}</span>
+            <span class="stat-label" aria-hidden="true">{views[0]![1]}</span>
           </li>
         ))
       }
@@ -103,7 +112,7 @@ const strip: View[][] = [
     return {
       item,
       count: item.querySelector('b')!,
-      label: item.querySelector('span')!,
+      label: item.querySelector('.stat-label')!,
       views: JSON.parse(item.dataset.views ?? '[]') as View[],
       shown: 0,
       hovered: false,
@@ -223,7 +232,8 @@ const strip: View[][] = [
     padding-block: clamp(2.5rem, 6vw, 4.5rem) 2.5rem;
   }
   h1 {
-    max-width: 9ch;
+    max-width: 12ch;
+    font-weight: 500;
   }
   /* The open-source line above the heading: one quiet link to the repo. */
   .oss {
@@ -300,59 +310,72 @@ const strip: View[][] = [
     max-width: 560px;
     margin-inline: auto;
   }
+  .snapshot {
+    padding-top: 1.5rem;
+  }
+  .snapshot-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.1rem;
+  }
+  .snapshot-heading h2 {
+    margin: 0;
+    color: var(--hi);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .snapshot-heading a {
+    color: var(--text);
+    font: 0.75rem/1.4 var(--mono);
+    text-decoration: none;
+  }
+  .snapshot-heading a:hover { color: var(--accent); }
+  .snapshot-heading a span { color: var(--accent); }
   .strip {
     list-style: none;
     margin: 0;
-    padding: 1.6rem 0 0;
+    padding: 0;
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 1rem 1.25rem;
-    border-top: 1px solid var(--line);
+    gap: 1px;
+    border-block: 1px solid var(--line);
+    background: var(--line);
     font-family: var(--mono);
     font-size: 0.8rem;
     color: var(--muted);
   }
   .strip li {
     display: grid;
-    gap: 0.35rem;
-    white-space: nowrap;
+    align-content: start;
+    gap: 0.4rem;
+    min-width: 0;
+    min-height: 120px;
+    padding: 1rem;
+    background: var(--bg);
     cursor: default;
   }
-  /* Bold numbers filled with the flag: red over gold over green. Letters that
-     remold morphs are spans of their own, so they get the same fill. */
+  .strip small {
+    min-width: 0;
+    margin-bottom: 0.45rem;
+    font: 500 0.7rem/1.25 var(--mono);
+    color: var(--muted);
+  }
   .strip b {
     font-family: var(--sans);
-    font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+    font-size: clamp(1.55rem, 2.3vw, 2rem);
     line-height: 1.05;
     letter-spacing: -0.03em;
+    color: var(--hi);
   }
   .strip b,
   .strip b :global(*) {
-    font-weight: 700;
+    font-weight: 650;
     font-variant-numeric: tabular-nums;
-    background: linear-gradient(
-      to bottom,
-      var(--flag-red) 0 41%,
-      var(--flag-gold) 41% 66%,
-      var(--flag-green) 66% 100%
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .strip {
-    --flag-red: #ef4450;
-    --flag-gold: #fcd116;
-    --flag-green: #2bb673;
-  }
-  :global([data-theme='light']) .strip {
-    --flag-red: #c0101f;
-    --flag-gold: #d9a400;
-    --flag-green: #006b3f;
-  }
-  /* A part, not the total: the label takes the accent. */
-  .strip li.part span {
-    color: var(--accent);
+    color: var(--hi);
   }
   @media (max-width: 1100px) {
     .strip {
