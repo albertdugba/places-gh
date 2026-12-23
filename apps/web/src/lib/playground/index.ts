@@ -1,24 +1,24 @@
 // A live map on the real API: pick a kind of place, filter it, pan around, and
 // click anywhere to see which region, district and town it's in.
-import type { MapMouseEvent, Map as MlMap } from 'maplibre-gl';
+import type { MapMouseEvent } from 'maplibre-gl';
 import { API_URL } from '../../config';
 import {
   loadMapLibrary,
-  MAPBOX_PRESETS,
+  MAPBOX_STYLES,
   MAPBOX_TOKEN,
   type MapLibrary,
   OPENFREEMAP_STYLES,
   theme,
 } from '../map';
-import { type AddPlace, EXAMPLE_POST_CURL, setUpAddPlace } from './add-place';
+import { type AddPlace, setUpAddPlace } from './add-place';
 import { setNames } from './format';
 import { addLayers } from './layers';
 import { showPlace } from './popup';
+import { type Report, setUpReport } from './report';
 import { isShownFor, loadResults, reloadResults, renderResults, searchText } from './results';
+import { setUpSheet } from './sheet';
 import type { Playground } from './types';
 import { closeWhere, showWhere } from './where';
-
-type MapboxMap = { setConfigProperty: (importId: string, key: string, value: string) => void };
 
 // Tilted and turned a little, so the city reads in 3D.
 const VIEW = { pitch: 52, bearing: -18 };
@@ -28,29 +28,15 @@ const GHANA_BOUNDS: [[number, number], [number, number]] = [
   [2.4, 12],
 ];
 
-// Keeps the middle of the map clear of the floating sidebar on the iPad layout.
-const SIDEBAR_PADDING = { left: 352, top: 24, right: 0, bottom: 64 };
-
 const COPIED_FOR_MS = 1500;
-
-const isPhone = () => matchMedia('(max-width: 760px)').matches;
 
 // With a Mapbox token the map uses Mapbox Standard, with 3D buildings and lighting;
 // without one, MapLibre and OpenFreeMap, tilted, with extruded buildings.
 function createMap(gl: MapLibrary, container: HTMLElement) {
   return new gl.Map({
     container,
-    style: MAPBOX_TOKEN ? 'mapbox://styles/mapbox/standard' : OPENFREEMAP_STYLES[theme()],
-    ...(MAPBOX_TOKEN && {
-      config: {
-        basemap: {
-          lightPreset: MAPBOX_PRESETS[theme()],
-          show3dObjects: true,
-          showPointOfInterestLabels: false,
-          showTransitLabels: false,
-        },
-      },
-    }),
+    style: MAPBOX_TOKEN ? MAPBOX_STYLES.satellite.style : OPENFREEMAP_STYLES[theme()],
+    ...(MAPBOX_TOKEN && { config: { basemap: MAPBOX_STYLES.satellite.basemap } }),
     center: [-0.1905, 5.5705],
     zoom: 15.4,
     ...VIEW,
@@ -69,29 +55,28 @@ async function createPlayground(root: HTMLElement): Promise<Playground> {
   const map = createMap(gl, one<HTMLElement>('[data-map]'));
 
   map.addControl(new gl.NavigationControl({ visualizePitch: true }), 'top-right');
-  if (!isPhone()) map.setPadding(SIDEBAR_PADDING);
 
   return {
     gl,
     map,
-    popup: new gl.Popup({ closeButton: false, offset: 10, maxWidth: '300px', className: 'og-popup' }),
+    // focusAfterOpen would focus the popup's first link, and the browser would
+    // scroll the page to it: clicks inside the iPad must not move the page.
+    popup: new gl.Popup({
+      closeButton: false,
+      focusAfterOpen: false,
+      offset: 10,
+      maxWidth: '300px',
+      className: 'og-popup',
+    }),
     pin: new gl.Marker({ color: '#f5c542', scale: 0.7 }),
-    state: { kind: 'schools', adding: false, places: [] },
+    state: { kind: 'schools', basemap: 'satellite', places: [] },
     one,
     all,
   };
 }
 
-function switchBasemap(map: MlMap) {
-  if (MAPBOX_TOKEN) {
-    (map as unknown as MapboxMap).setConfigProperty('basemap', 'lightPreset', MAPBOX_PRESETS[theme()]);
-  } else {
-    map.setStyle(OPENFREEMAP_STYLES[theme()]);
-  }
-}
-
-// 'style.load' fires on first load and again after a theme switch swaps the
-// basemap, which drops our layers, so they are added back each time.
+// 'style.load' fires on first load and again after the Map/Satellite switch
+// swaps the basemap, which drops our layers, so they are added back each time.
 function keepLayers(playground: Playground) {
   let loaded = false;
 
@@ -105,16 +90,34 @@ function keepLayers(playground: Playground) {
       loadResults(playground);
     }
   });
+}
 
-  window.addEventListener('themechange', () => {
-    switchBasemap(playground.map);
-    renderResults(playground);
+type Forms = { addPlace: AddPlace; report: Report };
+
+type MapboxMap = { setStyle: (style: string, options?: object) => void };
+
+// Our layers and the terrain come back on 'style.load'.
+function setUpBasemapSwitch(playground: Playground) {
+  const button = playground.one<HTMLButtonElement>('[data-basemap]');
+
+  if (!MAPBOX_TOKEN) return;
+
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    const next = playground.state.basemap === 'satellite' ? 'map' : 'satellite';
+    const { style, basemap } = MAPBOX_STYLES[next];
+
+    playground.state.basemap = next;
+    button.setAttribute('aria-pressed', String(next === 'satellite'));
+    (playground.map as unknown as MapboxMap).setStyle(style, { config: { basemap } });
   });
 }
 
-function onMapClick(playground: Playground, addPlace: AddPlace, event: MapMouseEvent) {
-  if (playground.state.adding) {
-    addPlace.movePinTo(event.lngLat);
+function onMapClick(playground: Playground, forms: Forms, event: MapMouseEvent) {
+  const { mode } = playground.state;
+
+  if (mode) {
+    forms[mode === 'add' ? 'addPlace' : 'report'].movePinTo(event.lngLat);
     return;
   }
 
@@ -124,7 +127,7 @@ function onMapClick(playground: Playground, addPlace: AddPlace, event: MapMouseE
   else showWhere(playground, event.lngLat);
 }
 
-function setUpMapEvents(playground: Playground, addPlace: AddPlace) {
+function setUpMapEvents(playground: Playground, forms: Forms) {
   const { map } = playground;
 
   // While a name search is showing, moving the map doesn't change the results.
@@ -139,7 +142,7 @@ function setUpMapEvents(playground: Playground, addPlace: AddPlace) {
     map.getCanvas().style.cursor = '';
   });
 
-  map.on('click', (event: MapMouseEvent) => onMapClick(playground, addPlace, event));
+  map.on('click', (event: MapMouseEvent) => onMapClick(playground, forms, event));
 }
 
 function chooseKind(playground: Playground, kind: string) {
@@ -163,9 +166,13 @@ function openListedPlace(playground: Playground, target: HTMLElement) {
 
   const place = playground.state.places[Number(button.dataset.i)]!;
 
+  // On phones the sheet drops to its peek and the place sits low on the map,
+  // so its card fits above it.
+  playground.sheet?.show('peek');
   playground.map.easeTo({
     center: [place.location.lng, place.location.lat],
     zoom: Math.max(playground.map.getZoom(), 15),
+    offset: playground.sheet?.placeOffset() ?? [0, 0],
   });
   showPlace(playground, place);
 }
@@ -187,7 +194,7 @@ function setUpCopy(playground: Playground) {
   button.addEventListener('click', async () => {
     const getCurl = `curl "${API_URL}${playground.one('[data-url]').textContent}"`;
 
-    await navigator.clipboard.writeText(playground.state.adding ? EXAMPLE_POST_CURL : getCurl);
+    await navigator.clipboard.writeText(playground.state.postCurl ?? getCurl);
     button.textContent = 'Copied';
     setTimeout(() => {
       button.textContent = 'Copy';
@@ -214,15 +221,21 @@ function setUpControls(playground: Playground) {
 
   setUpFilters(playground);
   setUpCopy(playground);
+  setUpBasemapSwitch(playground);
 }
 
 export async function startPlayground(root: HTMLElement) {
   setNames(JSON.parse(root.dataset.names ?? '{}'));
 
   const playground = await createPlayground(root);
-  const addPlace = setUpAddPlace(playground, () => playground.map.easeTo({ ...VIEW, duration: 900 }));
+  playground.sheet = setUpSheet(playground);
+  const restoreView = () => playground.map.easeTo({ ...VIEW, duration: 900 });
+  const forms = {
+    addPlace: setUpAddPlace(playground, restoreView),
+    report: setUpReport(playground, restoreView),
+  };
 
   keepLayers(playground);
-  setUpMapEvents(playground, addPlace);
+  setUpMapEvents(playground, forms);
   setUpControls(playground);
 }

@@ -15,6 +15,8 @@
   --red: #ff3b30;
   --orange: #ff9500;
   --glass: rgb(255 255 255 / 0.66);
+  /* For where the blur is off: nearly opaque, so text stays readable. */
+  --glass-solid: rgb(246 246 248 / 0.97);
   --glass-edge: rgb(255 255 255 / 0.9);
   --seg-on: #fff;
   --tint: #007aff;
@@ -26,7 +28,9 @@
   color: var(--label);
   -webkit-font-smoothing: antialiased;
 }
-[data-theme="dark"] .ios {
+/* The iPad screen (.ios.dark) is always dark. */
+[data-theme="dark"] .ios,
+.ios.dark {
   --bg: #000;
   --grouped: #000;
   --cell: #1c1c1e;
@@ -40,6 +44,7 @@
   --red: #ff453a;
   --orange: #ff9f0a;
   --glass: rgb(40 40 44 / 0.62);
+  --glass-solid: rgb(30 30 32 / 0.97);
   --glass-edge: rgb(255 255 255 / 0.16);
   --seg-on: #636366;
 }
@@ -64,6 +69,20 @@
     inset 0 1px 0.5px var(--glass-edge),
     inset 0 0 0 0.5px color-mix(in srgb, var(--glass-edge) 60%, transparent),
     0 8px 24px -6px rgb(0 0 0 / 0.18);
+}
+/* Without the blur, see-through glass over the map is hard to read: browsers
+   that can't blur, and people who asked for less transparency, get it solid. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: var(--glass-solid);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: var(--glass-solid);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
 .glass-circle {
   display: grid;

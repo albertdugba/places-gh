@@ -10,6 +10,7 @@ import {
 } from '@placesgh/categories';
 import GlassSelect, { type OptionGroup } from './GlassSelect';
 import IPad from './IPad.astro';
+import SegmentedChoice, { type Choice } from './SegmentedChoice';
 
 const christian = CHRISTIAN_DENOMINATIONS.toSorted((first, second) =>
   DENOMINATIONS[first].name.localeCompare(DENOMINATIONS[second].name),
@@ -41,6 +42,21 @@ const kindGroups: [string, string[]][] = [
   ['Health', ['hospitals', 'clinics', 'pharmacies']],
   ['Public services', ['emergency', 'government', 'courts']],
   ['Everyday', ['markets', 'telecom', 'tourism']],
+];
+
+const bases: Choice[] = [
+  ['works_there', 'I work there'],
+  ['visited', "I've been"],
+  ['local_knowledge', 'I live nearby'],
+];
+
+const issues: Choice[] = [
+  ['closed', 'Closed'],
+  ['wrong_location', 'Wrong spot'],
+  ['wrong_name', 'Wrong name'],
+  ['wrong_category', 'Wrong type'],
+  ['duplicate', 'Listed twice'],
+  ['other', 'Other'],
 ];
 
 const tabLabel = Object.fromEntries(tabs.map((tab) => [tab.id, tab.label]));
@@ -206,7 +222,10 @@ const cities: [string, string][] = [
     <IPad>
     <div class="pg" data-playground data-names={JSON.stringify(names)}>
       <aside class="panel glass">
-        <div class="panel-head">
+        <button type="button" class="grabber" data-sheet-grabber data-sheet-drag aria-label="Show more or less of the list">
+          <span></span>
+        </button>
+        <div class="panel-head" data-sheet-drag>
           <div>
             <h3 data-title>Explore</h3>
             <p data-subtitle>Live from the PlacesGH API</p>
@@ -223,59 +242,59 @@ const cities: [string, string][] = [
         <div class="filters">
           <label class="control">
             <span>Show</span>
-            <GlassSelect client:load label="Show" attributes={{ "data-kind": "" }} groups={kindGroupOptions} />
+            <GlassSelect client:visible={{ rootMargin: "600px" }} label="Show" attributes={{ "data-kind": "" }} groups={kindGroupOptions} />
           </label>
           <label class="control" data-for="schools">
             <span>Level</span>
-            <GlassSelect client:load label="Level" attributes={{ "data-param": "level" }} groups={[[null, levels]]} />
+            <GlassSelect client:visible={{ rootMargin: "600px" }} label="Level" attributes={{ "data-param": "level" }} groups={[[null, levels]]} />
           </label>
           <label class="control" data-for="churches" hidden>
             <span>Denomination</span>
-            <GlassSelect client:load label="Denomination" attributes={{ "data-param": "denomination" }} groups={[[null, churchOptions]]} />
+            <GlassSelect client:visible={{ rootMargin: "600px" }} label="Denomination" attributes={{ "data-param": "denomination" }} groups={[[null, churchOptions]]} />
           </label>
           <label class="control" data-for="mosques" hidden>
             <span>Tradition</span>
-            <GlassSelect client:load label="Tradition" attributes={{ "data-param": "denomination" }} groups={[[null, mosqueOptions]]} />
+            <GlassSelect client:visible={{ rootMargin: "600px" }} label="Tradition" attributes={{ "data-param": "denomination" }} groups={[[null, mosqueOptions]]} />
           </label>
           <label class="control" data-for="clinics" hidden>
             <span>Type</span>
-            <GlassSelect client:load label="Type" attributes={{ "data-param": "type" }} groups={[[null, clinicTypes]]} />
+            <GlassSelect client:visible={{ rootMargin: "600px" }} label="Type" attributes={{ "data-param": "type" }} groups={[[null, clinicTypes]]} />
           </label>
           <label class="control" data-for="pharmacies" hidden>
             <span>Type</span>
-            <GlassSelect client:load label="Type" attributes={{ "data-param": "type" }} groups={[[null, pharmacyTypes]]} />
+            <GlassSelect client:visible={{ rootMargin: "600px" }} label="Type" attributes={{ "data-param": "type" }} groups={[[null, pharmacyTypes]]} />
           </label>
           <label class="control" data-for="hospitals clinics" hidden>
             <span>Run by</span>
-            <GlassSelect client:load label="Run by" attributes={{ "data-param": "ownership" }} groups={[[null, ownerships]]} />
+            <GlassSelect client:visible={{ rootMargin: "600px" }} label="Run by" attributes={{ "data-param": "ownership" }} groups={[[null, ownerships]]} />
           </label>
           <label class="control" data-for="emergency" hidden>
             <span>Type</span>
-            <GlassSelect client:load label="Type" attributes={{ "data-param": "type" }} groups={[[null, emergencyTypes]]} />
+            <GlassSelect client:visible={{ rootMargin: "600px" }} label="Type" attributes={{ "data-param": "type" }} groups={[[null, emergencyTypes]]} />
           </label>
           <label class="control" data-for="government" hidden>
             <span>Type</span>
-            <GlassSelect client:load label="Type" attributes={{ "data-param": "type" }} groups={[[null, governmentTypes]]} />
+            <GlassSelect client:visible={{ rootMargin: "600px" }} label="Type" attributes={{ "data-param": "type" }} groups={[[null, governmentTypes]]} />
           </label>
           <label class="control" data-for="government" hidden>
             <span>Agency</span>
-            <GlassSelect client:load label="Agency" attributes={{ "data-param": "agency" }} groups={[[null, agencyOptions]]} />
+            <GlassSelect client:visible={{ rootMargin: "600px" }} label="Agency" attributes={{ "data-param": "agency" }} groups={[[null, agencyOptions]]} />
           </label>
           <label class="control" data-for="courts" hidden>
             <span>Level</span>
-            <GlassSelect client:load label="Level" attributes={{ "data-param": "level" }} groups={[[null, courtLevels]]} />
+            <GlassSelect client:visible={{ rootMargin: "600px" }} label="Level" attributes={{ "data-param": "level" }} groups={[[null, courtLevels]]} />
           </label>
           <label class="control" data-for="tourism" hidden>
             <span>Type</span>
-            <GlassSelect client:load label="Type" attributes={{ "data-param": "type" }} groups={[[null, tourismTypes]]} />
+            <GlassSelect client:visible={{ rootMargin: "600px" }} label="Type" attributes={{ "data-param": "type" }} groups={[[null, tourismTypes]]} />
           </label>
           <label class="control" data-for="telecom" hidden>
             <span>Network</span>
-            <GlassSelect client:load label="Network" attributes={{ "data-param": "network" }} groups={[[null, networks]]} />
+            <GlassSelect client:visible={{ rootMargin: "600px" }} label="Network" attributes={{ "data-param": "network" }} groups={[[null, networks]]} />
           </label>
           <label class="control" data-for="markets" hidden>
             <span>Type</span>
-            <GlassSelect client:load label="Type" attributes={{ "data-param": "type" }} groups={[[null, marketTypes]]} />
+            <GlassSelect client:visible={{ rootMargin: "600px" }} label="Type" attributes={{ "data-param": "type" }} groups={[[null, marketTypes]]} />
           </label>
           <label class="control" data-for="banks atms" hidden>
             <span>Bank</span>
@@ -283,7 +302,7 @@ const cities: [string, string][] = [
           </label>
           <label class="control">
             <span>Jump to</span>
-            <GlassSelect client:load label="Jump to" attributes={{ "data-jump": "" }} groups={[[null, cities]]} />
+            <GlassSelect client:visible={{ rootMargin: "600px" }} label="Jump to" attributes={{ "data-jump": "" }} groups={[[null, cities]]} />
           </label>
         </div>
 
@@ -292,11 +311,11 @@ const cities: [string, string][] = [
 
         <form class="add" data-add hidden novalidate>
           <div class="pin-info">
+            <span class="pin-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg></span>
             <div>
               <strong data-add-where>Drag the pin onto the entrance</strong>
               <span data-add-coords></span>
             </div>
-            <button type="button" class="sat" data-sat hidden aria-pressed="false">Satellite</button>
           </div>
 
           <div class="filters">
@@ -327,11 +346,7 @@ const cities: [string, string][] = [
           <div class="dupes" data-dupes hidden></div>
 
           <p class="group-label">How do you know it's there?</p>
-          <div class="basis" role="radiogroup" aria-label="How do you know it's there?">
-            <label><input type="radio" name="basis" value="works_there" /><span>I work there</span></label>
-            <label><input type="radio" name="basis" value="visited" checked /><span>I've been</span></label>
-            <label><input type="radio" name="basis" value="local_knowledge" /><span>I live nearby</span></label>
-          </div>
+          <SegmentedChoice client:visible={{ rootMargin: "600px" }} name="basis" label="How do you know it's there?" choices={bases} initial="visited" />
 
           <div class="filters">
             <label class="control">
@@ -344,8 +359,8 @@ const cities: [string, string][] = [
           </div>
 
           <p class="fine">
-            Place the pin yourself. Please don't copy locations from Google or other maps: their terms don't allow
-            it. Every suggestion is reviewed, then published under the ODbL.
+            Place the pin yourself, not from Google or other maps. A maintainer reviews every suggestion in public
+            on GitHub before it goes on the map. Your name isn't posted there; your note is.
           </p>
           <p class="add-error" data-add-error role="alert" hidden></p>
           <div class="add-actions">
@@ -366,16 +381,89 @@ const cities: [string, string][] = [
             <button type="button" class="primary" data-add-close>Done</button>
           </div>
         </div>
+
+        <form class="add" data-report hidden novalidate>
+          <div class="pin-info">
+            <span class="pin-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg></span>
+            <div>
+              <strong data-report-name></strong>
+              <span class="area" data-report-area></span>
+            </div>
+          </div>
+
+          <p class="group-label">What's wrong?</p>
+          <SegmentedChoice client:visible={{ rootMargin: "600px" }} name="issue" label="What's wrong?" choices={issues} columns={3} />
+
+          <div class="filters fix">
+            <label class="control" data-when="wrong_name" hidden>
+              <span>Right name</span>
+              <input name="name" maxlength="120" placeholder="As on the sign" autocomplete="off" />
+            </label>
+            <label class="control" data-when="wrong_category" hidden>
+              <span>Really a</span>
+              <select name="category">
+                {
+                  categoryGroups.map(([label, cs]) => (
+                    <optgroup label={label}>
+                      {cs.map((c) => (
+                        <option value={c.id}>{c.name}</option>
+                      ))}
+                    </optgroup>
+                  ))
+                }
+              </select>
+            </label>
+            <div class="pin-info" data-when="wrong_location" hidden>
+              <span class="pin-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg></span>
+              <div>
+                <strong>Drag the pin to the entrance</strong>
+                <span data-report-coords></span>
+              </div>
+            </div>
+            <label class="control note">
+              <textarea name="note" rows="2" maxlength="500" placeholder="Anything that helps"></textarea>
+            </label>
+          </div>
+
+          <p class="fine osm" data-report-osm hidden>
+            It's from OpenStreetMap. <a href="https://www.openstreetmap.org/" data-report-osm-link target="_blank" rel="noopener">Fix it there too</a> and
+            every map that uses OSM gets it.
+          </p>
+          <p class="fine">
+            A maintainer reviews every report in public on GitHub, note included. Accepted fixes stay, even after
+            the next import.
+          </p>
+          <p class="add-error" data-report-error role="alert" hidden></p>
+          <div class="add-actions">
+            <button type="button" data-report-cancel>Cancel</button>
+            <button type="submit" class="primary" data-report-send>Send report</button>
+          </div>
+        </form>
+
+        <div class="add-done" data-report-done hidden>
+          <span class="tick" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+          </span>
+          <h4>Thanks, we'll check it</h4>
+          <p>A maintainer reviews every report before the map changes. You can follow this one with:</p>
+          <code data-report-done-url></code>
+          <div class="add-actions single">
+            <button type="button" class="primary" data-report-close>Done</button>
+          </div>
+        </div>
       </aside>
 
       <div class="stage">
-        <div class="map" data-map aria-label="Map of places in Ghana"></div>
+        <div class="map" data-map role="region" aria-label="Map of places in Ghana"></div>
         <div class="where glass" data-where hidden>
           <button type="button" class="close" data-where-close aria-label="Close"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
           <p class="where-title">You clicked in</p>
           <dl data-where-body></dl>
           <code data-where-url></code>
         </div>
+        <button type="button" class="basemap glass" data-basemap hidden aria-pressed="true" title="Satellite view">
+          <span>Satellite</span><span>Map</span>
+        </button>
         <div class="hint glass" data-hint>Click anywhere on the map to look up its area</div>
         <div class="request glass">
           <span class="verb">GET</span>
@@ -389,16 +477,16 @@ const cities: [string, string][] = [
 </section>
 
 <script>
-  import { startPlayground } from '../lib/playground';
-
   const root = document.querySelector<HTMLElement>('[data-playground]')!;
 
-  // MapLibre loads only when the section is about to scroll into view.
+  // The playground's code and the map library load only when the section is
+  // about to scroll into view.
   const observer = new IntersectionObserver(
-    (entries) => {
+    async (entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
 
       observer.disconnect();
+      const { startPlayground } = await import('../lib/playground');
       startPlayground(root);
     },
     { rootMargin: '400px' },
@@ -421,13 +509,11 @@ const cities: [string, string][] = [
   }
 
   /* The app on the iPad: the map fills the screen, the sidebar floats over it. */
+  /* Always dark, with the site's night gold. */
   .pg {
-    --tint: var(--accent);
+    --tint: #f7d58c;
     position: absolute;
     inset: 0;
-  }
-  :global([data-theme='light']) .pg {
-    --tint: #a8740a;
   }
   .stage {
     position: absolute;
@@ -476,10 +562,10 @@ const cities: [string, string][] = [
     font-weight: 600;
     cursor: pointer;
   }
-  .panel[data-mode='add'] .add-btn {
+  .panel[data-mode] .add-btn {
     display: none;
   }
-  .panel[data-mode='add'] > :is(.search, .filters, .meta, .results) {
+  .panel[data-mode] > :is(.search, .filters, .meta, .results) {
     display: none;
   }
 
@@ -497,52 +583,98 @@ const cities: [string, string][] = [
     display: none;
   }
   .add .filters + .filters,
-  .add .basis + .filters {
+  .add :global(.segmented) + .filters {
     margin-top: 14px;
   }
+  .fix .pin-info {
+    margin: 0;
+    background: none;
+    box-shadow: inset 0 -0.5px 0 var(--sep);
+  }
+  .fix [hidden] {
+    display: none;
+  }
+  .fine.osm a {
+    color: var(--tint);
+    font-weight: 600;
+  }
+  .fine[hidden] {
+    display: none;
+  }
+  .add-actions.single {
+    grid-template-columns: 1fr;
+  }
+  /* Where the pin is: a gold pin, the area on up to two lines, then the coordinates. */
   .pin-info {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin: 0 14px 12px;
-    padding: 10px 12px 10px 14px;
-    border-radius: 16px;
-    background: color-mix(in srgb, var(--tint) 10%, transparent);
+    gap: 12px;
+    margin: 0 14px 14px;
+    padding: 12px 14px;
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--cell) 72%, transparent);
+  }
+  .pin-info .pin-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--tint) 18%, transparent);
+    color: var(--tint);
   }
   .pin-info div {
     display: grid;
+    gap: 2px;
     min-width: 0;
   }
   .pin-info strong {
+    display: -webkit-box;
     overflow: hidden;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    line-height: 1.3;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
   }
-  .pin-info span {
+  .pin-info div span {
     font: 12px/1.4 ui-monospace, 'SF Mono', var(--mono);
     color: var(--label2);
   }
-  .sat {
-    flex: none;
-    height: 30px;
-    padding: 0 12px;
+  .pin-info div .area {
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  /* Map / Satellite, above the request bar */
+  .basemap {
+    position: absolute;
+    z-index: 2;
+    right: 12px;
+    bottom: 72px;
+    display: flex;
+    gap: 2px;
+    padding: 3px;
     border: 0;
     border-radius: 999px;
-    background: var(--fill);
     color: var(--label);
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
   }
-  .sat[aria-pressed='true'] {
-    background: var(--tint);
-    color: #fff;
-  }
-  .sat[hidden] {
+  .basemap[hidden] {
     display: none;
+  }
+  .basemap span {
+    padding: 6px 12px;
+    border-radius: 999px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .basemap[aria-pressed='true'] span:first-child,
+  .basemap[aria-pressed='false'] span:last-child {
+    background: var(--tint);
+    color: #1a1408;
   }
   .control.note {
     padding: 8px 14px;
@@ -567,43 +699,6 @@ const cities: [string, string][] = [
     font-size: 12px;
     text-transform: uppercase;
     color: var(--label2);
-  }
-  /* Segmented control from three radios */
-  .basis {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
-    margin: 0 14px;
-    padding: 2px;
-    border-radius: 12px;
-    background: var(--fill);
-  }
-  .basis label {
-    position: relative;
-  }
-  .basis input {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-  }
-  .basis span {
-    display: grid;
-    place-items: center;
-    height: 32px;
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--label);
-    cursor: pointer;
-    transition: background 0.2s, box-shadow 0.2s;
-  }
-  .basis input:checked + span {
-    background: var(--cell);
-    box-shadow: 0 1px 3px rgb(0 0 0 / 0.12), 0 0 0 0.5px rgb(0 0 0 / 0.04);
-    font-weight: 600;
-  }
-  .basis input:focus-visible + span {
-    outline: 2px solid var(--tint);
   }
   .dupes {
     margin: 12px 14px 0;
@@ -673,7 +768,7 @@ const cities: [string, string][] = [
   }
   .add-actions .primary {
     background: var(--tint);
-    color: #fff;
+    color: #1a1408;
   }
   .add-actions button:disabled {
     opacity: 0.6;
@@ -694,6 +789,7 @@ const cities: [string, string][] = [
   }
   .add-done h4 {
     margin: 14px 0 6px;
+    color: var(--label);
     font-size: 20px;
     font-weight: 700;
   }
@@ -727,6 +823,7 @@ const cities: [string, string][] = [
   }
   .panel-head h3 {
     margin: 0;
+    color: var(--label);
     font-size: 28px;
     line-height: 34px;
     font-weight: 700;
@@ -808,10 +905,11 @@ const cities: [string, string][] = [
   .control:has(select)::after {
     content: '';
     flex: none;
-    width: 8px;
+    width: 13px;
     height: 13px;
     background: var(--tint);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 13'%3E%3Cpath d='M1 4.5 4 1.5l3 3M1 8.5l3 3 3-3' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    /* Lucide chevron-down */
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
   }
   .control input {
     color: var(--label);
@@ -881,6 +979,8 @@ const cities: [string, string][] = [
     width: 30px;
     height: 30px;
     border-radius: 50%;
+    /* Lit from above, like the map's badges and Apple Maps. */
+    background-image: linear-gradient(rgb(255 255 255 / 0.34), rgb(255 255 255 / 0) 60%, rgb(0 0 0 / 0.08));
     color: #fff;
     box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.08);
   }
@@ -1104,6 +1204,34 @@ const cities: [string, string][] = [
   .playground :global(.og-popup .acts a:hover) {
     background: rgb(120 120 128 / 0.26);
   }
+  .playground :global(.og-popup .more) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 14px 12px;
+    font-size: 12px;
+  }
+  .playground :global(.og-popup .more button),
+  .playground :global(.og-popup .more a) {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--label2);
+    font: inherit;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .playground :global(.og-popup .more :is(button, a):hover) {
+    color: var(--tint);
+  }
+  .playground :global(.og-popup .more a[hidden]) {
+    display: none;
+  }
   .playground :global(.og-popup .maplibregl-popup-tip),
   .playground :global(.og-popup .mapboxgl-popup-tip) {
     display: none;
@@ -1141,51 +1269,130 @@ const cities: [string, string][] = [
   .playground :global(:is(.maplibregl-ctrl-attrib, .mapboxgl-ctrl-attrib) a) {
     color: var(--label);
   }
-  /* The control icons are dark; flip them only on the dark theme. */
-  :global(html:not([data-theme='light'])) .playground :global(:is(.maplibregl-ctrl-icon, .mapboxgl-ctrl-icon)) {
+  /* The control icons are drawn dark; the screen is dark, so flip them. */
+  .playground :global(:is(.maplibregl-ctrl-icon, .mapboxgl-ctrl-icon)) {
     filter: invert(1);
   }
 
   /* On phones: no frame; the map on top, the sidebar below it. */
+  /* The popup and zoom buttons go solid where the blur is off (see .glass in ios.css). */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .playground :global(:is(.og-popup .maplibregl-popup-content, .og-popup .mapboxgl-popup-content)),
+    .playground :global(:is(.maplibregl-ctrl-group, .mapboxgl-ctrl-group)) {
+      background: var(--glass-solid);
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .playground :global(:is(.og-popup .maplibregl-popup-content, .og-popup .mapboxgl-popup-content)),
+    .playground :global(:is(.maplibregl-ctrl-group, .mapboxgl-ctrl-group)) {
+      background: var(--glass-solid);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+  }
+
+  /* On phones: the map fills the card and the sidebar is a bottom sheet over
+     it, as in Apple Maps (src/lib/playground/sheet.ts moves it). */
+  .grabber {
+    display: none;
+  }
   @media (max-width: 760px) {
     .head {
       grid-template-columns: 1fr;
     }
-    .pg {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-    }
-    .stage {
-      position: relative;
-      height: 440px;
-    }
     .panel {
-      position: static;
-      order: 2;
+      --sheet-ease: cubic-bezier(0.32, 0.72, 0, 1);
+      top: auto;
+      left: 6px;
+      right: 6px;
+      bottom: 0;
       width: auto;
-      border-radius: 0;
-      box-shadow: none;
+      height: calc(100% - 96px);
+      border-radius: 28px 28px 0 0;
+      transform: translateY(var(--sheet-offset, 0px));
+      transition: transform 0.5s var(--sheet-ease);
+      will-change: transform;
+    }
+    /* Blurring a large area over a moving map stutters on cheaper phones, so
+       the sheet and the place card are near-solid here. The small controls
+       keep their blur. */
+    .panel,
+    .playground :global(:is(.og-popup .maplibregl-popup-content, .og-popup .mapboxgl-popup-content)) {
+      background: var(--glass-solid);
       backdrop-filter: none;
-      background: var(--grouped);
+      -webkit-backdrop-filter: none;
     }
-    .results {
-      max-height: 320px;
+    .panel[data-dragging] {
+      transition: none;
     }
-    .hint,
-    .where,
+    .grabber {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 100%;
+      height: 22px;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: grab;
+      touch-action: none;
+    }
+    .grabber span {
+      width: 36px;
+      height: 5px;
+      border-radius: 3px;
+      background: var(--label3);
+    }
+    .panel-head {
+      padding-top: 2px;
+      touch-action: none;
+    }
+    .results,
+    .add,
+    .add-done {
+      overscroll-behavior: contain;
+    }
+    /* Overlays move to the top of the map, clear of the sheet. */
     .request {
-      left: 12px;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      bottom: auto;
+      height: 44px;
+    }
+    .basemap {
+      top: 62px;
+      right: 10px;
+      bottom: auto;
     }
     .hint,
     .where {
-      top: 12px;
+      top: 106px;
+      left: 10px;
+    }
+    .where {
+      width: auto;
+      right: 10px;
     }
     .playground :global(:is(.maplibregl-ctrl-bottom-left, .mapboxgl-ctrl-bottom-left)) {
       left: 0;
     }
+    /* Pinch to zoom instead of the buttons. */
     .playground :global(:is(.maplibregl-ctrl-top-right, .mapboxgl-ctrl-top-right)) {
-      top: 0;
+      display: none;
+    }
+    /* The logo and attribution ride just above the sheet. */
+    .playground
+      :global(
+        :is(
+            .maplibregl-ctrl-bottom-left,
+            .mapboxgl-ctrl-bottom-left,
+            .maplibregl-ctrl-bottom-right,
+            .mapboxgl-ctrl-bottom-right
+          )
+      ) {
+      bottom: var(--sheet-visible, 0px);
+      transition: bottom 0.5s cubic-bezier(0.32, 0.72, 0, 1);
     }
   }
 </style>

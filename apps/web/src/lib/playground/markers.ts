@@ -1,5 +1,5 @@
 // One badge image per icon and colour, made on first use and again after a
-// theme switch reloads the style. A white ring, as on Apple Maps.
+// style switch reloads the style. A black ring sets them off the satellite imagery.
 import type { GeoJSONSource, Map as MlMap } from 'maplibre-gl';
 import { type Theme, theme } from '../map';
 import { BADGE_RATIO, badge, colorFor, iconFor, labelColorFor } from '../map-icons';
@@ -9,7 +9,7 @@ type Look = { icon: string; color: string };
 
 type Features = Parameters<GeoJSONSource['setData']>[0];
 
-const RING = { light: '#ffffff', dark: 'rgba(255,255,255,0.9)' };
+const RING = '#000000';
 
 const LABEL_HALO = { light: 'rgba(255,255,255,0.95)', dark: 'rgba(12,14,20,0.9)' };
 
@@ -60,7 +60,7 @@ function addMissingBadges(map: MlMap, places: Place[], currentTheme: Theme, feat
 
   Promise.all(
     missing.map(async ([id, look]) => {
-      const image = await badge(look.icon, look.color, RING[currentTheme]);
+      const image = await badge(look.icon, look.color, RING);
       if (!map.hasImage(id)) map.addImage(id, image, { pixelRatio: BADGE_RATIO });
     }),
   ).then(() => placesSource(map)?.setData(features));

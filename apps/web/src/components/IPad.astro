@@ -12,7 +12,7 @@
     <span class="key vol-down" aria-hidden="true"></span>
     <div class="bezel">
       <span class="camera" aria-hidden="true"></span>
-      <div class="screen ios">
+      <div class="screen ios dark">
         <slot />
         <div class="status" aria-hidden="true">
           <span>9:41 <span class="date">Mon 21 Dec</span></span>
@@ -197,9 +197,11 @@
     .home-bar {
       display: none;
     }
+    /* A phone-sized card: as tall as the screen below the site's header. */
     .screen {
-      height: auto;
-      border-radius: 22px;
+      height: min(calc(100svh - 96px), 860px);
+      min-height: 520px;
+      border-radius: 28px;
       border: 1px solid var(--card-line);
     }
   }

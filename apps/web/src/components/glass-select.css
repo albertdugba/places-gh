@@ -54,7 +54,8 @@
     opacity 0.16s ease-out;
   outline: none;
 }
-[data-theme="dark"] .glass-select-popup {
+[data-theme="dark"] .glass-select-popup,
+.ios.dark .glass-select-popup {
   background: color-mix(in srgb, var(--glass) 80%, transparent);
 }
 .glass-select-popup[data-starting-style],
@@ -120,5 +121,23 @@
   .glass-select-popup[data-starting-style],
   .glass-select-popup[data-ending-style] {
     transform: none;
+  }
+}
+
+/* Solid where the blur is off, so the options stay readable. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-select-popup,
+  [data-theme="dark"] .glass-select-popup,
+  .ios.dark .glass-select-popup {
+    background: var(--glass-solid, rgb(246 246 248 / 0.97));
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass-select-popup,
+  [data-theme="dark"] .glass-select-popup,
+  .ios.dark .glass-select-popup {
+    background: var(--glass-solid, rgb(246 246 248 / 0.97));
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 }

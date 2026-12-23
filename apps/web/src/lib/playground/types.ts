@@ -8,10 +8,14 @@ export type Request = { verb: string; url: string };
 
 export type State = {
   kind: string;
-  adding: boolean;
+  basemap: 'satellite' | 'map';
+  // A form has the sidebar: adding a place or reporting one.
+  mode?: 'add' | 'report';
   places: Place[];
-  // The request bar's GET, kept while the bar shows the POST for adding a place.
+  // The request bar's GET, kept while the bar shows a form's POST.
   savedRequest?: Request;
+  // What Copy puts on the clipboard while a form is open.
+  postCurl?: string;
 };
 
 export type Playground = {
@@ -21,5 +25,9 @@ export type Playground = {
   pin: Marker;
   state: State;
   one: <T extends Element>(selector: string) => T;
+  // The bottom sheet on phones; does nothing on wider screens.
+  sheet?: { show: (detent: 'peek' | 'half' | 'full') => void; placeOffset: () => [number, number] };
+  // Opens "Report a problem" for a place; set once the form is ready.
+  report?: (place: Place) => void;
   all: <T extends Element>(selector: string) => T[];
 };

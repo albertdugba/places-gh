@@ -15,9 +15,63 @@ export const OPENFREEMAP_STYLES = {
   light: 'https://tiles.openfreemap.org/styles/positron',
 };
 
-export const MAPBOX_PRESETS = { light: 'day', dark: 'night' } as const;
+const MAPBOX_SHARED = {
+  show3dObjects: true,
+  showPointOfInterestLabels: false,
+  showTransitLabels: false,
+};
 
-export const theme = (): Theme => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+// Mapbox Standard in the site's palette: cream and gold by day, navy with gold
+// main roads by night. Every key is listed in both, so switching themes resets
+// what the other one changed.
+export const MAPBOX_BASEMAPS = {
+  light: {
+    ...MAPBOX_SHARED,
+    lightPreset: 'day',
+    colorLand: 'hsl(42, 50%, 95%)',
+    colorBuildings: 'hsl(40, 45%, 90%)',
+    colorGreenspace: 'hsl(95, 35%, 82%)',
+    colorWater: 'hsl(195, 45%, 78%)',
+    colorRoads: 'hsl(40, 30%, 99%)',
+    colorTrunks: 'hsl(42, 70%, 80%)',
+    colorMotorways: 'hsl(41, 60%, 62%)',
+    colorPlaceLabels: 'hsl(35, 15%, 25%)',
+    colorRoadLabels: 'hsl(35, 12%, 40%)',
+    colorAdminBoundaries: 'hsl(41, 60%, 45%)',
+    roadsBrightness: 0.4,
+  },
+  dark: {
+    ...MAPBOX_SHARED,
+    lightPreset: 'night',
+    colorLand: 'hsl(20, 20%, 95%)',
+    colorBuildings: 'hsl(30, 53%, 93%)',
+    colorGreenspace: 'hsl(115, 60%, 84%)',
+    colorWater: 'hsl(200, 100%, 80%)',
+    colorRoads: 'hsl(224, 25%, 80%)',
+    colorTrunks: 'hsl(41, 60%, 45%)',
+    colorMotorways: 'hsl(41, 80%, 55%)',
+    colorPlaceLabels: 'hsl(0, 0%, 0%)',
+    colorRoadLabels: 'hsl(0, 0%, 25%)',
+    colorAdminBoundaries: 'hsl(345, 100%, 70%)',
+    roadsBrightness: 0.7,
+  },
+} as const;
+
+// The iPad's screen is always dark, whatever the site's theme. The light
+// palette stays for the gold day look.
+export const theme = (): Theme => 'dark';
+
+// The iPad map: satellite at dusk over 3D terrain, or the night map with gold
+// roads, one tap away.
+export type Basemap = 'satellite' | 'map';
+
+export const MAPBOX_STYLES: Record<Basemap, { style: string; basemap: object }> = {
+  satellite: {
+    style: 'mapbox://styles/mapbox/standard-satellite',
+    basemap: { lightPreset: 'dusk', showPointOfInterestLabels: false, showTransitLabels: false },
+  },
+  map: { style: 'mapbox://styles/mapbox/standard', basemap: MAPBOX_BASEMAPS.dark },
+};
 
 // The stylesheet is a separate file, added only when a map is about to load.
 function addStylesheet() {

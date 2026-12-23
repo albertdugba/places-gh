@@ -244,12 +244,21 @@ function drawCircle(ctx: CanvasRenderingContext2D, size: number, fill: string, r
   ctx.shadowBlur = 4 * BADGE_RATIO;
   ctx.shadowOffsetY = 1 * BADGE_RATIO;
 
+  const radius = size / 2 - 3 * BADGE_RATIO;
   ctx.beginPath();
-  ctx.arc(size / 2, size / 2, size / 2 - 3 * BADGE_RATIO, 0, Math.PI * 2);
+  ctx.arc(size / 2, size / 2, radius, 0, Math.PI * 2);
   ctx.fillStyle = fill;
   ctx.fill();
-
   ctx.shadowColor = 'transparent';
+
+  // Lit from above, as on Apple Maps: lighter at the top, a touch deeper below.
+  const sheen = ctx.createLinearGradient(0, size / 2 - radius, 0, size / 2 + radius);
+  sheen.addColorStop(0, 'rgba(255,255,255,0.34)');
+  sheen.addColorStop(0.6, 'rgba(255,255,255,0)');
+  sheen.addColorStop(1, 'rgba(0,0,0,0.08)');
+  ctx.fillStyle = sheen;
+  ctx.fill();
+
   ctx.lineWidth = 2 * BADGE_RATIO;
   ctx.strokeStyle = ring;
   ctx.stroke();

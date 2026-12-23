@@ -115,8 +115,21 @@ function addBuildings(map: MlMap) {
   });
 }
 
+// Mapbox's elevation tiles lift hills and valleys; a style switch drops them,
+// so they come back with our layers.
+function addTerrain(map: MlMap) {
+  map.addSource('terrain', {
+    type: 'raster-dem',
+    url: 'mapbox://mapbox.mapbox-terrain-dem-v1',
+    tileSize: 512,
+    maxzoom: 14,
+  });
+  map.setTerrain({ source: 'terrain', exaggeration: 1.5 });
+}
+
 export function addLayers(map: MlMap) {
-  if (!MAPBOX_TOKEN) addBuildings(map);
+  if (MAPBOX_TOKEN) addTerrain(map);
+  else addBuildings(map);
 
   map.addSource('places', { type: 'geojson', data: EMPTY });
   addGlowLayer(map);

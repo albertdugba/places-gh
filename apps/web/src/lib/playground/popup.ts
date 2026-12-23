@@ -1,5 +1,6 @@
 import { areaLine, detailLine, escapeHtml } from './format';
 import { type Photo, satelliteImage, wikiPhoto } from './photos';
+import { osmEditLink } from './report';
 import type { Place, Playground } from './types';
 
 const ICON_MAP =
@@ -28,6 +29,23 @@ function linksHtml({ lat, lng }: Place['location']) {
   );
 }
 
+const ICON_FLAG =
+  '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.33 2q2 0 3.67-1.2a1 1 0 0 1 1.6.8v11a1 1 0 0 1-.4.8 6 6 0 0 1-3.6 1.2c-3 0-5-2-7.33-2q-2 0-3.67 1.2"/></svg>';
+
+// "Report a problem", and "Edit on OpenStreetMap" once we know it came from OSM.
+const moreHtml = () =>
+  `<div class="more"><button type="button" data-popup-report>${ICON_FLAG}Report a problem</button><a data-popup-osm target="_blank" rel="noopener" hidden>Edit on OpenStreetMap</a></div>`;
+
+async function showOsmLink({ popup }: Playground, place: Place) {
+  const url = await osmEditLink(place.id);
+  const link = popup.getElement()?.querySelector<HTMLAnchorElement>('[data-popup-osm]');
+
+  if (!url || !link || popup.getLngLat().lat !== place.location.lat) return;
+
+  link.href = url;
+  link.hidden = false;
+}
+
 function photoCaption(photo: Photo) {
   return Object.assign(document.createElement('figcaption'), {
     innerHTML: `<a href="${escapeHtml(photo.page)}" target="_blank" rel="noopener">Photo · Wikimedia Commons</a>`,
@@ -52,8 +70,14 @@ export function showPlace(playground: Playground, place: Place) {
 
   playground.popup
     .setLngLat([lng, lat])
-    .setHTML(satelliteHtml(place) + textHtml(place) + linksHtml(place.location))
+    .setHTML(satelliteHtml(place) + textHtml(place) + linksHtml(place.location) + moreHtml())
     .addTo(playground.map);
 
+  playground.popup
+    .getElement()
+    ?.querySelector('[data-popup-report]')
+    ?.addEventListener('click', () => playground.report?.(place));
+
   void showPhoto(playground, place);
+  void showOsmLink(playground, place);
 }

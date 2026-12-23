@@ -61,7 +61,7 @@ function nameHtml(name: string, query: string) {
 
 // The badge keeps its daytime colour in dark mode too: white on a saturated colour reads on both.
 const iconHtml = (category: string) =>
-  `<span class="icon" style="background:${colorFor(category, 'light')}" aria-hidden="true">${svgOf(iconFor(category))}</span>`;
+  `<span class="icon" style="background-color:${colorFor(category, 'light')}" aria-hidden="true">${svgOf(iconFor(category))}</span>`;
 
 const listItemHtml = (
   place: Place,
@@ -91,11 +91,11 @@ function countText(count: number, hasMore: boolean, searching: boolean) {
   return `${count}${hasMore ? '+' : ''} ${searching ? 'across Ghana' : 'on screen, nearest first'}`;
 }
 
-// While adding a place the bar shows the POST, so the GET is kept for after.
+// While a form is open the bar shows its POST, so the GET is kept for after.
 function showRequest(playground: Playground, path: string) {
   const url = path.replaceAll('%2C', ',');
 
-  if (playground.state.adding) playground.state.savedRequest = { verb: 'GET', url };
+  if (playground.state.mode) playground.state.savedRequest = { verb: 'GET', url };
   else playground.one('[data-url]').textContent = url;
 }
 
