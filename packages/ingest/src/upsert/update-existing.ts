@@ -1,8 +1,9 @@
 // A place several sources agree on keeps its name, category and location and
 // only fills gaps, or each source's import would undo the other's. Two records
 // from one source (an OSM point and its building) count as shared too.
-import { placeSources, places } from '@placesgh/db';
-import { count, eq } from 'drizzle-orm';
+// Fields a reviewed correction locked are never overwritten.
+import { CORRECTION_SOURCE, type LockableField, placeSources, places } from '@placesgh/db';
+import { and, count, eq, ne } from 'drizzle-orm';
 import type { SourceRecord } from '../define-source';
 import { stableJson } from './stable-json';
 import type { Tx } from './tx';
@@ -15,13 +16,14 @@ export type ExistingRecord = {
   attributes: Record<string, unknown>;
   digitalAddress: string | null;
   status: 'active' | 'possibly_closed' | 'closed';
+  lockedFields: LockableField[];
 };
 
 export async function isShared(tx: Tx, placeId: string): Promise<boolean> {
   const [{ n: sourceCount } = { n: 1 }] = await tx
     .select({ n: count() })
     .from(placeSources)
-    .where(eq(placeSources.placeId, placeId));
+    .where(and(eq(placeSources.placeId, placeId), ne(placeSources.source, CORRECTION_SOURCE)));
 
   return sourceCount > 1;
 }
@@ -40,9 +42,11 @@ export function isUnchanged(existing: ExistingRecord, record: SourceRecord, shar
     );
   }
 
+  const locked = new Set(existing.lockedFields);
+
   return (
-    existing.name === record.name.trim() &&
-    existing.category === record.category &&
+    (locked.has('name') || existing.name === record.name.trim()) &&
+    (locked.has('category') || existing.category === record.category) &&
     stableJson(existing.attributes) === stableJson(record.attributes ?? {}) &&
     (!record.digitalAddress || existing.digitalAddress === record.digitalAddress)
   );
@@ -59,13 +63,24 @@ function attributeChange(existing: ExistingRecord, record: SourceRecord, shared:
   return shared ? { ...(record.attributes ?? {}), ...existing.attributes } : (record.attributes ?? {});
 }
 
+// What this source may still set, once shared places and locked fields are left out.
+export function coreChange(existing: ExistingRecord, record: SourceRecord, shared: boolean) {
+  if (shared) return {};
+
+  const core = { name: record.name.trim(), category: record.category, location: record.location };
+
+  return Object.fromEntries(
+    Object.entries(core).filter(([field]) => !existing.lockedFields.includes(field as LockableField)),
+  ) as Partial<typeof core>;
+}
+
 export async function updatePlace(tx: Tx, existing: ExistingRecord, record: SourceRecord, shared: boolean) {
-  const reopened = existing.status === 'possibly_closed';
+  const reopened = existing.status === 'possibly_closed' && !existing.lockedFields.includes('status');
 
   await tx
     .update(places)
     .set({
-      ...(shared ? {} : { name: record.name.trim(), category: record.category, location: record.location }),
+      ...coreChange(existing, record, shared),
       ...(reopened ? { status: 'active' as const } : {}),
       attributes: attributeChange(existing, record, shared),
       ...addressChange(existing, record, shared),

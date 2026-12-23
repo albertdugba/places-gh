@@ -2,7 +2,7 @@
 // back if the source lists it again. Only places no other source vouches for,
 // and only in the categories this run covered, since several importers share
 // the 'osm' source id.
-import type { Db } from '@placesgh/db';
+import { CORRECTION_SOURCE, type Db } from '@placesgh/db';
 import { sql } from 'drizzle-orm';
 import type { Source } from './define-source';
 
@@ -34,7 +34,9 @@ async function markUnseenPlaces(
       AND NOT EXISTS (
         SELECT 1 FROM place_sources s
         WHERE s.place_id = p.id AND s.source = ${source.id} AND s.source_id = ANY(${asTextArray(seenIds)}))
-      AND NOT EXISTS (SELECT 1 FROM place_sources o WHERE o.place_id = p.id AND o.source <> ${source.id})
+      AND NOT EXISTS (
+        SELECT 1 FROM place_sources o
+        WHERE o.place_id = p.id AND o.source <> ${source.id} AND o.source <> ${CORRECTION_SOURCE})
     RETURNING p.id`);
 
   return flagged.length;

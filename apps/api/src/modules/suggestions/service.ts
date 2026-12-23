@@ -1,5 +1,6 @@
 import { normalizeDigitalAddress } from '../../lib/digital-address';
 import { apiError } from '../../lib/errors';
+import { postSuggestion } from '../review/publish';
 import { toNewSuggestion, toSuggestion } from './mappers';
 import * as repo from './repository';
 import type { SuggestionInput } from './schemas';
@@ -37,6 +38,8 @@ export async function submit(input: SuggestionInput, clientHash: string) {
     contributorName: input.contributor_name || null,
     clientHash,
   });
+
+  postSuggestion(row.id);
 
   return toNewSuggestion(row, input, duplicates);
 }

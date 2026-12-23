@@ -18,6 +18,8 @@ import { categoriesRoutes } from './modules/categories/routes';
 import { collectionsRoutes } from './modules/collections/routes';
 import { healthRoutes } from './modules/health/routes';
 import { placesRoutes } from './modules/places/routes';
+import { reportsRoutes } from './modules/reports/routes';
+import { webhookRoutes } from './modules/review/webhook';
 import { statsRoutes } from './modules/stats/routes';
 import { suggestionsRoutes } from './modules/suggestions/routes';
 
@@ -48,11 +50,13 @@ function useMiddleware(app: Router) {
 
 function useRoutes(app: Router) {
   app.route('/health', healthRoutes);
+  app.route('/webhooks', webhookRoutes);
   app.route('/v1', collectionsRoutes);
   app.route('/v1/places', placesRoutes);
   app.route('/v1/categories', categoriesRoutes);
   app.route('/v1/stats', statsRoutes);
   app.route('/v1/suggestions', suggestionsRoutes);
+  app.route('/v1', reportsRoutes);
   app.route('/v1', areasRoutes);
 }
 

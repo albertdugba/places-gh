@@ -1,0 +1,23 @@
+name: Something's broken
+description: The API, the SDK, the site or an import does something it shouldn't.
+title: "Bug: "
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: The request or command
+      description: The URL or curl, or the command you ran, and its output.
+      render: shell
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true

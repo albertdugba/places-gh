@@ -3,12 +3,16 @@ import { createApp } from './app';
 import { env } from './env';
 import { closeDb } from './lib/db';
 import { redis } from './middleware/rate-limit';
+import { startSweeping } from './modules/review/publish';
 
 const server = serve({ fetch: createApp().fetch, port: env.PORT }, (info) => {
   console.log(`PlacesGH API on http://localhost:${info.port}  (docs: /docs)`);
 });
 
+const stopSweeping = startSweeping();
+
 async function shutDown() {
+  stopSweeping();
   await closeDb();
   await redis?.quit().catch(() => {});
   process.exit(0);

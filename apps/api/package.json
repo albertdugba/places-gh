@@ -8,11 +8,14 @@
     "build": "tsup",
     "start": "node dist/index.js",
     "typecheck": "tsc",
+    "test": "tsx --test src/**/*.test.ts",
     "examples": "tsx scripts/fetch-examples.ts"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.13",
     "@hono/zod-openapi": "^1.6.5",
+    "@octokit/rest": "^22.0.1",
+    "@octokit/webhooks-methods": "^6.0.0",
     "@placesgh/categories": "workspace:*",
     "@placesgh/db": "workspace:*",
     "@scalar/hono-api-reference": "^0.12.34",

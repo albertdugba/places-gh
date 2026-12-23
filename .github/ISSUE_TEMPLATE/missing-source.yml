@@ -1,0 +1,31 @@
+name: A data source we should use
+description: An openly licensed list of places in Ghana that PlacesGH doesn't use yet.
+title: "Source: "
+labels: [source]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: Where the list is published.
+    validations:
+      required: true
+  - type: textarea
+    id: covers
+    attributes:
+      label: What it covers
+      description: Which places, roughly how many, and whether it has locations or only addresses.
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License
+      description: Quote the license or terms, e.g. CC BY 4.0. "All rights reserved" lists can only be used to find gaps, never imported.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Who publishes it, how often it changes, robots.txt or rate limits.

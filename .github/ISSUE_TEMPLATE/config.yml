@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Fix it on OpenStreetMap
+    url: https://www.openstreetmap.org
+    about: Most places come from OSM. A fix there reaches PlacesGH on the next import, and every other map too.

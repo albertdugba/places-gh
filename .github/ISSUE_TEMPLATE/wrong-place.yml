@@ -1,0 +1,57 @@
+name: A place is wrong
+description: Closed, in the wrong spot, wrongly named or typed, or listed twice.
+title: "Wrong place: "
+labels: [data]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Quicker: open the place on the map at the PlacesGH site and choose **Report a problem**,
+        or send `POST /v1/places/{id}/reports`. If the place came from OpenStreetMap, fixing it on
+        [openstreetmap.org](https://www.openstreetmap.org) helps every map that uses OSM.
+  - type: input
+    id: place
+    attributes:
+      label: Place
+      description: Its id (gh_pl_…) or the API link. A name and town will do if you don't have it.
+      placeholder: gh_pl_3cgk29gaykjb
+    validations:
+      required: true
+  - type: dropdown
+    id: issue
+    attributes:
+      label: What's wrong?
+      options:
+        - Closed for good
+        - Wrong spot
+        - Wrong name
+        - Wrong type
+        - Listed twice
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: The fix
+      description: The right name or type, where it really is (coordinates of the entrance), or which place it duplicates.
+    validations:
+      required: true
+  - type: dropdown
+    id: basis
+    attributes:
+      label: How do you know?
+      options:
+        - I work there
+        - I've been there
+        - I live nearby
+        - An official list (link it above)
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Source
+      options:
+        - label: I didn't copy this from Google, Apple or Yandex Maps. Their terms don't allow it.
+          required: true

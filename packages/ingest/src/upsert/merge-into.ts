@@ -16,6 +16,7 @@ type MatchedPlace = {
   confidence: number;
   verification: 'unverified' | 'corroborated' | 'field_verified' | 'official';
   digitalAddress: string | null;
+  lockedFields: string[];
 };
 
 async function loadPlace(tx: Tx, placeId: string): Promise<MatchedPlace> {
@@ -27,6 +28,7 @@ async function loadPlace(tx: Tx, placeId: string): Promise<MatchedPlace> {
       confidence: places.confidence,
       verification: places.verification,
       digitalAddress: places.digitalAddress,
+      lockedFields: places.lockedFields,
     })
     .from(places)
     .where(eq(places.id, placeId));
@@ -46,7 +48,12 @@ function withAltName(place: MatchedPlace, name: string): string[] {
 function shouldTakeName(place: MatchedPlace, name: string): boolean {
   const body = place.attributes.denomination as Denomination | undefined;
 
-  return Boolean(body && isGenericName(place.name, body) && !isGenericName(name, body));
+  return Boolean(
+    !place.lockedFields.includes('name') &&
+      body &&
+      isGenericName(place.name, body) &&
+      !isGenericName(name, body),
+  );
 }
 
 function names(place: MatchedPlace, name: string) {

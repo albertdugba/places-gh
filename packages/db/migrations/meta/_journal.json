@@ -36,6 +36,20 @@
       "when": 1797890047736,
       "tag": "0004_place_suggestions",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798019332504,
+      "tag": "0005_place_reports",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798023141720,
+      "tag": "0006_github_issues",
+      "breakpoints": true
     }
   ]
 }

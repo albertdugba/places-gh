@@ -122,7 +122,8 @@ export const API_TAGS = [
   { name: 'Categories and coverage', description: 'Every category id, and how many places we have.' },
   {
     name: 'Contribute',
-    description: 'Suggest a place that is missing. Every suggestion is reviewed before it is added.',
+    description:
+      'Suggest a place that is missing, or report one that is wrong. A maintainer reviews everything before it goes on the map.',
   },
 ];
 

@@ -21,13 +21,23 @@ export const SuggestionBody = z
       description:
         'How you know it is there. Copying from Google, Yandex or Apple Maps is not allowed: their terms forbid it.',
     }),
-    note: z.string().trim().max(500).optional(),
+    note: z
+      .string()
+      .trim()
+      .max(500)
+      .optional()
+      .openapi({
+        description: 'Anything that helps the reviewer. Public: it appears on the review issue on GitHub.',
+      }),
     contributor_name: z
       .string()
       .trim()
       .max(80)
       .optional()
-      .openapi({ description: 'Shown as the source if the place is accepted. Leave out to stay anonymous.' }),
+      .openapi({
+        description:
+          'Shown as the source if the place is accepted. Leave out to stay anonymous. Never posted on GitHub.',
+      }),
   })
   .openapi('SuggestionInput');
 

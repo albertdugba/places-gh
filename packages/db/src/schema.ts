@@ -11,6 +11,7 @@ import {
   real,
   text,
   timestamp,
+  uniqueIndex,
 } from 'drizzle-orm/pg-core';
 import { geographyMultiPolygon, geographyPoint } from './types';
 
@@ -53,6 +54,13 @@ export const reportIssue = pgEnum('report_issue', [
   'duplicate',
   'other',
 ]);
+
+export const LOCKABLE_FIELDS = ['name', 'category', 'location', 'status'] as const;
+export type LockableField = (typeof LOCKABLE_FIELDS)[number];
+
+// The place_sources row an accepted report leaves behind. It records the fix;
+// it does not vouch for the place the way a second dataset would.
+export const CORRECTION_SOURCE = 'correction';
 
 export const reviewStatus = pgEnum('review_status', ['pending', 'accepted', 'rejected']);
 
@@ -119,6 +127,8 @@ export const places = pgTable(
     status: placeStatus('status').notNull().default('active'),
     verification: verificationLevel('verification').notNull().default('unverified'),
     confidence: real('confidence').notNull().default(0.5),
+    // Fields a reviewed correction set by hand: imports leave them alone.
+    lockedFields: text('locked_fields').array().$type<LockableField[]>().notNull().default(sql`'{}'::text[]`),
     lastVerifiedAt: timestamp('last_verified_at', { withTimezone: true }),
     ...timestamps,
   },
@@ -149,6 +159,8 @@ export const placeSources = pgTable(
   (t) => [primaryKey({ columns: [t.source, t.sourceId] }), index('place_sources_place_idx').on(t.placeId)],
 );
 
+// Someone says a place is wrong. The fix they propose is applied only once a
+// maintainer accepts it. Never published: snapshots leave this table out.
 export const placeReports = pgTable(
   'place_reports',
   {
@@ -157,11 +169,23 @@ export const placeReports = pgTable(
       .notNull()
       .references(() => places.id, { onDelete: 'cascade' }),
     issue: reportIssue('issue').notNull(),
+    proposedName: text('proposed_name'),
+    proposedCategory: text('proposed_category'),
+    proposedLocation: geographyPoint('proposed_location'),
     note: text('note'),
+    clientHash: text('client_hash').notNull(),
     status: reviewStatus('status').notNull().default('pending'),
+    reviewNote: text('review_note'),
+    // The GitHub issue it was posted as, for review.
+    githubIssue: integer('github_issue'),
     ...timestamps,
   },
-  (t) => [index('place_reports_status_idx').on(t.status)],
+  (t) => [
+    index('place_reports_status_idx').on(t.status),
+    uniqueIndex('place_reports_github_issue_idx').on(t.githubIssue),
+    index('place_reports_client_idx').on(t.clientHash, t.createdAt),
+    index('place_reports_place_idx').on(t.placeId),
+  ],
 );
 
 // No basis for copying from Google, Yandex or Apple maps: their terms forbid it.
@@ -182,10 +206,12 @@ export const placeSuggestions = pgTable(
     status: reviewStatus('status').notNull().default('pending'),
     reviewNote: text('review_note'),
     placeId: text('place_id').references(() => places.id, { onDelete: 'set null' }),
+    githubIssue: integer('github_issue'),
     ...timestamps,
   },
   (t) => [
     index('place_suggestions_status_idx').on(t.status, t.createdAt),
+    uniqueIndex('place_suggestions_github_issue_idx').on(t.githubIssue),
     index('place_suggestions_client_idx').on(t.clientHash, t.createdAt),
     index('place_suggestions_location_gist').using('gist', t.location),
   ],
@@ -210,3 +236,4 @@ export type AdminArea = typeof adminAreas.$inferSelect;
 export type Locality = typeof localities.$inferSelect;
 export type PlaceSource = typeof placeSources.$inferSelect;
 export type PlaceSuggestion = typeof placeSuggestions.$inferSelect;
+export type PlaceReport = typeof placeReports.$inferSelect;

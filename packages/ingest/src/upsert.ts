@@ -27,6 +27,7 @@ async function findOwnRecord(
       attributes: places.attributes,
       digitalAddress: places.digitalAddress,
       status: places.status,
+      lockedFields: places.lockedFields,
     })
     .from(placeSources)
     .innerJoin(places, eq(places.id, placeSources.placeId))
@@ -78,7 +79,7 @@ async function updateOwn(
   existing: ExistingRecord,
 ): Promise<UpsertResult> {
   const shared = await isShared(tx, existing.placeId);
-  const reopened = existing.status === 'possibly_closed';
+  const reopened = existing.status === 'possibly_closed' && !existing.lockedFields.includes('status');
 
   if (isUnchanged(existing, record, shared) && !reopened) return 'unchanged';
 

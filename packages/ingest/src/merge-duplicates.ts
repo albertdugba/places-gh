@@ -6,7 +6,7 @@
 //
 // Deliberately cautious: same category and denomination, within 25 m, and one
 // name the same as or containing the other.
-import { createDb } from '@placesgh/db';
+import { createDb, mergePlaces } from '@placesgh/db';
 import { sql } from 'drizzle-orm';
 
 type Pair = {
@@ -105,21 +105,7 @@ function printPlan(merges: Merge[]) {
 }
 
 async function applyMerge({ keep, drop }: Merge) {
-  await db.transaction(async (tx) => {
-    await tx.execute(sql`
-      UPDATE places k SET
-        alt_names = (SELECT coalesce(array_agg(DISTINCT n), '{}') FROM unnest(k.alt_names || d.alt_names || ARRAY[d.name]) n WHERE n <> k.name),
-        attributes = d.attributes || k.attributes,
-        digital_address = coalesce(k.digital_address, d.digital_address),
-        confidence = greatest(k.confidence, d.confidence),
-        updated_at = now()
-      FROM places d WHERE k.id = ${keep} AND d.id = ${drop}`);
-
-    await tx.execute(sql`UPDATE place_sources SET place_id = ${keep} WHERE place_id = ${drop}`);
-    await tx.execute(sql`UPDATE place_suggestions SET place_id = ${keep} WHERE place_id = ${drop}`);
-    await tx.execute(sql`UPDATE place_reports SET place_id = ${keep} WHERE place_id = ${drop}`);
-    await tx.execute(sql`DELETE FROM places WHERE id = ${drop}`);
-  });
+  await db.transaction((tx) => mergePlaces(tx, keep, drop));
 }
 
 const shouldApply = process.argv.includes('--apply');

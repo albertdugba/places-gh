@@ -9,6 +9,7 @@
     "test": "tsx --test src/**/*.test.ts src/*.test.ts",
     "verify:pharmacies": "tsx --env-file=../../.env src/verify/pharmacy-council.ts",
     "suggestions": "tsx --env-file=../../.env src/suggestions.ts",
+    "reports": "tsx --env-file=../../.env src/reports.ts",
     "merge-duplicates": "tsx --env-file=../../.env src/merge-duplicates.ts",
     "dry-run": "tsx --env-file=../../.env src/dry-run.ts",
     "capitals": "tsx --env-file=../../.env src/areas/apply-capitals.ts"
