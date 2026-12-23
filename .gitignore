@@ -17,3 +17,6 @@ packages/ingest/.cache
 
 # Database snapshots (published as GitHub release files)
 snapshots
+
+# Wrangler (Cloudflare) local state
+.wrangler

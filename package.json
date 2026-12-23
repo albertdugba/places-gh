@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "turbo run dev",
     "build": "turbo run build",
+    "build:web": "turbo run build --filter=@placesgh/web",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "lint": "biome check .",
@@ -29,6 +30,7 @@
     "@types/node": "^26.6.12",
     "tsx": "^4.23.16",
     "turbo": "^2.11.17",
-    "typescript": "^7.1.2"
+    "typescript": "^7.1.2",
+    "wrangler": "^4.177.0"
   }
 }

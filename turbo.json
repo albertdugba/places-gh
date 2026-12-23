@@ -5,7 +5,8 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**", "src/generated/**"]
+      "outputs": ["dist/**", "src/generated/**"],
+      "env": ["PUBLIC_*"]
     },
     "dev": {
       "dependsOn": ["^build"],
