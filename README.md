@@ -30,7 +30,7 @@ Every list endpoint takes `near=lat,lng` (sort by distance), `q=` (typo-tolerant
 | --- | --- |
 | `/v1/schools` | `level` |
 | `/v1/churches`, `/v1/mosques` | `denomination` |
-| `/v1/banks`, `/v1/atms`, `/v1/forex-bureaus` | `bank` |
+| `/v1/banks`, `/v1/atms`, `/v1/forex-bureaus`, `/v1/mobile-money` | `bank` |
 | `/v1/hospitals` | `ownership`, `emergency` |
 | `/v1/clinics` | `type`, `ownership` |
 | `/v1/pharmacies` | `type` |

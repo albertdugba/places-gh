@@ -14,7 +14,8 @@
 - id: finance.mobile_money
   name: Mobile money agent
   description: MTN MoMo, Telecel Cash, AT Money agents
-  attributes: [providers]
+  osm: { amenity: mobile_money_agent }
+  attributes: [providers, operator, brand, network, opening_hours]
 
 - id: finance.forex_bureau
   name: Forex bureau

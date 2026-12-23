@@ -12,6 +12,7 @@ export const StatsSchema = z
       banks: count(),
       atms: count(),
       forex_bureaus: count(),
+      mobile_money: count(),
     }),
     by_category: z.record(z.string(), count()),
     areas: z.object({

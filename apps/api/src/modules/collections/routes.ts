@@ -1,5 +1,5 @@
 import { createRouter } from '../../lib/router';
-import { atms, banks, forexBureaus } from './banking';
+import { atms, banks, forexBureaus, mobileMoney } from './banking';
 import { clinics, hospitals, pharmacies } from './health';
 import { markets, telecom, tourism } from './leisure';
 import { courts, emergency, government } from './public-services';
@@ -13,6 +13,7 @@ const collections = [
   banks,
   atms,
   forexBureaus,
+  mobileMoney,
   hospitals,
   clinics,
   pharmacies,

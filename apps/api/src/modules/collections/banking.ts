@@ -41,3 +41,13 @@ export const forexBureaus = defineCollection({
   description: describe('Forex bureaus (bureaux de change).'),
   base: { category: 'finance.forex_bureau' },
 });
+
+export const mobileMoney = defineCollection({
+  path: '/mobile-money',
+  tag: 'Banking',
+  summary: 'Mobile money agents',
+  description: describe('Mobile money agents (MTN MoMo, Telecel Cash, AT Money).'),
+  base: { category: 'finance.mobile_money' },
+  query: bankParam,
+  filters: (query) => ({ brand: query.bank }),
+});

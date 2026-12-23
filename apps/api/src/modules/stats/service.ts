@@ -16,6 +16,7 @@ function highlights(counts: CategoryCount[]) {
     banks: totalIn(counts, 'finance.bank'),
     atms: totalIn(counts, 'finance.atm'),
     forex_bureaus: totalIn(counts, 'finance.forex_bureau'),
+    mobile_money: totalIn(counts, 'finance.mobile_money'),
   };
 }
 
