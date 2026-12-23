@@ -285,7 +285,12 @@ const data = {
     };
   }
 
-  function drawDot(dot: Dot, t: number) {
+  // Dots are grouped by opacity and each group is filled in one call:
+  // thousands of separate fills a frame are too slow on phones. Steps of
+  // 1/24 in opacity can't be seen.
+  const SHADES = 24;
+
+  function addDot(shades: Path2D[], dot: Dot, t: number) {
     const arrived = ease((t - dot.delay) / DOT_ARRIVAL_MS);
     if (arrived <= 0) return;
 
@@ -298,15 +303,23 @@ const data = {
       radius: 0.75 + 1.35 * dot.weight,
     });
 
-    ctx.globalAlpha = Math.min(1, shape.alpha);
-    circle(shape.x, shape.y, shape.radius);
-    ctx.fill();
+    const shade = shades[Math.round(Math.min(1, Math.max(0, shape.alpha)) * SHADES)]!;
+    shade.moveTo(shape.x + shape.radius, shape.y);
+    shade.arc(shape.x, shape.y, shape.radius, 0, FULL_CIRCLE);
   }
 
   function drawField(t: number) {
-    ctx.fillStyle = colors.dot;
+    const shades = Array.from({ length: SHADES + 1 }, () => new Path2D());
 
-    for (const dot of dots) drawDot(dot, t);
+    for (const dot of dots) addDot(shades, dot, t);
+
+    ctx.fillStyle = colors.dot;
+    shades.forEach((shade, index) => {
+      if (!index) return;
+
+      ctx.globalAlpha = index / SHADES;
+      ctx.fill(shade);
+    });
   }
 
   // Fades in over 300 ms and out over the last 600 ms of each query.
