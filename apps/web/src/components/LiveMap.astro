@@ -26,10 +26,24 @@ const data = {
   <div class="tilt" data-tilt>
     <canvas data-canvas aria-hidden="true"></canvas>
     <div class="card" data-card aria-hidden="true">
-      <p class="req"><span>GET</span><code data-path></code></p>
+      <p class="req"><span class="method">GET</span><code data-path></code></p>
       <p class="res">
-        <span data-city></span>
-        <span><b data-count>0</b> results · <i data-ms></i></span>
+        <span class="city" data-city></span>
+        <span class="meta"><b data-count>0</b> results · <i data-ms></i></span>
+      </p>
+    </div>
+    <div class="card card--extra" data-card-extra aria-hidden="true">
+      <p class="req"><span class="method">GET</span><code data-path></code></p>
+      <p class="res">
+        <span class="city" data-city></span>
+        <span class="meta"><b data-count>0</b> results · <i data-ms></i></span>
+      </p>
+    </div>
+    <div class="card card--third" data-card-third aria-hidden="true">
+      <p class="req"><span class="method">GET</span><code data-path></code></p>
+      <p class="res">
+        <span class="city" data-city></span>
+        <span class="meta"><b data-count>0</b> results · <i data-ms></i></span>
       </p>
     </div>
   </div>
@@ -70,6 +84,9 @@ const data = {
   const FULL_CIRCLE = Math.PI * 2;
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // On phones and tablets the map is a still image: one finished frame, no loop.
+  const mobileQuery = matchMedia('(max-width: 900px)');
+  let staticMode = reducedMotion || mobileQuery.matches;
 
   const root = document.querySelector<HTMLElement>('[data-live]')!;
   const data: Data = JSON.parse(root.querySelector('[data-live-data]')!.textContent!);
@@ -186,7 +203,7 @@ const data = {
     canvas.height = Math.round(width * (HEIGHT / WIDTH) * pixelRatio);
     scale = (width / WIDTH) * pixelRatio;
 
-    if (reducedMotion || !running) draw(performance.now());
+    if (staticMode || !running) draw(performance.now());
   }
 
   let cursor: Point | null = null;
@@ -204,7 +221,7 @@ const data = {
 
     cursor = { x: across * WIDTH - PAD, y: down * HEIGHT - PAD };
 
-    if (reducedMotion) return;
+    if (staticMode) return;
 
     setTilt(`${(-(down - 0.5) * 7).toFixed(2)}deg`, `${((across - 0.5) * 9).toFixed(2)}deg`);
   }
@@ -217,21 +234,35 @@ const data = {
   root.addEventListener('pointermove', onPointerMove);
   root.addEventListener('pointerleave', onPointerLeave);
 
-  let shownQuery = -1;
   const fakeTimings = data.queries.map(() => 18 + Math.round(Math.random() * 40));
 
-  function showCard(index: number) {
-    const query = data.queries[index]!;
-    const left = (query.at[0]! + PAD) / WIDTH;
-    const top = (query.at[1]! + PAD) / HEIGHT;
+  const cardExtra = root.querySelector<HTMLElement>('[data-card-extra]')!;
+  const cardThird = root.querySelector<HTMLElement>('[data-card-third]')!;
+  const desktopCards = [card, cardExtra, cardThird];
 
-    shownQuery = index;
-    card.querySelector('[data-path]')!.textContent = query.path;
-    card.querySelector('[data-city]')!.textContent = `near ${query.city}`;
-    card.querySelector('[data-ms]')!.textContent = `${fakeTimings[index]} ms`;
-    card.style.left = `${(left * 100).toFixed(2)}%`;
-    card.style.top = `${(top * 100).toFixed(2)}%`;
-    card.classList.toggle('left', left > 0.55);
+  const queryIndex = (needle: string, fallback: number) => {
+    const found = data.queries.findIndex((query) => query.path.includes(needle));
+    return found === -1 ? fallback : found;
+  };
+  const churchesIndex = queryIndex('/churches', 0);
+  const banksIndex = queryIndex('/atms', 1);
+
+  // On a phone the map is still, with two calm tooltips scattered on it.
+  function fillCard(el: HTMLElement, index: number) {
+    const query = data.queries[index]!;
+    el.querySelector('[data-path]')!.textContent = query.path.split('?')[0]!;
+    el.querySelector('[data-city]')!.textContent = `near ${query.city}`;
+    el.querySelector('[data-count]')!.textContent = String(query.total);
+    el.querySelector('[data-ms]')!.textContent = `${fakeTimings[index]} ms`;
+    el.style.left = '';
+    el.style.top = '';
+    el.style.opacity = '1';
+    el.classList.remove('left');
+  }
+
+  function showPhoneCard() {
+    fillCard(card, churchesIndex);
+    fillCard(cardExtra, banksIndex);
   }
 
   function circle(x: number, y: number, radius: number) {
@@ -299,7 +330,7 @@ const data = {
     const shape = liftNearCursor(dot, {
       x: dot.startX + (dot.x - dot.startX) * arrived,
       y: dot.startY + (dot.y - dot.startY) * arrived,
-      alpha: reducedMotion ? alpha : shimmer(dot, alpha, t),
+      alpha: staticMode ? alpha : shimmer(dot, alpha, t),
       radius: 0.75 + 1.35 * dot.weight,
     });
 
@@ -383,39 +414,59 @@ const data = {
     ctx.stroke();
   }
 
-  // The card's count rises with the dots, scaled up to the query's real total.
-  function showCount(query: Query, lit: number) {
-    const count = Math.round((query.total * lit) / Math.max(1, query.points.length));
-    card.querySelector('[data-count]')!.textContent = String(count);
-  }
+  // One live query in a card: pulses spread from its city, its nearest places
+  // light up, and the card shows the endpoint, count and latency.
+  function drawTrack(el: HTMLElement, offset: number, t: number) {
+    const base = t - INTRO_MS;
+    if (base <= 0) {
+      el.style.opacity = '0';
+      return;
+    }
 
-  function drawQuery(t: number) {
-    const sinceIntro = t - INTRO_MS;
-    if (sinceIntro <= 0) return;
-
-    const index = Math.floor(sinceIntro / QUERY_MS) % data.queries.length;
-    const elapsed = sinceIntro % QUERY_MS;
+    // `offset` is a phase, so all three tracks run at once on different cities.
+    const phase = base + offset;
+    const index = Math.floor(phase / QUERY_MS) % data.queries.length;
+    const elapsed = phase % QUERY_MS;
     const query = data.queries[index]!;
+    const left = (query.at[0]! + PAD) / WIDTH;
+    const top = (query.at[1]! + PAD) / HEIGHT;
 
-    if (index !== shownQuery) showCard(index);
+    el.querySelector('[data-path]')!.textContent = query.path;
+    el.querySelector('[data-city]')!.textContent = `near ${query.city}`;
+    el.querySelector('[data-ms]')!.textContent = `${fakeTimings[index]} ms`;
+    el.style.left = `${(left * 100).toFixed(2)}%`;
+    el.style.top = `${(top * 100).toFixed(2)}%`;
+    el.classList.toggle('left', left > 0.55);
 
     const fade = cardFade(elapsed);
-    card.style.opacity = String(fade);
+    el.style.opacity = String(fade);
 
     drawPulses(query, elapsed, fade);
-    showCount(query, drawResults(query, elapsed, fade));
+    const lit = drawResults(query, elapsed, fade);
+    el.querySelector('[data-count]')!.textContent = String(
+      Math.round((query.total * lit) / Math.max(1, query.points.length)),
+    );
     drawQueryPoint(query, fade);
+  }
+
+  // Three queries fire at once, staggered, so several cities are mid-request —
+  // the map looks like it is querying itself.
+  const TRACK_OFFSETS = [0, (QUERY_MS * data.queries.length) / 3, (QUERY_MS * data.queries.length * 2) / 3];
+
+  function drawTracks(t: number) {
+    desktopCards.forEach((el, index) => drawTrack(el, TRACK_OFFSETS[index]!, t));
   }
 
   let start = performance.now();
 
   function draw(now: number) {
-    const t = reducedMotion ? INTRO_MS + QUERY_MS * 0.6 : now - start;
+    const t = staticMode ? INTRO_MS + QUERY_MS * 0.6 : now - start;
 
     clear();
     drawBorders(t);
     drawField(t);
-    drawQuery(t);
+    if (mobileQuery.matches) showPhoneCard();
+    else drawTracks(t);
     ctx.globalAlpha = 1;
   }
 
@@ -429,7 +480,7 @@ const data = {
 
   // Animate only while the map is on screen and the tab is visible.
   function updateRunning() {
-    const shouldRun = !reducedMotion && onScreen && !document.hidden;
+    const shouldRun = !staticMode && onScreen && !document.hidden;
 
     if (shouldRun && !running) {
       running = true;
@@ -446,6 +497,12 @@ const data = {
   }).observe(root);
 
   document.addEventListener('visibilitychange', updateRunning);
+
+  mobileQuery.addEventListener('change', (event) => {
+    staticMode = reducedMotion || event.matches;
+    updateRunning();
+    if (staticMode) draw(performance.now());
+  });
 
   new ResizeObserver(resize).observe(canvas);
 
@@ -483,13 +540,13 @@ const data = {
     /* Sits just above-right of the city; .left flips it to the other side. */
     transform: translate(14px, calc(-100% - 10px)) translateZ(40px);
     display: grid;
-    gap: 0.3rem;
+    gap: 0;
     min-width: 15rem;
-    padding: 0.55rem 0.7rem;
+    padding: 0.6rem 0.75rem;
     border: 1px solid var(--card-line-strong);
-    border-radius: 8px;
-    background: color-mix(in srgb, var(--panel) 88%, transparent);
-    backdrop-filter: blur(8px);
+    border-radius: 11px;
+    background: color-mix(in srgb, var(--panel) 90%, transparent);
+    backdrop-filter: blur(10px);
     font-family: var(--mono);
     font-size: 0.68rem;
     line-height: 1.35;
@@ -506,33 +563,85 @@ const data = {
   .card p {
     margin: 0;
   }
-  .req span {
+  .req {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  /* The HTTP verb as a small gold pill. */
+  .method {
+    padding: 0.1rem 0.4rem;
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
     color: var(--accent);
-    margin-right: 0.45rem;
+    font-size: 0.82em;
+    font-weight: 600;
+    letter-spacing: 0.06em;
   }
   .req code {
     color: var(--hi);
     font: inherit;
   }
+  /* A hairline splits the request from the response. */
   .res {
     display: flex;
     justify-content: space-between;
     gap: 1rem;
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--card-line);
     color: var(--muted);
+  }
+  .city::before {
+    content: "↳ ";
+    color: color-mix(in srgb, var(--muted) 70%, transparent);
+  }
+  /* A green status dot leads the result count, like a 200 OK. */
+  .meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .meta::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 22%, transparent);
   }
   .res b {
     color: var(--hi);
-    font-weight: 500;
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
   .res i {
     font-style: normal;
     color: var(--accent);
   }
-  @media (max-width: 600px) {
+  /* On phones: two compact tooltips scattered on the still map, third hidden. */
+  @media (max-width: 900px) {
     .card {
       min-width: 0;
-      font-size: 0.6rem;
+      max-width: 72%;
+      font-size: 0.62rem;
+      transform: none !important;
+    }
+    [data-card] {
+      left: 12% !important;
+      right: auto !important;
+      top: 1.25rem !important;
+    }
+    .card.left {
+      transform: none !important;
+    }
+    .card--extra {
+      left: auto !important;
+      right: 13% !important;
+      top: 30% !important;
+    }
+    .card--third {
+      display: none;
     }
   }
 </style>

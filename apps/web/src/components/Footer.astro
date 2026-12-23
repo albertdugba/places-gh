@@ -1,19 +1,7 @@
 ---
 import { DOCS_URL, GITHUB_URL } from '../config';
-import map from '../data/map.json';
 import stats from '../data/stats.json';
-import { formatCount } from '../lib/format';
-import { starCorners } from '../lib/star';
-
-const MAX_MAP_DOTS = 3000;
-
-// The black star sits inside the "O" of the wordmark.
-const STAR_X = 135;
-
-// Every place and town on our map, thinned for the "Every place" shape.
-const allDots = [...map.places.map(([x, y]) => [x, y]), ...map.settlements];
-const keepEvery = Math.max(1, Math.round(allDots.length / MAX_MAP_DOTS));
-const mapDots = JSON.stringify(allDots.filter((_, index) => index % keepEvery === 0).flat());
+import Logo from './Logo.astro';
 
 const updated = new Date(stats.generated_at).toLocaleDateString('en-GH', {
   day: 'numeric',
@@ -21,56 +9,69 @@ const updated = new Date(stats.generated_at).toLocaleDateString('en-GH', {
   year: 'numeric',
 });
 
-const starPoints = (centerX: number, centerY: number, radius: number) =>
-  starCorners(centerX, centerY, radius)
-    .map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`)
-    .join(' ');
-
-const columns = [
+// The live API surface, grouped. Each one links into the reference.
+const columns: { title: string; items: [string, string][] }[] = [
   {
-    title: 'Data',
-    links: [
-      ['Schools', `${DOCS_URL}#tag/schools`],
-      ['Churches & mosques', `${DOCS_URL}#tag/places-of-worship`],
-      ['Banks & ATMs', `${DOCS_URL}#tag/banking`],
-      ['Hospitals & pharmacies', `${DOCS_URL}#tag/health`],
-      ['Police, fire & courts', `${DOCS_URL}#tag/emergency-services`],
-      ['Government offices', `${DOCS_URL}#tag/government`],
-      ['Hotels & tourism', `${DOCS_URL}#tag/tourism`],
-      ['Markets & malls', `${DOCS_URL}#tag/markets-and-shopping`],
-      ['Regions & districts', `${DOCS_URL}#tag/regions-and-districts`],
+    title: 'Places',
+    items: [
+      ['/v1/schools', DOCS_URL],
+      ['/v1/churches', DOCS_URL],
+      ['/v1/mosques', DOCS_URL],
+      ['/v1/hospitals', DOCS_URL],
+      ['/v1/clinics', DOCS_URL],
+      ['/v1/pharmacies', DOCS_URL],
+      ['/v1/markets', DOCS_URL],
+      ['/v1/tourism', DOCS_URL],
     ],
   },
   {
-    title: 'Developers',
-    links: [
-      ['API reference', DOCS_URL],
-      ['TypeScript SDK', `${GITHUB_URL}/tree/main/packages/sdk`],
-      ['Live map', '/#playground'],
+    title: 'Finance & services',
+    items: [
+      ['/v1/banks', DOCS_URL],
+      ['/v1/atms', DOCS_URL],
+      ['/v1/mobile-money', DOCS_URL],
+      ['/v1/forex-bureaus', DOCS_URL],
+      ['/v1/emergency', DOCS_URL],
+      ['/v1/government', DOCS_URL],
+      ['/v1/courts', DOCS_URL],
+      ['/v1/telecom', DOCS_URL],
+    ],
+  },
+  {
+    title: 'Locations',
+    items: [
+      ['/v1/regions', DOCS_URL],
+      ['/v1/districts', DOCS_URL],
+      ['/v1/localities', DOCS_URL],
+      ['/v1/where', DOCS_URL],
+      ['/v1/places', DOCS_URL],
+      ['/v1/stats', DOCS_URL],
     ],
   },
   {
     title: 'Project',
-    links: [
+    items: [
+      ['API reference', DOCS_URL],
+      ['Live map', '/#playground'],
       ['GitHub', GITHUB_URL],
       ['Contribute', `${GITHUB_URL}/blob/main/CONTRIBUTING.md`],
-      ['Report a mistake', `${GITHUB_URL}/issues`],
       ['Licence', `${GITHUB_URL}/blob/main/LICENSE`],
     ],
   },
 ];
 ---
 
-
-<footer>
+<footer class="footer">
   <div class="wrap">
+    <a class="brand" href="/" aria-label="PlacesGH home"><Logo /> PlacesGH</a>
+
     <div class="cols">
       {
         columns.map((column) => (
-          <nav aria-label={column.title}>
+          <nav class="col" aria-label={column.title}>
             <h3>{column.title}</h3>
             <ul>
-              {column.links.map(([label, href]) => (
+              {column.items.map(([label, href]) => (
                 <li>
                   <a href={href}>{label}</a>
                 </li>
@@ -79,397 +80,159 @@ const columns = [
           </nav>
         ))
       }
-      <div class="note">
-        <h3>About the data</h3>
-        <p>
-          Last updated {updated}. Place data includes information © <a
-            href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a
-          >, under the Open Database License. Code under MIT.
-        </p>
-        <p>
-          PlacesGH is an independent open-source project. It is not affiliated with or endorsed by
-          the Government of Ghana.
-        </p>
-      </div>
+    </div>
+
+    <!-- A big outline of the wordmark whose stroke fades from faint to gold,
+         left to right — the gradient line of the LangChain footer. -->
+    <svg class="mark" viewBox="0 0 1200 210" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs>
+        <!-- The Ghana flag across the word: red, gold, green — kept visible all
+             the way across, with a brighter sheen at the centre. -->
+        <linearGradient id="markFade" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#ef4450" stop-opacity="0.6" />
+          <stop offset="0.5" stop-color="#f7d58c" stop-opacity="0.72" />
+          <stop offset="1" stop-color="#5fd39a" stop-opacity="0.6" />
+        </linearGradient>
+      </defs>
+      <text
+        x="600"
+        y="162"
+        text-anchor="middle"
+        fill="none"
+        stroke="url(#markFade)"
+        stroke-width="1.1"
+        vector-effect="non-scaling-stroke">PlacesGH</text>
+    </svg>
+
+    <div class="bar">
+      <p class="status"><span class="dot"></span> Open data, free to use · updated {updated}</p>
+      <p class="fine">
+        Independent open-source project, not affiliated with the Government of Ghana. Place data ©
+        <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL); code MIT.
+      </p>
     </div>
   </div>
-  <div class="living" data-living data-map={mapDots} data-count={formatCount(stats.places)}>
-    <canvas aria-label="PlacesGH"></canvas>
-    <div class="shapes" role="group" aria-label="Wordmark shape">
-      <button type="button" data-shape="0" aria-pressed="true">PlacesGH</button>
-      <button type="button" data-shape="1" aria-pressed="false">Every place</button>
-      <button type="button" data-shape="2" aria-pressed="false">Akwaaba</button>
-      <button type="button" data-shape="3" aria-pressed="false">{formatCount(stats.places)}</button>
-    </div>
-  </div>
-  <svg class="wordmark" viewBox="0 0 1200 190" aria-hidden="true" preserveAspectRatio="xMidYMin slice">
-    <defs>
-      <!-- The flag's three stripes, red over gold over green, across the letters' cap height. -->
-      <linearGradient id="flag" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="168">
-        <stop offset="0.3333" class="red" />
-        <stop offset="0.3333" class="gold" />
-        <stop offset="0.6667" class="gold" />
-        <stop offset="0.6667" class="green" />
-      </linearGradient>
-    </defs>
-    <text x="600" y="168" text-anchor="middle">PlacesGH</text>
-    <polygon class="star" points={starPoints(STAR_X, 92, 40)} />
-  </svg>
 </footer>
 
-<script>
-  // The living wordmark: a cloud of dots in the flag's colours that rebuilds
-  // itself into each shape (remold's particles) and leans away from the cursor.
-  // The SVG wordmark stays as the no-JavaScript and reduced-motion picture.
-  import { starCorners } from '../lib/star';
-
-  type Point = { x: number; y: number };
-
-  type Dot = Point & { tone: string };
-
-  type Remold = {
-    particles: typeof import('@remold-ui/canvas').particles;
-    sampleTextPoints: typeof import('@remold-ui/canvas').sampleTextPoints;
-    samplePath: typeof import('@remold-ui/core').samplePath;
-  };
-
-  const FONT = '500 200px "Geist Variable", system-ui, sans-serif';
-  const WORD_SHARE = 0.88;
-  const STAR_SHARE = 0.12;
-  const SECONDS_BEFORE_NEXT_SHAPE = 4;
-
-  const isSmallScreen = innerWidth < 700;
-  const dotCount = isSmallScreen ? 1500 : 3200;
-
-  const LIGHT_PALETTE = { red: '#c0101f', gold: '#d9a400', green: '#006b3f', ink: '#0b0a08' };
-  const DARK_PALETTE = { red: '#ef4450', gold: '#fcd116', green: '#2bb673', ink: '#fbf5e6' };
-
-  const palette = () => (document.documentElement.dataset.theme === 'light' ? LIGHT_PALETTE : DARK_PALETTE);
-
-  async function loadRemold(): Promise<Remold> {
-    const [canvasKit, core] = await Promise.all([import('@remold-ui/canvas'), import('@remold-ui/core')]);
-
-    return { particles: canvasKit.particles, sampleTextPoints: canvasKit.sampleTextPoints, samplePath: core.samplePath };
-  }
-
-  // Red over gold over green, like the flag's stripes, by height.
-  function inFlagColors(points: Point[]): Dot[] {
-    let top = Infinity;
-    let bottom = -Infinity;
-
-    for (const point of points) {
-      top = Math.min(top, point.y);
-      bottom = Math.max(bottom, point.y);
-    }
-
-    const height = bottom - top || 1;
-
-    return points.map((point) => {
-      const depth = (point.y - top) / height;
-
-      return { x: point.x, y: point.y, tone: depth < 1 / 3 ? 'red' : depth < 2 / 3 ? 'gold' : 'green' };
-    });
-  }
-
-  const starPath = (centerX: number, centerY: number, radius: number) =>
-    `M ${starCorners(centerX, centerY, radius)
-      .map(([x, y]) => `${x} ${y}`)
-      .join(' L ')} Z`;
-
-  function boundsOf(points: Point[]) {
-    let left = Infinity;
-    let top = Infinity;
-    let bottom = -Infinity;
-
-    for (const point of points) {
-      left = Math.min(left, point.x);
-      top = Math.min(top, point.y);
-      bottom = Math.max(bottom, point.y);
-    }
-
-    return { left, top, bottom };
-  }
-
-  // The wordmark in flag colours, with the flag's black star in front of it.
-  function wordmarkShape(remold: Remold): Dot[] {
-    const word = remold.sampleTextPoints('PlacesGH', { count: Math.round(dotCount * WORD_SHARE), font: FONT });
-    const { left, top, bottom } = boundsOf(word);
-    const radius = (bottom - top) * 0.42;
-    const star = remold.samplePath(starPath(left - radius * 1.35, (top + bottom) / 2, radius), {
-      count: Math.round(dotCount * STAR_SHARE),
-    });
-
-    return [...inFlagColors(word), ...star.map((point) => ({ x: point.x, y: point.y, tone: 'ink' }))];
-  }
-
-  // Every place and town we hold, where it really is.
-  function mapShape(root: HTMLElement): Dot[] {
-    const flat: number[] = JSON.parse(root.dataset.map ?? '[]');
-    const points: Point[] = [];
-
-    for (let index = 0; index < flat.length; index += 2) {
-      points.push({ x: flat[index]!, y: flat[index + 1]! });
-    }
-
-    return inFlagColors(points);
-  }
-
-  const textShape = (remold: Remold, text: string) =>
-    inFlagColors(remold.sampleTextPoints(text, { count: dotCount, font: FONT }));
-
-  function buildShapes(remold: Remold, root: HTMLElement) {
-    const count = root.dataset.count ?? '';
-
-    return {
-      shapes: [wordmarkShape(remold), mapShape(root), textShape(remold, 'Akwaaba'), textShape(remold, count)],
-      labels: ['PlacesGH', 'Every place in PlacesGH, on the map of Ghana', 'Akwaaba, welcome', `${root.dataset.count} places`],
-    };
-  }
-
-  function createParticles(remold: Remold, canvas: HTMLCanvasElement, firstShape: Dot[], label: string) {
-    return remold.particles(canvas, {
-      points: firstShape,
-      palette: palette(),
-      radius: isSmallScreen ? 1.25 : 1.6,
-      padding: isSmallScreen ? 16 : 56,
-      pointer: { radius: isSmallScreen ? 60 : 110, strength: 1 },
-      label,
-    });
-  }
-
-  type Particles = ReturnType<typeof createParticles>;
-
-  // Moves on every few seconds, only while on screen and untouched.
-  function createShapeCycle(root: HTMLElement, canvas: HTMLCanvasElement, dots: Particles, shapes: Dot[][], labels: string[]) {
-    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-shape]')];
-    let current = 0;
-    let moving = false;
-    let secondsAtRest = 0;
-    let onScreen = false;
-
-    function show(index: number) {
-      current = index;
-      moving = true;
-      secondsAtRest = 0;
-
-      dots.to(shapes[index]!, {
-        label: labels[index],
-        transition: { type: 'scatter', spread: 0.5, hold: 0.15, stagger: 0.45 },
-      });
-
-      buttons.forEach((button, buttonIndex) => button.setAttribute('aria-pressed', String(buttonIndex === index)));
-
-      // The rest clock only starts once the dots have found their places.
-      dots.settled().then(() => {
-        if (current === index) moving = false;
-      });
-    }
-
-    const showNext = () => show((current + 1) % shapes.length);
-
-    function tick() {
-      if (!onScreen || document.hidden || moving) return;
-
-      secondsAtRest += 1;
-
-      if (secondsAtRest >= SECONDS_BEFORE_NEXT_SHAPE) {
-        secondsAtRest = 0;
-        showNext();
-      }
-    }
-
-    for (const button of buttons) button.addEventListener('click', () => show(Number(button.dataset.shape)));
-    canvas.addEventListener('click', showNext);
-
-    new IntersectionObserver(([entry]) => {
-      onScreen = !!entry?.isIntersecting;
-    }).observe(root);
-
-    root.addEventListener('pointermove', () => {
-      secondsAtRest = 0;
-    });
-
-    setInterval(tick, 1000);
-  }
-
-  function followTheme(dots: Particles) {
-    new MutationObserver(() => dots.setPalette(palette())).observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-theme'],
-    });
-  }
-
-  async function startLivingWordmark(root: HTMLElement, canvas: HTMLCanvasElement) {
-    const remold = await loadRemold();
-    await document.fonts.load('500 200px "Geist Variable"');
-
-    const { shapes, labels } = buildShapes(remold, root);
-    const dots = createParticles(remold, canvas, shapes[0]!, labels[0]!);
-    root.classList.add('live');
-
-    createShapeCycle(root, canvas, dots, shapes, labels);
-    followTheme(dots);
-  }
-
-  // Loads only as the footer comes near.
-  function startWhenNear(root: HTMLElement, canvas: HTMLCanvasElement) {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) return;
-
-        observer.disconnect();
-        startLivingWordmark(root, canvas).catch(() => root.classList.remove('live'));
-      },
-      { rootMargin: '400px' },
-    );
-
-    observer.observe(root);
-  }
-
-  const root = document.querySelector<HTMLElement>('[data-living]');
-  const canvas = root?.querySelector('canvas');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (root && canvas && !reducedMotion) startWhenNear(root, canvas);
-</script>
-
-
 <style>
-  footer {
-    padding-top: 4rem;
-    border-top: 1px solid var(--line);
+  .footer {
+    position: relative;
     overflow: hidden;
+    /* A dark band at the foot of the light page, in the spirit of LangChain's
+       footer: the whole section switches to the dark palette. */
+    --hi: var(--d-hi);
+    --text: var(--d-text);
+    --muted: var(--d-muted);
+    --accent: var(--d-accent);
+    --line: var(--d-line);
+    --line-2: var(--d-line-2);
+    --footer-green: #5fd39a;
+    background: var(--d-bg);
+    color: var(--d-text);
+    border-top: 1px solid var(--d-line-2);
+    padding-block: clamp(2.5rem, 5vw, 4rem) 2rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .brand :global(svg) {
+    width: 18px;
+    height: 18px;
   }
   .cols {
     display: grid;
-    grid-template-columns: repeat(3, 1fr) 1.4fr;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 2rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--line);
+    margin-top: 2.5rem;
   }
-  h3 {
-    font-size: 1.05rem;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    color: var(--accent);
-  }
-  ul {
-    list-style: none;
-    margin: 1rem 0 0;
-    padding: 0;
-    display: grid;
-    gap: 0.45rem;
-  }
-  a {
-    font-family: var(--mono);
-    font-size: 0.76rem;
-    color: var(--text);
-    text-decoration: none;
-  }
-  a:hover {
-    color: var(--hi);
-  }
-  .note p {
-    margin: 1rem 0 0;
-    font-size: 0.85rem;
-    color: var(--muted);
-    max-width: 40ch;
-  }
-  .note a {
-    font-family: inherit;
-    font-size: inherit;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-  .living {
-    position: relative;
-    margin-top: 4rem;
-  }
-  .living canvas {
-    display: none;
-    width: 100%;
-    height: clamp(220px, 26vw, 380px);
-    cursor: pointer;
-    touch-action: pan-y;
-  }
-  .shapes {
-    display: none;
-    justify-content: center;
-    gap: 0.25rem;
-    margin: 0.75rem 0 1.5rem;
-  }
-  .shapes button {
-    padding: 0.35rem 0.75rem;
-    border: 1px solid transparent;
-    border-radius: 999px;
-    background: none;
+  .col h3 {
+    margin: 0 0 1rem;
     font-family: var(--mono);
     font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.55rem;
+  }
+  .col a {
+    font-family: var(--mono);
+    font-size: 0.8rem;
     color: var(--muted);
-    cursor: pointer;
-    transition: color 0.15s ease, border-color 0.15s ease;
+    text-decoration: none;
+    transition: color 0.15s ease;
   }
-  .shapes button:hover {
+  .col a:hover {
     color: var(--hi);
   }
-  .shapes button[aria-pressed='true'] {
-    color: var(--hi);
-    border-color: var(--card-line-strong);
-  }
-  .shapes button:focus-visible {
-    outline: 2px solid var(--accent);
-  }
-  .live canvas {
-    display: block;
-  }
-  .live .shapes {
-    display: flex;
-  }
-  /* Once the dots are up, the drawn wordmark steps aside. */
-  .live + .wordmark {
-    display: none;
-  }
-  .wordmark {
+  /* A big outline of the wordmark; the stroke carries the gradient. */
+  .mark {
     display: block;
     width: 100%;
     height: auto;
-    margin-top: 4rem;
+    margin: clamp(2rem, 5vw, 3.5rem) 0 clamp(1.5rem, 4vw, 2.5rem);
+    overflow: visible;
   }
-  .wordmark text {
+  .mark text {
     font-family: var(--sans);
-    font-size: 224px;
-    font-weight: 200;
-    letter-spacing: -10px;
-    fill: url(#flag);
-    fill-opacity: 0.07;
-    stroke: url(#flag);
-    stroke-opacity: 0.75;
-    stroke-width: 1.2;
+    font-weight: 700;
+    font-size: 200px;
+    letter-spacing: -6px;
   }
-  .star {
-    fill: var(--hi);
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
   }
-  .red {
-    stop-color: #e8343f;
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0;
+    flex-shrink: 0;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
   }
-  .gold {
-    stop-color: #fcd116;
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--footer-green);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--footer-green) 20%, transparent);
   }
-  .green {
-    stop-color: #2bb673;
+  .fine {
+    margin: 0;
+    max-width: 60ch;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: color-mix(in srgb, var(--muted) 80%, transparent);
   }
-  :global([data-theme='light']) .red {
-    stop-color: #c0101f;
+  .fine a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
-  :global([data-theme='light']) .gold {
-    stop-color: #d9a400;
-  }
-  :global([data-theme='light']) .green {
-    stop-color: #006b3f;
-  }
-  @media (max-width: 800px) {
+  @media (max-width: 760px) {
     .cols {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.75rem;
     }
   }
 </style>

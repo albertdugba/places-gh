@@ -3,7 +3,6 @@ import { DOCS_URL, GITHUB_URL } from '../config';
 import stats from '../data/stats.json';
 import { formatCount } from '../lib/format';
 import Logo from './Logo.astro';
-import ThemeToggle from './ThemeToggle.astro';
 ---
 
 <div class="bar">
@@ -22,7 +21,6 @@ import ThemeToggle from './ThemeToggle.astro';
         <a href={GITHUB_URL}>GitHub</a>
       </nav>
       <div class="actions">
-        <ThemeToggle />
         <a class="btn primary" href={DOCS_URL}>Read the docs</a>
       </div>
     </div>
