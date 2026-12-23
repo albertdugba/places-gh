@@ -14,6 +14,7 @@ const ISSUE_LABELS: Record<PendingReport['issue'], string> = {
   other: 'other',
 };
 
+export const COMMUNITY_LABEL = 'community';
 export const REPORT_LABEL = 'report';
 export const SUGGESTION_LABEL = 'new place';
 export const ACCEPTED_LABEL = 'accepted';
@@ -90,7 +91,7 @@ export function reportIssue(row: PendingReport): IssueDraft {
   return {
     title: `${kind[0]!.toUpperCase()}${kind.slice(1)}: ${place}`.slice(0, 200),
     body: body.filter(Boolean).join('\n\n'),
-    labels: [REPORT_LABEL, kind],
+    labels: [COMMUNITY_LABEL, REPORT_LABEL, kind],
   };
 }
 
@@ -115,6 +116,6 @@ export function suggestionIssue(row: PendingSuggestion): IssueDraft {
   return {
     title: `New place: ${name}`.slice(0, 200),
     body: body.filter(Boolean).join('\n\n'),
-    labels: [SUGGESTION_LABEL, row.category],
+    labels: [COMMUNITY_LABEL, SUGGESTION_LABEL, row.category],
   };
 }
