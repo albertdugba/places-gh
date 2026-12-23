@@ -10,6 +10,7 @@ const existing = (over: Partial<ExistingRecord> = {}): ExistingRecord => ({
   raw,
   name: 'Medipoint Pharmacy',
   category: 'health.pharmacy',
+  location: { lat: 5.6, lng: -0.2 },
   attributes: {},
   digitalAddress: null,
   status: 'active',
@@ -51,5 +52,9 @@ describe('isUnchanged', () => {
 
   test('an unlocked name that differs is a change', () => {
     assert.equal(isUnchanged(existing({ name: 'Medipoint' }), record(), false), false);
+  });
+
+  test('a changed source coordinate is a change', () => {
+    assert.equal(isUnchanged(existing(), record({ location: { lat: 5.61, lng: -0.2 } }), false), false);
   });
 });

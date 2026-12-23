@@ -15,6 +15,9 @@ export type PlaceFilters = {
   brand?: string;
   digitalAddress?: string;
   attributeIn?: Record<string, readonly string[]>;
+  // Overture is useful as a discovery source, but a single, unreviewed
+  // Overture record is not safe enough to navigate to by default.
+  includeUnverified?: boolean;
 };
 
 const attribute = (key: string) => sql`${places.attributes}->>${key}`;
@@ -50,8 +53,29 @@ function qualityConditions(filters: PlaceFilters): SQL[] {
 
   if (filters.updatedSince) conditions.push(gte(places.updatedAt, filters.updatedSince));
   if (filters.minConfidence !== undefined) conditions.push(gte(places.confidence, filters.minConfidence));
+  if (!filters.includeUnverified) conditions.push(publishedLocationCondition());
 
   return conditions;
+}
+
+// Keep raw Overture leads available with include_unverified=true, but do not
+// publish a pin that has no independent source or reviewed correction. A
+// correction adds a non-Overture source, so accepted location fixes appear at
+// once and remain protected from later imports.
+export function publishedLocationCondition(): SQL {
+  return sql`
+    NOT (
+      ${places.verification} = 'unverified'
+      AND EXISTS (
+        SELECT 1 FROM place_sources source
+        WHERE source.place_id = ${places.id} AND source.source = 'overture'
+      )
+      AND NOT EXISTS (
+        SELECT 1 FROM place_sources source
+        WHERE source.place_id = ${places.id} AND source.source <> 'overture'
+      )
+    )
+  `;
 }
 
 function brandCondition(brand: string): SQL {

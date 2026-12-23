@@ -21,6 +21,7 @@ const lookOf = (place: Place, currentTheme: Theme): Look => ({
 const imageId = ({ icon, color }: Look) => `og-${icon}-${color}`;
 
 const placesSource = (map: MlMap) => map.getSource('places') as GeoJSONSource | undefined;
+const latestFeatures = new WeakMap<MlMap, Features>();
 
 function toFeatures(places: Place[], currentTheme: Theme): Features {
   return {
@@ -54,7 +55,7 @@ function missingLooks(map: MlMap, places: Place[], currentTheme: Theme) {
 }
 
 // Once the new images exist, the data is set again so the icons appear.
-function addMissingBadges(map: MlMap, places: Place[], currentTheme: Theme, features: Features) {
+function addMissingBadges(map: MlMap, places: Place[], currentTheme: Theme) {
   const missing = missingLooks(map, places, currentTheme);
   if (!missing.length) return;
 
@@ -63,13 +64,17 @@ function addMissingBadges(map: MlMap, places: Place[], currentTheme: Theme, feat
       const image = await badge(look.icon, look.color, RING);
       if (!map.hasImage(id)) map.addImage(id, image, { pixelRatio: BADGE_RATIO });
     }),
-  ).then(() => placesSource(map)?.setData(features));
+  ).then(() => {
+    const latest = latestFeatures.get(map);
+    if (latest) placesSource(map)?.setData(latest);
+  });
 }
 
 export function drawMarkers(map: MlMap, places: Place[]) {
   const currentTheme = theme();
   const features = toFeatures(places, currentTheme);
 
-  addMissingBadges(map, places, currentTheme, features);
+  latestFeatures.set(map, features);
+  addMissingBadges(map, places, currentTheme);
   placesSource(map)?.setData(features);
 }

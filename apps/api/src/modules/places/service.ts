@@ -16,6 +16,7 @@ export type CommonQuery = {
   neighbourhood?: string;
   digital_address?: string;
   min_confidence?: number;
+  include_unverified: boolean;
   updated_since?: string;
   limit: number;
   cursor?: string;
@@ -77,6 +78,7 @@ async function buildFilters(query: CommonQuery, extra: repo.PlaceFilters): Promi
     ...(await resolveAreaFilters(query)),
     updatedSince: query.updated_since ? new Date(query.updated_since) : undefined,
     minConfidence: query.min_confidence,
+    includeUnverified: query.include_unverified,
     digitalAddress: normalizeDigitalAddress(query.digital_address),
   };
 }
@@ -103,8 +105,8 @@ export async function find(query: CommonQuery, extra: repo.PlaceFilters = {}) {
   return { data: page.map(toPlace), next_cursor: hasMore ? encodeCursor(page.at(-1)!.id) : null };
 }
 
-export async function get(id: string) {
-  const place = await repo.getPlace(id);
+export async function get(id: string, includeUnverified = false) {
+  const place = await repo.getPlace(id, includeUnverified);
 
   if (!place) throw apiError(404, 'not_found', `No place with id ${id}`);
 

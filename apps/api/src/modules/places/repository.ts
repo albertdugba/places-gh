@@ -2,7 +2,7 @@ import { adminAreas, geoPoint, localities, placeSources, places } from '@placesg
 import { and, asc, desc, eq, gt, type SQL, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import { db } from '../../lib/db';
-import { filterConditions, type PlaceFilters } from './filters';
+import { filterConditions, type PlaceFilters, publishedLocationCondition } from './filters';
 import { district, locality, nameSearch, nameSimilarity, neighbourhood } from './name-search';
 
 export type { PlaceFilters } from './filters';
@@ -115,8 +115,12 @@ function findSources(placeId: string) {
     .where(eq(placeSources.placeId, placeId));
 }
 
-export async function getPlace(id: string) {
-  const [place] = await selectPlaces().where(eq(places.id, id));
+export async function getPlace(id: string, includeUnverified = false) {
+  const conditions = [eq(places.id, id)];
+
+  if (!includeUnverified) conditions.push(publishedLocationCondition());
+
+  const [place] = await selectPlaces().where(and(...conditions));
   if (!place) return undefined;
 
   return { ...place, sources: await findSources(id) };

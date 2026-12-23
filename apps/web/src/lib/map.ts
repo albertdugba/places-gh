@@ -61,14 +61,14 @@ export const MAPBOX_BASEMAPS = {
 // palette stays for the gold day look.
 export const theme = (): Theme => 'dark';
 
-// The iPad map: satellite at dusk over 3D terrain, or the night map with gold
+// The iPad map: satellite in daylight over 3D terrain, or the night map with gold
 // roads, one tap away.
 export type Basemap = 'satellite' | 'map';
 
 export const MAPBOX_STYLES: Record<Basemap, { style: string; basemap: object }> = {
   satellite: {
     style: 'mapbox://styles/mapbox/standard-satellite',
-    basemap: { lightPreset: 'dusk', showPointOfInterestLabels: false, showTransitLabels: false },
+    basemap: { lightPreset: 'day', showPointOfInterestLabels: false, showTransitLabels: false },
   },
   map: { style: 'mapbox://styles/mapbox/standard', basemap: MAPBOX_BASEMAPS.dark },
 };

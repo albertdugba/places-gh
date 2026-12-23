@@ -59,20 +59,27 @@ function nameHtml(name: string, query: string) {
   return `${escapeHtml(name.slice(0, start))}<b>${escapeHtml(name.slice(start, end))}</b>${escapeHtml(name.slice(end))}`;
 }
 
-// The badge keeps its daytime colour in dark mode too: white on a saturated colour reads on both.
+// Match the badges and accents to the map's dark palette.
 const iconHtml = (category: string) =>
-  `<span class="icon" style="background-color:${colorFor(category, 'light')}" aria-hidden="true">${svgOf(iconFor(category))}</span>`;
+  `<span class="icon" aria-hidden="true">${svgOf(iconFor(category))}</span>`;
 
 const listItemHtml = (
   place: Place,
   index: number,
   query: string,
-) => `<li><button type="button" data-i="${index}">
+) => `<li><button type="button" data-i="${index}" data-place-id="${escapeHtml(place.id)}" style="--result-accent:${colorFor(place.category, 'dark')}">
             ${iconHtml(place.category)}
             <span class="name">${nameHtml(place.display_name ?? place.name, query)}</span>
             <span class="dist">${formatDistance(place.distance_m)}</span>
             <span class="detail">${escapeHtml([detailLine(place), areaLine(place.area)].filter(Boolean).join(' · '))}</span>
           </button></li>`;
+
+export function syncSelectedResult(playground: Playground, placeId?: string) {
+  for (const button of playground.all<HTMLButtonElement>('[data-results] [data-place-id]')) {
+    if (button.dataset.placeId === placeId) button.setAttribute('aria-current', 'true');
+    else button.removeAttribute('aria-current');
+  }
+}
 
 export function renderResults(playground: Playground) {
   const { places } = playground.state;
@@ -83,6 +90,7 @@ export function renderResults(playground: Playground) {
     .slice(0, LISTED)
     .map((place, index) => listItemHtml(place, index, query))
     .join('');
+  syncSelectedResult(playground, playground.popup.isOpen() ? playground.popup.getElement()?.dataset.placeId : undefined);
 }
 
 function countText(count: number, hasMore: boolean, searching: boolean) {

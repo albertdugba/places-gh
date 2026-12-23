@@ -1,7 +1,13 @@
 import { createRoute } from '@hono/zod-openapi';
 import { errorResponses, json } from '../../lib/responses';
 import { createRouter } from '../../lib/router';
-import { ListPlacesQuery, PlaceDetailSchema, PlaceIdParam, PlaceListSchema } from './schemas';
+import {
+  ListPlacesQuery,
+  PlaceDetailQuery,
+  PlaceDetailSchema,
+  PlaceIdParam,
+  PlaceListSchema,
+} from './schemas';
 import * as service from './service';
 
 const TAGS = ['Search every place'];
@@ -31,7 +37,7 @@ const getRoute = createRoute({
   tags: TAGS,
   summary: 'One place, by id',
   description: 'One place, including every source its data came from.',
-  request: { params: PlaceIdParam },
+  request: { params: PlaceIdParam, query: PlaceDetailQuery },
   responses: { 200: json(PlaceDetailSchema, 'The place'), ...errorResponses },
 });
 
@@ -41,4 +47,8 @@ export const placesRoutes = createRouter()
 
     return c.json(await service.find(query, { category }), 200);
   })
-  .openapi(getRoute, async (c) => c.json(await service.get(c.req.valid('param').id), 200));
+  .openapi(getRoute, async (c) => {
+    const { include_unverified } = c.req.valid('query');
+
+    return c.json(await service.get(c.req.valid('param').id, include_unverified), 200);
+  });
