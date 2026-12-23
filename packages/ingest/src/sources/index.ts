@@ -1,4 +1,5 @@
 import type { Source } from '../define-source';
+import community from './community';
 import mohHealthFacilities from './moh-health-facilities';
 import osmEducation from './osm-education';
 import osmFinance from './osm-finance';
@@ -18,4 +19,5 @@ export const sources: Source[] = [
   overturePlaces,
   overtureWorship,
   mohHealthFacilities,
+  community,
 ];

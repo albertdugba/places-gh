@@ -1,0 +1,32 @@
+# Checks places added in data/community/*.geojson: valid GeoJSON, known
+# categories, inside Ghana, and no place listed twice. Needs no database.
+name: Community places
+
+on:
+  pull_request:
+    paths:
+      - data/community/**
+      - packages/ingest/src/sources/community.ts
+      - packages/ingest/src/check-community.ts
+      - packages/categories/categories/**
+      - .github/workflows/places.yml
+  push:
+    branches: [main]
+    paths: [data/community/**]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @placesgh/categories build
+      - run: pnpm check:places

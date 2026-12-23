@@ -12,13 +12,15 @@
     "reports": "tsx --env-file=../../.env src/reports.ts",
     "merge-duplicates": "tsx --env-file=../../.env src/merge-duplicates.ts",
     "dry-run": "tsx --env-file=../../.env src/dry-run.ts",
-    "capitals": "tsx --env-file=../../.env src/areas/apply-capitals.ts"
+    "capitals": "tsx --env-file=../../.env src/areas/apply-capitals.ts",
+    "check:community": "tsx src/check-community.ts"
   },
   "dependencies": {
     "@duckdb/node-api": "2.0.1-r.2",
     "@placesgh/categories": "workspace:*",
     "@placesgh/db": "workspace:*",
     "csv-parse": "^7.0.3",
-    "drizzle-orm": "^0.45.4"
+    "drizzle-orm": "^0.45.4",
+    "zod": "^4.6.7"
   }
 }

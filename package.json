@@ -21,6 +21,7 @@
     "db:seed": "pnpm --filter @placesgh/db seed",
     "db:studio": "pnpm --filter @placesgh/db studio",
     "ingest": "pnpm --filter @placesgh/ingest ingest",
+    "check:places": "pnpm --filter @placesgh/ingest check:community",
     "db:snapshot": "sh docker/snapshot.sh"
   },
   "devDependencies": {
