@@ -6,6 +6,7 @@ import { HTTPException } from 'hono/http-exception';
 import { logger } from 'hono/logger';
 import { requestId } from 'hono/request-id';
 import { secureHeaders } from 'hono/secure-headers';
+import { PUBLIC_API_URL } from './env';
 import { API_DESCRIPTION, API_TAG_GROUPS, API_TAGS } from './lib/docs';
 import { docsPage } from './lib/docs-route';
 import { errorBody } from './lib/errors';
@@ -69,7 +70,7 @@ function useDocs(app: Router) {
       description: API_DESCRIPTION,
       license: { name: 'MIT (code), ODbL (OpenStreetMap-derived data)' },
     },
-    servers: [{ url: 'http://localhost:3000', description: 'Local development' }],
+    servers: [{ url: PUBLIC_API_URL }],
     tags: API_TAGS,
     'x-tagGroups': API_TAG_GROUPS,
   });

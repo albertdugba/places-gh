@@ -1,5 +1,6 @@
 // Text for the API docs at /docs. Written for developers seeing PlacesGH
 // for the first time: what it is, a few copy-paste examples, the conventions.
+import { PUBLIC_API_URL } from '../env';
 
 export const API_DESCRIPTION = `
 Open data on **places in Ghana**: schools from crèche to university, churches and
@@ -12,28 +13,28 @@ and **9,000+ towns and neighbourhoods**.
 
 \`\`\`bash
 # ATMs closest to Accra Mall
-curl "http://localhost:3000/v1/atms?near=5.6216,-0.1735"
+curl "${PUBLIC_API_URL}/v1/atms?near=5.6216,-0.1735"
 
 # Nearest government or mission hospitals to Kumasi
-curl "http://localhost:3000/v1/hospitals?near=6.6885,-1.6244&ownership=government,mission"
+curl "${PUBLIC_API_URL}/v1/hospitals?near=6.6885,-1.6244&ownership=government,mission"
 
 # Nearest DVLA offices to central Accra
-curl "http://localhost:3000/v1/government?agency=dvla&near=5.6037,-0.1870&radius=20000"
+curl "${PUBLIC_API_URL}/v1/government?agency=dvla&near=5.6037,-0.1870&radius=20000"
 
 # Senior high schools in Ho
-curl "http://localhost:3000/v1/schools?level=shs&district=ho-municipal"
+curl "${PUBLIC_API_URL}/v1/schools?level=shs&district=ho-municipal"
 
 # Methodist churches in Kumasi
-curl "http://localhost:3000/v1/churches?denomination=methodist&district=kumasi-metropolitan"
+curl "${PUBLIC_API_URL}/v1/churches?denomination=methodist&district=kumasi-metropolitan"
 
 # Castles, forts and museums near Cape Coast
-curl "http://localhost:3000/v1/tourism?type=heritage,museum&near=5.1053,-1.2466"
+curl "${PUBLIC_API_URL}/v1/tourism?type=heritage,museum&near=5.1053,-1.2466"
 
 # Nearest MTN service centre
-curl "http://localhost:3000/v1/telecom?network=mtn&near=5.6037,-0.1870"
+curl "${PUBLIC_API_URL}/v1/telecom?network=mtn&near=5.6037,-0.1870"
 
 # Where is this point? (region, district, town, neighbourhood)
-curl "http://localhost:3000/v1/where?lat=5.6505&lng=-0.1862"
+curl "${PUBLIC_API_URL}/v1/where?lat=5.6505&lng=-0.1862"
 \`\`\`
 
 ## How every list works
