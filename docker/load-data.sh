@@ -4,7 +4,7 @@
 # A database that already has places is left alone.
 set -eu
 
-DEFAULT_SNAPSHOT=https://github.com/albertdugba/places-gh/releases/latest/download/placesgh-data.sql.gz
+DEFAULT_SNAPSHOT=https://github.com/albertdugba/placesgh/releases/latest/download/placesgh-data.sql.gz
 SNAPSHOT_URL="${PLACESGH_SNAPSHOT_URL-$DEFAULT_SNAPSHOT}"
 SNAPSHOT_FILE=/tmp/placesgh-data.sql.gz
 

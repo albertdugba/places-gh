@@ -9,7 +9,7 @@ name: placesgh # fixed, so the database volume keeps its name if the folder is r
 # Settings such as SUGGESTION_SALT and OVERPASS_URLS come from .env when it
 # exists; the addresses below point at the containers instead of localhost.
 x-app: &app
-  image: ghcr.io/albertdugba/places-gh:${PLACESGH_TAG:-latest}
+  image: ghcr.io/albertdugba/placesgh:${PLACESGH_TAG:-latest}
   pull_policy: missing
   build: .
   env_file:
@@ -50,7 +50,7 @@ services:
     command: ["sh", "docker/load-data.sh"]
     environment:
       DATABASE_URL: postgres://placesgh:placesgh@postgres:5432/placesgh
-      PLACESGH_SNAPSHOT_URL: ${PLACESGH_SNAPSHOT_URL-https://github.com/albertdugba/places-gh/releases/latest/download/placesgh-data.sql.gz}
+      PLACESGH_SNAPSHOT_URL: ${PLACESGH_SNAPSHOT_URL-https://github.com/albertdugba/placesgh/releases/latest/download/placesgh-data.sql.gz}
     depends_on:
       postgres:
         condition: service_healthy

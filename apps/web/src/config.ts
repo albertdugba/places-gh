@@ -6,6 +6,6 @@ export const API_HOST = import.meta.env.PUBLIC_API_HOST ?? 'https://api.placesgh
 
 export const DOCS_URL = `${API_URL}/docs`;
 
-export const GITHUB_URL = 'https://github.com/placesgh/placesgh';
+export const GITHUB_URL = 'https://github.com/albertdugba/placesgh';
 
 export const SITE_NAME = 'PlacesGH';
