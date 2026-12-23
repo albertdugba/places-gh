@@ -6,34 +6,34 @@
  */
 :root {
   /* dark palette */
-  --d-bg: #0a0907;
-  --d-panel: #12100c;
-  --d-raise: #19160f;
-  --d-hi: #fbf5e6; /* headings */
-  --d-text: #e9dfc8; /* body */
-  --d-muted: #9d917a;
-  --d-accent: #f7d58c; /* subtitles, highlights */
-  --d-line: rgb(247 213 140 / 0.14);
-  --d-line-2: rgb(247 213 140 / 0.26);
-  --d-btn: #f6ecd6;
-  --d-btn-ink: #0a0907;
+  --d-bg: #0a0a0a;
+  --d-panel: #141414;
+  --d-raise: #1c1c1c;
+  --d-hi: #f7f7f7; /* headings */
+  --d-text: #e2e2e2; /* body */
+  --d-muted: #949494;
+  --d-accent: #d8d8d8; /* subtitles, highlights */
+  --d-line: rgb(255 255 255 / 0.14);
+  --d-line-2: rgb(255 255 255 / 0.26);
+  --d-btn: #efefef;
+  --d-btn-ink: #0a0a0a;
 
   /* light palette */
-  --l-bg: #faf6ec;
+  --l-bg: #f6f6f6;
   --l-panel: #ffffff;
-  --l-raise: #f2ecdd;
-  --l-hi: #0b0a08;
-  --l-text: #2a251b;
-  --l-muted: #74695a;
-  --l-accent: #a8812a;
-  --l-line: rgb(42 37 27 / 0.12);
-  --l-line-2: rgb(42 37 27 / 0.22);
-  --l-btn: #16130d;
-  --l-btn-ink: #faf6ec;
+  --l-raise: #ededed;
+  --l-hi: #0a0a0a;
+  --l-text: #242424;
+  --l-muted: #6b6b6b;
+  --l-accent: #808080;
+  --l-line: rgb(0 0 0 / 0.1);
+  --l-line-2: rgb(0 0 0 / 0.2);
+  --l-btn: #131313;
+  --l-btn-ink: #f6f6f6;
 
-  --sans: "Geist Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Manrope Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
-  --max: 1200px;
+  --max: 1440px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -64,7 +64,8 @@
   --f-line-2: var(--l-line-2);
   --f-btn: var(--l-btn);
   --f-btn-ink: var(--l-btn-ink);
-  --gold: #f7d58c;
+  --gold: #d8d8d8;
+  --logo: #f7d58c;
   --green: #5fd39a;
   --red: #ff7a6b;
   --shadow: #000000;
@@ -94,10 +95,11 @@
   --f-line-2: var(--d-line-2);
   --f-btn: var(--d-btn);
   --f-btn-ink: var(--d-btn-ink);
-  --gold: #b58300;
+  --gold: #808080;
+  --logo: #b58300;
   --green: #138a57;
   --red: #c23a2f;
-  --shadow: #3a3320;
+  --shadow: rgb(0 0 0 / 0.14);
   color-scheme: light;
 }
 
@@ -140,6 +142,7 @@
   --line-2: var(--f-line-2);
   --btn: var(--f-btn);
   --btn-ink: var(--f-btn-ink);
+  --logo: #f7d58c;
   background: var(--bg);
   color: var(--text);
 }
@@ -256,9 +259,9 @@ h3 {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  height: 46px;
-  padding: 0 1.35rem;
-  border-radius: 6px;
+  height: 50px;
+  padding: 0 1.6rem;
+  border-radius: 8px;
   border: 1px solid var(--card-line-strong);
   font-family: var(--mono);
   font-size: 0.86rem;
