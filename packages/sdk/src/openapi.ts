@@ -44,6 +44,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
+                    include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
                     updated_since?: string;
                     /** @description Results per page (max 100). */
@@ -179,6 +181,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
+                    include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
                     updated_since?: string;
                     /** @description Results per page (max 100). */
@@ -307,6 +311,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
+                    include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
                     updated_since?: string;
                     /** @description Results per page (max 100). */
@@ -435,6 +441,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
+                    include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
                     updated_since?: string;
                     /** @description Results per page (max 100). */
@@ -562,6 +570,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
+                    include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
                     updated_since?: string;
                     /** @description Results per page (max 100). */
@@ -687,6 +697,87 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
+                    include_unverified?: boolean | null;
+                    /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
+                    updated_since?: string;
+                    /** @description Results per page (max 100). */
+                    limit?: number;
+                    /** @description The `next_cursor` from the previous page. Not used with `near` or `q`. */
+                    cursor?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Matching places */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PlaceList"];
+                    };
+                };
+                /** @description Invalid parameters */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/mobile-money": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Mobile money agents
+         * @description Mobile money agents (MTN MoMo, Telecel Cash, AT Money).
+         *
+         *     Combine with `near=lat,lng` (closest first), `q` (name search), and area filters (`region`, `district`, `locality`, `neighbourhood`).
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description Bank name, matched loosely: `ecobank`, `gcb`, `absa`, `stanbic`. */
+                    bank?: string;
+                    /** @description Search by name. Tolerates typos: `achimota`, `prempe`. */
+                    q?: string;
+                    /** @description Only places near this point, closest first: `lat,lng`. */
+                    near?: string;
+                    /** @description Search radius in metres when `near` is set (max 50 km). */
+                    radius?: number;
+                    /** @description Region id or slug */
+                    region?: string;
+                    /** @description District id or slug */
+                    district?: string;
+                    /** @description City, town or village id. Find it with `GET /v1/localities?q=kumasi`. */
+                    locality?: string;
+                    /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
+                    neighbourhood?: string;
+                    /** @description GhanaPostGPS address, with or without dashes: the place recorded at it. */
+                    digital_address?: string;
+                    /** @description Only places with at least this confidence (0–1). */
+                    min_confidence?: number | null;
+                    /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
+                    include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
                     updated_since?: string;
                     /** @description Results per page (max 100). */
@@ -749,7 +840,7 @@ export interface paths {
         get: {
             parameters: {
                 query?: {
-                    /** @description Who runs it, comma-separated: `government` (Ghana Health Service, assemblies), `mission` (CHAG: church and Islamic hospitals), `quasi_government` (police, military, university, SSNIT), `private`. Only facilities whose ownership is known match; `attributes.ownership_from` says whether it came from an OpenStreetMap tag or the name. */
+                    /** @description Who runs it, comma-separated: `government` (Ghana Health Service, assemblies), `mission` (CHAG: church and Islamic hospitals), `quasi_government` (police, military, university, SSNIT), `private`. Only facilities whose ownership is known match; `attributes.ownership_from` says whether it came from an OpenStreetMap tag (`tag`), the Ministry of Health list (`moh_list`) or the name (`name`). */
                     ownership?: string;
                     /** @description Only hospitals with an emergency unit, recorded or expected from the hospital type (see `attributes.emergency_from`). */
                     emergency?: "yes";
@@ -771,6 +862,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
+                    include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
                     updated_since?: string;
                     /** @description Results per page (max 100). */
@@ -885,7 +978,7 @@ export interface paths {
                 query?: {
                     /** @description One or more of: clinic, polyclinic, chps, maternity, dental, eye, laboratory. */
                     type?: string;
-                    /** @description Who runs it, comma-separated: `government` (Ghana Health Service, assemblies), `mission` (CHAG: church and Islamic hospitals), `quasi_government` (police, military, university, SSNIT), `private`. Only facilities whose ownership is known match; `attributes.ownership_from` says whether it came from an OpenStreetMap tag or the name. */
+                    /** @description Who runs it, comma-separated: `government` (Ghana Health Service, assemblies), `mission` (CHAG: church and Islamic hospitals), `quasi_government` (police, military, university, SSNIT), `private`. Only facilities whose ownership is known match; `attributes.ownership_from` says whether it came from an OpenStreetMap tag (`tag`), the Ministry of Health list (`moh_list`) or the name (`name`). */
                     ownership?: string;
                     /** @description Search by name. Tolerates typos: `achimota`, `prempe`. */
                     q?: string;
@@ -905,6 +998,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
+                    include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
                     updated_since?: string;
                     /** @description Results per page (max 100). */
@@ -1029,6 +1124,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
+                    include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
                     updated_since?: string;
                     /** @description Results per page (max 100). */
@@ -1155,6 +1252,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
+                    include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
                     updated_since?: string;
                     /** @description Results per page (max 100). */
@@ -1254,7 +1353,7 @@ export interface paths {
          * @description District assembly offices, ministries, state agencies, post offices and prisons.
          *     Find the nearest office of one agency with `agency=dvla&near=lat,lng`.
          *
-         *     Agencies: `gra` (Ghana Revenue Authority), `dvla` (DVLA), `nia` (National Identification Authority), `passport` (Passport Office), `immigration` (Ghana Immigration Service), `ssnit` (SSNIT), `nhia` (NHIA), `ec` (Electoral Commission), `lands` (Lands Commission), `births_deaths` (Births and Deaths Registry), `nadmo` (NADMO), `social_welfare` (Social Welfare), `ecg` (Electricity Company of Ghana), `gwl` (Ghana Water).
+         *     Agencies: `gra` (Ghana Revenue Authority), `dvla` (DVLA), `nia` (National Identification Authority), `passport` (Passport Office), `immigration` (Ghana Immigration Service), `ssnit` (SSNIT), `nhia` (NHIA), `ec` (Electoral Commission), `births_deaths` (Births and Deaths Registry), `lands` (Lands Commission), `registrar_general` (Registrar-General's Department), `chraj` (CHRAJ), `ncce` (NCCE), `legal_aid` (Legal Aid Commission), `labour` (Labour Department), `social_welfare` (Social Welfare), `nadmo` (NADMO), `ges` (Ghana Education Service), `ghs` (Ghana Health Service), `nss` (National Service), `statistics` (Ghana Statistical Service), `fda` (Food and Drugs Authority), `epa` (Environmental Protection Agency), `forestry` (Forestry Commission), `ecg` (Electricity Company of Ghana), `gwl` (Ghana Water).
          *
          *     Combine with `near=lat,lng` (closest first), `q` (name search), and area filters (`region`, `district`, `locality`, `neighbourhood`).
          */
@@ -1283,6 +1382,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
+                    include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
                     updated_since?: string;
                     /** @description Results per page (max 100). */
@@ -1410,6 +1511,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
+                    include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
                     updated_since?: string;
                     /** @description Results per page (max 100). */
@@ -1540,6 +1643,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
+                    include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
                     updated_since?: string;
                     /** @description Results per page (max 100). */
@@ -1668,6 +1773,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
+                    include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
                     updated_since?: string;
                     /** @description Results per page (max 100). */
@@ -1799,6 +1906,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
+                    include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
                     updated_since?: string;
                     /** @description Results per page (max 100). */
@@ -1927,6 +2036,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
+                    include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
                     updated_since?: string;
                     /** @description Results per page (max 100). */
@@ -1981,7 +2092,10 @@ export interface paths {
          */
         get: {
             parameters: {
-                query?: never;
+                query?: {
+                    /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
+                    include_unverified?: boolean | null;
+                };
                 header?: never;
                 path: {
                     id: string;
@@ -2273,6 +2387,143 @@ export interface paths {
                     };
                     content: {
                         "application/json": components["schemas"]["Suggestion"];
+                    };
+                };
+                /** @description Invalid parameters */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/places/{id}/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Report a problem with a place
+         * @description Closed for good, in the wrong spot, wrongly named or typed, or listed twice. Send the fix with the report:
+         *     a maintainer reviews it, and once accepted, imports never undo it.
+         *
+         *     If the place came from OpenStreetMap (see its `sources`), fixing it there too helps every map that uses OSM.
+         *
+         *     By sending a report you agree to publish the fix under the ODbL, like the rest of the data.
+         *     Each client can send 20 a day.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ReportInput"];
+                };
+            };
+            responses: {
+                /** @description Received, waiting for review */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Report"];
+                    };
+                };
+                /** @description Invalid parameters */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Too many reports from this client today */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/reports/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Check a report
+         * @description Whether a report is still waiting, was accepted and applied, or was declined, and why.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The report */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Report"];
                     };
                 };
                 /** @description Invalid parameters */
@@ -2912,6 +3163,7 @@ export interface components {
                 banks: number;
                 atms: number;
                 forex_bureaus: number;
+                mobile_money: number;
             };
             by_category: {
                 [key: string]: number;
@@ -2958,9 +3210,39 @@ export interface components {
              * @enum {string}
              */
             basis: "works_there" | "visited" | "local_knowledge";
+            /** @description Anything that helps the reviewer. Public: it appears on the review issue on GitHub. */
             note?: string;
-            /** @description Shown as the source if the place is accepted. Leave out to stay anonymous. */
+            /** @description Shown as the source if the place is accepted. Leave out to stay anonymous. Never posted on GitHub. */
             contributor_name?: string;
+        };
+        Report: {
+            /** @example gh_rp_3n8v2k7q1m4x */
+            id: string;
+            place_id: string;
+            /** @enum {string} */
+            issue: "closed" | "wrong_location" | "wrong_name" | "wrong_category" | "duplicate" | "other";
+            /** @enum {string} */
+            status: "pending" | "accepted" | "rejected";
+            review_note: string | null;
+            created_at: string;
+        };
+        ReportInput: {
+            /**
+             * @description `closed`: shut for good. `wrong_location`: the pin is in the wrong spot. `wrong_name`, `wrong_category`: self-explanatory. `duplicate`: the same place appears twice. `other`: explain in `note`.
+             * @enum {string}
+             */
+            issue: "closed" | "wrong_location" | "wrong_name" | "wrong_category" | "duplicate" | "other";
+            /** @description The right name, as on the sign. Required for `wrong_name`. */
+            name?: string;
+            /** @description The right category id. Required for `wrong_category`. */
+            category?: string;
+            /** @description Where it really is: the entrance. Required for `wrong_location`. */
+            location?: {
+                lat: number;
+                lng: number;
+            };
+            /** @description Anything that helps the reviewer. Required for `other`. Public: it appears on the review issue on GitHub. */
+            note?: string;
         };
         Region: {
             /** @example GH-AA */

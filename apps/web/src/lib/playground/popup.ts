@@ -1,32 +1,51 @@
 import { areaLine, detailLine, escapeHtml } from './format';
-import { type Photo, satelliteImage, wikiPhoto } from './photos';
+import { colorFor, iconFor, svgOf } from '../map-icons';
+import { satelliteImage, wikiPhoto } from './photos';
 import { osmEditLink } from './report';
+import { syncSelectedResult } from './results';
 import type { Place, Playground } from './types';
+import { closeWhere } from './where';
 
-const ICON_MAP =
-  '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>';
+const MOTION_MS = 240;
+const motion = new WeakMap<Playground['popup'], { frame?: number; timer?: number }>();
 
-const ICON_ROUTE =
-  '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>';
+function cancelMotion(popup: Playground['popup']) {
+  const pending = motion.get(popup);
+  if (pending?.frame !== undefined) cancelAnimationFrame(pending.frame);
+  if (pending?.timer !== undefined) clearTimeout(pending.timer);
+  motion.delete(popup);
+}
 
-function satelliteHtml(place: Place) {
-  const satellite = satelliteImage(place.location);
-  if (!satellite) return '';
-
-  return `<figure class="ph"><img src="${escapeHtml(satellite)}" alt="Satellite view of ${escapeHtml(place.name)}" width="300" height="150"><figcaption>Satellite view</figcaption></figure>`;
+export function closePlace(playground: Playground) {
+  const { popup } = playground;
+  const bubble = popup.getElement();
+  const surface = bubble?.querySelector<HTMLElement>('.mapboxgl-popup-content, .maplibregl-popup-content');
+  if (!bubble || !surface || !popup.isOpen()) return;
+  syncSelectedResult(playground);
+  cancelMotion(popup);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    popup.remove();
+    return;
+  }
+  surface.classList.add('bubble-morph');
+  surface.getBoundingClientRect();
+  surface.classList.remove('bubble-open');
+  surface.classList.add('bubble-closing');
+  const timer = window.setTimeout(() => {
+    if (popup.getElement() === bubble && surface.classList.contains('bubble-closing')) popup.remove();
+    motion.delete(popup);
+  }, MOTION_MS);
+  motion.set(popup, { timer });
 }
 
 const textHtml = (place: Place) =>
-  `<div class="txt"><strong>${escapeHtml(place.display_name ?? place.name)}</strong><span>${escapeHtml(detailLine(place))}</span><em>${escapeHtml(areaLine(place.area))}</em></div>`;
+  `<div class="bubble-head"><span class="bubble-category" style="background:${colorFor(place.category, 'dark')}" aria-hidden="true">${svgOf(iconFor(place.category))}</span><div class="txt"><strong>${escapeHtml(place.display_name ?? place.name)}</strong><span>${escapeHtml(detailLine(place))}</span><em>${escapeHtml(areaLine(place.area))}</em></div></div>`;
 
-function linksHtml({ lat, lng }: Place['location']) {
-  const google = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
-  const directions = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
-
-  return (
-    `<div class="acts"><a href="${escapeHtml(google)}" target="_blank" rel="noopener">${ICON_MAP}Google Maps</a>` +
-    `<a href="${escapeHtml(directions)}" target="_blank" rel="noopener">${ICON_ROUTE}Directions</a></div>`
-  );
+function imageHtml(place: Place) {
+  const satellite = satelliteImage(place.location);
+  return satellite
+    ? `<figure class="bubble-image" data-bubble-image><img src="${escapeHtml(satellite)}" alt="Satellite view of ${escapeHtml(place.name)}" width="300" height="150"><figcaption>Satellite view</figcaption></figure>`
+    : '<figure class="bubble-image" data-bubble-image hidden></figure>';
 }
 
 const ICON_FLAG =
@@ -38,46 +57,77 @@ const moreHtml = () =>
 
 async function showOsmLink({ popup }: Playground, place: Place) {
   const url = await osmEditLink(place.id);
-  const link = popup.getElement()?.querySelector<HTMLAnchorElement>('[data-popup-osm]');
+  const card = popup.getElement();
+  const link = card?.querySelector<HTMLAnchorElement>('[data-popup-osm]');
 
-  if (!url || !link || popup.getLngLat().lat !== place.location.lat) return;
+  if (!url || !link || !popup.isOpen() || card?.dataset.placeId !== place.id) return;
 
   link.href = url;
   link.hidden = false;
 }
 
-function photoCaption(photo: Photo) {
-  return Object.assign(document.createElement('figcaption'), {
-    innerHTML: `<a href="${escapeHtml(photo.page)}" target="_blank" rel="noopener">Photo · Wikimedia Commons</a>`,
-  });
-}
-
-// Swaps the satellite view for a real photo, if the popup still shows this place.
-async function showPhoto({ popup }: Playground, place: Place) {
+async function showPhoto({ popup }: Playground, place: Place, card: HTMLElement, figure: HTMLElement) {
   const photo = await wikiPhoto(place);
-  const figure = popup.getElement()?.querySelector('.ph');
-
-  if (!photo || !figure || !popup.isOpen() || popup.getLngLat().lat !== place.location.lat) return;
+  if (!photo || !popup.isOpen() || popup.getElement() !== card || card.dataset.placeId !== place.id) return;
 
   const image = new Image();
   image.alt = `Photo of ${place.name}`;
-  image.onload = () => figure.replaceChildren(image, photoCaption(photo));
+  image.onload = () => {
+    if (!popup.isOpen() || popup.getElement() !== card || card.dataset.placeId !== place.id || !figure.isConnected) return;
+    const caption = document.createElement('figcaption');
+    const link = document.createElement('a');
+    link.href = photo.page;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = 'Photo · Wikimedia Commons';
+    caption.append(link);
+    figure.replaceChildren(image, caption);
+    figure.hidden = false;
+  };
   image.src = photo.src;
 }
 
-export function showPlace(playground: Playground, place: Place) {
+export function showPlace(playground: Playground, place: Place, animate = true) {
   const { lat, lng } = place.location;
-
+  cancelMotion(playground.popup);
+  closeWhere(playground);
+  playground.sheet?.show('peek');
   playground.popup
     .setLngLat([lng, lat])
-    .setHTML(satelliteHtml(place) + textHtml(place) + linksHtml(place.location) + moreHtml())
+    .setHTML('<button type="button" class="bubble-close" data-bubble-close aria-label="Close place details">×</button>' + imageHtml(place) + textHtml(place) + moreHtml())
     .addTo(playground.map);
+  const card = playground.popup.getElement();
+  if (card) {
+    card.dataset.placeId = place.id;
+    syncSelectedResult(playground, place.id);
+    const surface = card.querySelector<HTMLElement>('.mapboxgl-popup-content, .maplibregl-popup-content');
+    surface?.style.setProperty('--bubble-accent', colorFor(place.category, 'dark'));
+    surface?.classList.remove('bubble-open', 'bubble-closing');
+    if (surface && animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      surface.classList.add('bubble-morph');
+      // Flush the initial state so a second selection starts at its new marker.
+      surface.getBoundingClientRect();
+      const frame = requestAnimationFrame(() => {
+        surface.classList.add('bubble-open');
+        motion.delete(playground.popup);
+      });
+      motion.set(playground.popup, { frame });
+    } else if (surface) {
+      surface.classList.remove('bubble-morph');
+      surface.classList.add('bubble-open');
+    }
+  }
+  card?.querySelector('[data-bubble-close]')?.addEventListener('click', () => closePlace(playground));
+  card?.querySelector('[data-popup-report]')?.addEventListener('click', () => playground.report?.(place));
 
-  playground.popup
-    .getElement()
-    ?.querySelector('[data-popup-report]')
-    ?.addEventListener('click', () => playground.report?.(place));
+  const figure = card?.querySelector<HTMLElement>('[data-bubble-image]');
+  if (card && figure) {
+    const satellite = figure.querySelector('img');
+    satellite?.addEventListener('error', () => {
+      if (satellite.isConnected) figure.hidden = true;
+    });
+    void showPhoto(playground, place, card, figure);
+  }
 
-  void showPhoto(playground, place);
   void showOsmLink(playground, place);
 }

@@ -17,10 +17,14 @@ const NAMED_BRANCH_REPEAT_RADIUS_M = 3000;
 type OvertureRow = Record<string, unknown>;
 
 // Facebook pages are often pinned to a town centre, so any point shared by 3+ places is dropped.
-const QUERY = `
+// `bbox` describes the extent of a source feature, not its representative point.
+// Using its south-west corner placed every non-point feature at the wrong spot.
+// Overture's GeoParquet `geometry` is already a DuckDB GEOMETRY, so read its
+// actual longitude and latitude instead.
+export const OVERTURE_QUERY = `
       WITH gh AS (
         SELECT id, names.primary AS name, array_to_string(taxonomy.hierarchy, ' > ') AS path,
-          confidence, operating_status, bbox.xmin AS lng, bbox.ymin AS lat,
+          confidence, operating_status, ST_X(geometry) AS lng, ST_Y(geometry) AS lat,
           brand.names.primary AS brand, websites[1] AS website, phones[1] AS phone,
           sources[1].dataset AS dataset, sources[1].license AS license
         FROM read_parquet('s3://overturemaps-us-west-2/release/${RELEASE}/theme=places/type=place/*', hive_partitioning=1)
@@ -35,8 +39,10 @@ async function queryOverture(): Promise<OvertureRow[]> {
   const duckdb = await DuckDBInstance.create(':memory:');
   const connection = await duckdb.connect();
 
-  await connection.run(`INSTALL httpfs; LOAD httpfs; SET s3_region='us-west-2';`);
-  const reader = await connection.runAndReadAll(QUERY);
+  await connection.run(
+    `INSTALL httpfs; LOAD httpfs; INSTALL spatial; LOAD spatial; SET s3_region='us-west-2';`,
+  );
+  const reader = await connection.runAndReadAll(OVERTURE_QUERY);
 
   return reader.getRowObjectsJS();
 }

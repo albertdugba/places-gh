@@ -2,7 +2,7 @@
 // only fills gaps, or each source's import would undo the other's. Two records
 // from one source (an OSM point and its building) count as shared too.
 // Fields a reviewed correction locked are never overwritten.
-import { CORRECTION_SOURCE, type LockableField, placeSources, places } from '@placesgh/db';
+import { CORRECTION_SOURCE, type LngLat, type LockableField, placeSources, places } from '@placesgh/db';
 import { and, count, eq, ne } from 'drizzle-orm';
 import type { SourceRecord } from '../define-source';
 import { stableJson } from './stable-json';
@@ -13,6 +13,7 @@ export type ExistingRecord = {
   raw: unknown;
   name: string;
   category: string;
+  location: LngLat;
   attributes: Record<string, unknown>;
   digitalAddress: string | null;
   status: 'active' | 'possibly_closed' | 'closed';
@@ -47,9 +48,14 @@ export function isUnchanged(existing: ExistingRecord, record: SourceRecord, shar
   return (
     (locked.has('name') || existing.name === record.name.trim()) &&
     (locked.has('category') || existing.category === record.category) &&
+    (locked.has('location') || sameLocation(existing.location, record.location)) &&
     stableJson(existing.attributes) === stableJson(record.attributes ?? {}) &&
     (!record.digitalAddress || existing.digitalAddress === record.digitalAddress)
   );
+}
+
+function sameLocation(a: LngLat, b: LngLat): boolean {
+  return a.lng === b.lng && a.lat === b.lat;
 }
 
 // An address is only ever filled in, never cleared; a shared place keeps its own.

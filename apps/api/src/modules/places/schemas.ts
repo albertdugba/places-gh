@@ -12,6 +12,11 @@ const categoryValues = [...new Set(categories.flatMap((category) => prefixesOf(c
   ...string[],
 ];
 
+const IncludeUnverified = z.coerce.boolean().default(false).openapi({
+  description:
+    'Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to.',
+});
+
 export const CategoryParam = z.enum(categoryValues).openapi({
   description: 'A category or a group: `education` matches every school; `finance.atm` only ATMs.',
   example: 'finance.atm',
@@ -70,6 +75,7 @@ export const commonQuery = {
     .max(1)
     .optional()
     .openapi({ description: 'Only places with at least this confidence (0–1).' }),
+  include_unverified: IncludeUnverified,
   updated_since: z.iso
     .datetime()
     .optional()
@@ -95,6 +101,8 @@ export const PlaceIdParam = z.object({
     .regex(/^gh_pl_[0-9a-z]{12}$/)
     .openapi({ example: 'gh_pl_ne83r7z9s2kq' }),
 });
+
+export const PlaceDetailQuery = z.object({ include_unverified: IncludeUnverified });
 
 const examplePlace = {
   id: 'gh_pl_ne83r7z9s2kq',

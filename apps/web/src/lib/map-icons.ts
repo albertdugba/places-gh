@@ -1,4 +1,4 @@
-// Map markers: a white Lucide line icon (ISC licence) on a badge coloured by
+// Map markers: a Lucide line icon (ISC licence) on a badge coloured by
 // kind of place, drawn to a canvas once per icon and colour.
 import ambulance from 'lucide-static/icons/ambulance.svg?raw';
 import arrowDown from 'lucide-static/icons/arrow-down.svg?raw';
@@ -120,7 +120,8 @@ type Theme = 'light' | 'dark';
 
 const DEFAULT_ICON = 'map-pin';
 
-const GLYPH_COLOR = '#ffffff';
+// Dark symbols stay crisp against the lighter, category-coloured badges.
+const GLYPH_COLOR = '#22252b';
 
 // Category id (or its prefix) → icon. Most specific first.
 const ICON_BY_CATEGORY: [string, string][] = [
@@ -162,26 +163,26 @@ const ICON_BY_CATEGORY: [string, string][] = [
   ['transport.fuel_station', 'fuel'],
 ];
 
-// One hue per family with a white glyph on top. [light, dark], after the iOS system colours.
+// One hue per family. [light, dark], adjusted for map and list contrast.
 const HUES: Record<string, [string, string]> = {
-  brown: ['#a2845e', '#ac8e68'],
-  gray: ['#8e8e93', '#98989d'],
-  green: ['#34c759', '#30d158'],
-  forest: ['#2e9e4f', '#34b35a'],
-  red: ['#ff3b30', '#ff453a'],
-  pink: ['#ff2d55', '#ff375f'],
-  orange: ['#ff9500', '#ff9f0a'],
-  indigo: ['#5856d6', '#5e5ce6'],
-  blue: ['#007aff', '#0a84ff'],
-  purple: ['#af52de', '#bf5af2'],
-  teal: ['#30b0c7', '#40c8e0'],
+  brown: ['#a2845e', '#e8aa82'],
+  gray: ['#8e8e93', '#c8cbd1'],
+  green: ['#34c759', '#74db92'],
+  forest: ['#2e9e4f', '#69d28c'],
+  red: ['#ff3b30', '#ff828d'],
+  pink: ['#ff2d55', '#f78bc7'],
+  orange: ['#ff9500', '#ffb65d'],
+  indigo: ['#5856d6', '#a9a7fa'],
+  blue: ['#007aff', '#81b9ff'],
+  purple: ['#af52de', '#d8a2f5'],
+  teal: ['#30b0c7', '#80dbe8'],
 };
 
 // Category id (or its prefix) → hue. Most specific first.
 const HUE_BY_CATEGORY: [string, string][] = [
   ['education.', 'brown'],
-  ['religion.', 'gray'],
-  ['finance.', 'green'],
+  ['religion.', 'indigo'],
+  ['finance.', 'blue'],
   ['health.', 'red'],
   ['emergency.police', 'indigo'],
   ['emergency.fire_station', 'orange'],
@@ -221,7 +222,7 @@ export const colorFor = (category: string, theme: Theme) => {
 
 // Text in the badge's colour reads poorly on the map, so labels take a deeper
 // shade by day and a lighter one by night.
-const LABEL_MIX = { light: ['#000000', 0.28], dark: ['#ffffff', 0.25] } as const;
+const LABEL_MIX = { light: ['#000000', 0.28], dark: ['#ffffff', 0.12] } as const;
 
 function mixHex(hex: string, withHex: string, amount: number) {
   const channels = (value: string) =>

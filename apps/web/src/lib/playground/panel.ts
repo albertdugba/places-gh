@@ -1,6 +1,7 @@
 // "Add a place" and "Report a problem" take over the sidebar and the request
 // bar the same way, and give both back when they close.
 import type { Playground, Request } from './types';
+import { syncSelectedResult } from './results';
 
 const PIN_SVG =
   '<svg viewBox="0 0 32 44" width="32" height="44" aria-hidden="true"><path d="M16 43S2 26.5 2 16a14 14 0 1 1 28 0c0 10.5-14 27-14 27z"/><circle cx="16" cy="16" r="5.5"/></svg>';
@@ -41,6 +42,7 @@ export function enterForm(playground: Playground, mode: FormMode, options: FormO
   one<HTMLElement>('.panel').dataset.mode = mode;
   one<HTMLElement>('[data-where]').hidden = true;
   playground.popup.remove();
+  syncSelectedResult(playground);
   playground.pin.remove();
 
   setHeading(playground, options.title, options.subtitle);

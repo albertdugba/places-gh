@@ -24,6 +24,7 @@ async function findOwnRecord(
       raw: placeSources.raw,
       name: places.name,
       category: places.category,
+      location: places.location,
       attributes: places.attributes,
       digitalAddress: places.digitalAddress,
       status: places.status,

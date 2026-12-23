@@ -1,6 +1,4 @@
-// Every place gets the real satellite view of its spot; places with a photo on
-// Wikimedia Commons (linked from OSM) get that photo instead. Google's photos
-// can't be shown outside Google Maps, so the popup links there instead.
+// Use a satellite view where available, or a linked Wikimedia Commons photo.
 import { MAPBOX_TOKEN } from '../map';
 import type { Place } from './types';
 
