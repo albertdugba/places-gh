@@ -1,29 +1,35 @@
-# PlacesGH
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-dark.svg">
+    <img src="docs/brand/logo-light.svg" alt="PlacesGH" height="48">
+  </picture>
+</h1>
 
 **An open dataset and API for places in Ghana.**
 
-It lists schools, churches, mosques, banks, ATMs, hospitals, clinics, pharmacies, police stations, courts, government offices, markets, hotels and more. Each place sits in one of the 16 regions, 261 districts and 9,000+ cities, towns, villages and neighbourhoods.
+It lists schools, churches, mosques, banks, ATMs, hospitals, clinics, pharmacies, police stations, courts, government offices, markets, hotels and more. Each place sits in its region, district and town or neighbourhood.
 
 PlacesGH is an independent open-source project, not affiliated with or endorsed by the Government of Ghana.
 
-<p align="center">
-  <img src="apps/web/public/og.png" alt="PlacesGH: a map of places across Ghana" width="720">
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.webp">
+  <img src="docs/images/hero-light.webp" alt="The PlacesGH website: every place in Ghana, one open API">
+</picture>
+
+<table>
+  <tr>
+    <td width="72%"><img src="docs/images/live-map.webp" alt="The live map: schools near Accra on satellite imagery, listed nearest first"></td>
+    <td width="28%"><img src="docs/images/phone.webp" alt="The live map on a phone, with a place card open above the list"></td>
+  </tr>
+  <tr>
+    <td align="center">Try the API on a live map</td>
+    <td align="center">It works on phones too</td>
+  </tr>
+</table>
 
 ## What's inside
 
-| Places | Count |
-| --- | ---: |
-| All places | 19,766 |
-| Schools (755 SHS, 98 universities) | 4,219 |
-| Churches · Mosques | 5,389 · 321 |
-| Health facilities (468 hospitals, 911 pharmacies) | 3,452 |
-| Banks · ATMs | 1,401 · 419 |
-| Public services (307 police stations, 68 courts) | 1,739 |
-| Tourism (832 hotels, 130 heritage sites) | 1,813 |
-| Towns and neighbourhoods | 9,088 |
-
-The counts come from `apps/web/src/data/stats.json`. Run `pnpm --filter @placesgh/web data` to refresh them.
+Live counts for every kind of place come from the API at `GET /v1/stats`, and the website shows them too.
 
 **Every record says where it came from.** Each place lists its sources and a confidence score. A place found in more than one source is merged into one record, not listed twice. `GET /v1/places/{id}` shows the full record.
 
@@ -63,7 +69,9 @@ Every list endpoint takes the same filters:
 | `/v1/regions`, `/v1/districts`, `/v1/localities` | `region`, `type` |
 | `/v1/where?lat=&lng=` | Returns the region, district and town at a point |
 
-Pages use cursors. Responses are cached in Redis with an in-memory fallback. Each client gets 60 requests a minute by default; change this with `RATE_LIMIT_PER_MINUTE`. While the API is running, the full OpenAPI reference is at `/docs`.
+Pages use cursors. Responses are cached in Redis with an in-memory fallback. Each client has a per-minute request limit, set with `RATE_LIMIT_PER_MINUTE`. While the API is running, the full OpenAPI reference is at `/docs`.
+
+<img src="docs/images/api-docs.webp" alt="The API reference at /docs, with example requests">
 
 ```bash
 curl "localhost:3000/v1/atms?near=5.6216,-0.1735&bank=ecobank"       # closest Ecobank ATMs
@@ -87,23 +95,84 @@ const hospitals = await gh.hospitals({ near: '6.6885,-1.6244', ownership: 'missi
 const here = await gh.where(5.6037, -0.187);
 ```
 
-## Run it with Docker
+## Getting started
 
-All you need is Docker:
+There are two ways to run PlacesGH:
+
+- **Just use the API:** you only need Docker. Pick this to try the API or host your own copy.
+- **Work on the code:** you need Docker, Node.js and pnpm. Pick this to change the API, the website or the data imports.
+
+### 1. Install what you need
+
+| Tool | Version | Needed for | Check it | Get it |
+| --- | --- | --- | --- | --- |
+| Docker | Any recent | Both ways | `docker --version` | [Docker Desktop](https://www.docker.com/products/docker-desktop/) (Mac, Windows, Linux) |
+| Git | Any | Both ways | `git --version` | [git-scm.com](https://git-scm.com/downloads) |
+| Node.js | 22 or newer | Working on the code | `node --version` | [nodejs.org](https://nodejs.org/) (LTS), or `nvm install` in this folder |
+| pnpm | 10 | Working on the code | `pnpm --version` | Run `corepack enable`; it comes with Node.js |
+
+Open Docker Desktop once after installing it, and keep it running: the commands below need it.
+
+### 2a. Just use the API (Docker only)
 
 ```bash
-git clone https://github.com/albertdugba/places-gh.git && cd places-gh
+git clone https://github.com/albertdugba/placesgh.git
+cd placesgh
 docker compose up
 ```
 
-This starts Postgres, Redis and the API on http://localhost:3000 (docs at `/docs`). The app image comes ready-made from `ghcr.io/albertdugba/places-gh`, so nothing is built on your machine. If the image can't be pulled, Compose builds it from the code instead.
+The first run loads the data into the database. That's quick when a [data snapshot](https://github.com/albertdugba/placesgh/releases) has been published, and slower when it has to import everything from the open sources. Later runs start straight away.
 
-On the first run, a one-off `data` container fills the database:
+When the log says `PlacesGH API on http://localhost:3000`, open:
 
-- It downloads the latest data snapshot from the [GitHub releases](https://github.com/albertdugba/places-gh/releases), which takes a few seconds.
-- If no snapshot is available, it imports every open source from scratch instead, which takes about 10 minutes.
+- http://localhost:3000/docs for the API reference, where you can try every endpoint
+- http://localhost:3000/v1/schools?near=5.6037,-0.187 for an example request
 
-After that the data lives in a Docker volume, and later runs skip loading. `docker compose down -v` deletes the volume, so the next start loads the data again.
+Press `Ctrl+C` to stop it. Run `docker compose up` again to start it; your data is kept. To delete the data and load it again from scratch, run `docker compose down -v`.
+
+### 2b. Work on the code
+
+```bash
+git clone https://github.com/albertdugba/placesgh.git
+cd placesgh
+pnpm install          # installs everything the project needs
+cp .env.example .env  # your local settings; the defaults work as they are
+pnpm services:up      # starts the database and Redis in Docker
+pnpm db:migrate       # creates the tables
+pnpm db:seed          # adds the regions
+pnpm ingest all       # imports boundaries, towns and every place (takes a while)
+pnpm dev              # starts the API and the website
+```
+
+Then open:
+
+- http://localhost:3000/docs for the API, which restarts by itself when you save a file
+- http://localhost:4321 for the website
+
+You only need the import steps once. After that, `pnpm services:up` and `pnpm dev` are all it takes. `pnpm services:down` stops the database and Redis.
+
+**The website's map:** it works without any setup, using free OpenFreeMap tiles. For the satellite view, put a free public [Mapbox token](https://account.mapbox.com/access-tokens/) in `apps/web/.env`:
+
+```bash
+PUBLIC_MAPBOX_TOKEN=pk.your-token
+```
+
+**Before you open a pull request,** run `pnpm typecheck` and `pnpm test`.
+
+### If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| `Cannot connect to the Docker daemon` | Docker Desktop isn't running. Open it and wait until it says it's running. |
+| `port is already allocated` or `address already in use` | Something else uses that port. Pick another, for example `API_PORT=3001 docker compose up`. For the database and Redis, set `POSTGRES_PORT` or `REDIS_PORT` the same way. |
+| `pnpm: command not found` | Run `corepack enable`, then open a new terminal. |
+| `Unsupported engine` or odd errors during `pnpm install` | Your Node.js is too old. Check with `node --version`; you need 22 or newer. |
+| The API says it can't reach the database | Run `pnpm services:up` first, and check that `.env` exists (`cp .env.example .env`). |
+| The data looks wrong or half-imported | Start clean: `docker compose down -v`, then follow the steps again. |
+
+### Docker settings
+
+These go before the command, as in `API_PORT=3001 docker compose up`, or in `.env`.
 
 | Variable | What it does |
 | --- | --- |
@@ -117,22 +186,6 @@ After that the data lives in a Docker volume, and later runs skip loading. `dock
 
 **Publishing a new snapshot:** run `pnpm db:snapshot`, then attach `snapshots/placesgh-data.sql.gz` to a new GitHub release. The snapshot holds places, towns, areas and their sources. It leaves out place suggestions and reports, which people send in.
 
-## Run it for development
-
-You need Node 22+, pnpm 10+ and Docker. `pnpm services:up` starts only Postgres and Redis, so the API and site run from your code.
-
-```bash
-pnpm install
-cp .env.example .env
-pnpm services:up      # PostGIS + Redis
-pnpm db:migrate
-pnpm db:seed          # the 16 regions
-pnpm ingest all       # boundaries, towns, then every source (~10 min)
-pnpm dev              # API on :3000 (docs at /docs), site on :4321
-```
-
-The site's map needs a public Mapbox token: set `PUBLIC_MAPBOX_TOKEN` in `apps/web/.env`.
-
 ### Working with the data
 
 ```bash
@@ -141,6 +194,8 @@ pnpm ingest osm-health                              # run one source
 pnpm --filter @placesgh/ingest dry-run osm-public   # see what an import would change
 pnpm --filter @placesgh/ingest merge-duplicates     # find places mapped twice
 pnpm --filter @placesgh/ingest verify:pharmacies    # check pharmacies against the register
+pnpm --filter @placesgh/ingest reports              # review problems people report
+pnpm --filter @placesgh/ingest suggestions          # review places people add
 ```
 
 An import never overwrites blindly:
@@ -148,6 +203,8 @@ An import never overwrites blindly:
 1. A record is first matched by its source ID.
 2. If that fails, it is matched by name and distance.
 3. A record that is close to an existing place but not a sure match is held back for review instead of being added.
+
+Fields a reviewed correction changed are locked: imports leave them alone.
 
 ## Repo layout
 
@@ -167,9 +224,12 @@ Run `pnpm test`, `pnpm typecheck` and `pnpm lint` before opening a pull request.
 
 Pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). The easiest ways to help:
 
-- Add a category.
-- Add an openly licensed data source.
+- Report a wrong place: **Report a problem** on the map, `POST /v1/places/{id}/reports`, or the "A place is wrong" issue template.
+- Add a missing place: **Add** on the map, or `POST /v1/suggestions`.
 - Fix a place in OpenStreetMap; the fix reaches PlacesGH on the next import.
+- Add a category, or an openly licensed data source.
+
+Every report and suggestion opens a labelled GitHub issue, and a maintainer decides by commenting `/accept` or `/reject <reason>` (or locally with `pnpm reports`, `pnpm suggestions`). An accepted fix locks the fields it changed, so imports never undo it.
 
 ## License
 

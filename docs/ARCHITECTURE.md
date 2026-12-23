@@ -59,7 +59,7 @@ contributor where a change belongs.
   generated from it.
 - **Stable IDs**: `gh_pl_xxxxxxxxxxxx`. IDs never change, even if a place's
   source data changes.
-- **Cursor pagination**: `?limit=` (max 100) + `next_cursor`. No offset paging.
+- **Cursor pagination**: `?limit=` (capped; see the API reference) + `next_cursor`. No offset paging.
 - **Trust in every response**: `confidence`, `verification`, `last_verified_at`,
   and `sources` (on the detail endpoint).
 - **Errors**: `{ "error": { "code": "not_found", "message": "…" } }` with correct
@@ -75,9 +75,9 @@ contributor where a change belongs.
 | GET    | `/v1/places`                                                                                                                                                                                  | Every category; `category`, `q`, `near` + `radius`, area filters, `updated_since`; cursor              |
 | GET    | `/v1/places/{id}`                                                                                                                                                                             | One place with its sources                                                                             |
 | GET    | `/v1/categories`                                                                                                                                                                              | Category tree                                                                                          |
-| GET    | `/v1/regions`                                                                                                                                                                                 | The 16 regions with district counts                                                                    |
+| GET    | `/v1/regions`                                                                                                                                                                                 | The regions, each with its number of districts                                                                    |
 | GET    | `/v1/regions/{id}/districts`                                                                                                                                                                  | Districts in a region, optional `type` (metropolitan, municipal, district)                             |
-| GET    | `/v1/districts`, `/v1/districts/{id}`                                                                                                                                                         | All 261 MMDAs; `include=boundary` adds GeoJSON                                                         |
+| GET    | `/v1/districts`, `/v1/districts/{id}`                                                                                                                                                         | Every MMDA; `include=boundary` adds GeoJSON                                                         |
 | GET    | `/v1/localities`, `/v1/localities/{id}`                                                                                                                                                       | Cities, towns, villages, neighbourhoods; `q=` search                                                   |
 | GET    | `/v1/where`                                                                                                                                                                                   | Reverse geocoding: region, district, town, neighbourhood for a point                                   |
 | GET    | `/health`                                                                                                                                                                                     | Liveness and DB check                                                                                  |
@@ -89,21 +89,33 @@ with `defineCollection()`, so adding `/v1/hospitals` is a few lines.
 
 Regions and districts accept an id or a slug (`GH-AA` or `greater-accra`).
 
-Planned: `/v1/places/{id}/reports` (user corrections), `/v1/changes` (change
-feed), `/v1/stats/coverage`, `/v1/exports`.
+People send corrections with `POST /v1/places/{id}/reports` and missing places
+with `POST /v1/suggestions`; both wait for a maintainer.
+
+Planned: `/v1/changes` (change feed), `/v1/stats/coverage`, `/v1/exports`.
 
 ## Data model
 
 ```
-admin_areas     region (16) → district / MMDA (261, with assembly type) → sub-district
+admin_areas     region → district / MMDA (with assembly type) → sub-district
                 boundary polygons; retired with valid_to, never deleted
 localities      city / town / village / hamlet, and suburb / neighbourhood (parent = town)
 places          one row per real-world place; location is geography(Point, 4326);
-                region, district, locality and neighbourhood computed from location
-place_sources   where each place came from: (source, source_id) is unique
-place_reports   corrections from users and apps, waiting for review
+                region, district, locality and neighbourhood computed from location;
+                locked_fields: what a reviewed correction set, which imports leave alone
+place_sources   where each place came from: (source, source_id) is unique;
+                an accepted correction adds a 'correction' row
+place_reports   corrections from users and apps, with the proposed fix (never published);
+                github_issue: the issue it was posted to for review
+place_suggestions  missing places from users and apps (never published); github_issue too
 ingest_runs     one row per import run, with added/updated/unchanged counts
 ```
+
+Reviewing them (`packages/db/src/review`) is shared by the API and the
+`pnpm reports` / `pnpm suggestions` commands. In production the API posts each
+one as a GitHub issue (`apps/api/src/modules/review`) and applies a
+maintainer's `/accept` or `/reject` comment, which GitHub sends to
+`POST /webhooks/github` signed with the webhook secret.
 
 Indexes: GiST on `places.location` (nearby), GIN trigram on `places.name`
 (search), B-tree on `(category, region_id)` and `updated_at`.
@@ -115,9 +127,10 @@ Every place's area is computed from its coordinates
 
 1. **District**: the district polygon containing the point. Region = the
    district's parent.
-2. **Locality**: the nearest settlement within its radius: city 15 km, town
-   5 km, village 2 km, hamlet 1 km.
-3. **Neighbourhood**: the nearest suburb or neighbourhood within 1.5 km.
+2. **Locality**: the nearest settlement within its radius, which is wider for
+   a city than for a village (`LOCALITY_RADIUS_M` in `packages/db/src/areas.ts`).
+3. **Neighbourhood**: the nearest suburb or neighbourhood close by
+   (`NEIGHBOURHOOD_RADIUS_M`).
 
 The radius rules live in `packages/db/src/areas.ts` and are shared with
 `/v1/where`, so the importer and the API always agree. Sub-district councils
@@ -138,10 +151,10 @@ fetch ─▶ normalise ─▶ validate ─▶ match ─▶ upsert places + place
 1. By `(source, source_id)`: re-running an import updates its own records.
 2. For a record the source hasn't sent before, against places _from other
    sources_: same kind of place (an ATM never merges into its bank branch, a
-   hospital never into its pharmacy), close enough (40 m for ATMs, up to 300 m
+   hospital never into its pharmacy), close enough (a short distance for ATMs, wider
    for campuses), and names that agree (one name's distinctive words all in
-   the other's, or trigram similarity ≥ 0.7). Generic names ("ATM") only match
-   within 25 m.
+   the other's, or similar spelling). Generic names ("ATM") only match when
+   very close. The exact distances live in `match.ts`.
 3. Otherwise a new place.
 
 A match links the source to the place, keeps the other name in `alt_names`,
@@ -159,11 +172,11 @@ jobs).
 
 ## Scaling plan
 
-| Stage   | Traffic       | Setup                                                            |
-| ------- | ------------- | ---------------------------------------------------------------- |
-| Launch  | < ~1M req/day | 1 API container, Postgres, Cloudflare                            |
-| Growing | millions/day  | 2–3 API containers, Redis rate limits, PgBouncer, 1 read replica |
-| Large   | 50k+ req/s    | Autoscaled API, several replicas, aggressive edge caching        |
+| Stage   | Setup                                                         |
+| ------- | ------------------------------------------------------------- |
+| Launch  | One API container, Postgres, Cloudflare                       |
+| Growing | A few API containers, Redis rate limits, PgBouncer, a replica |
+| Large   | Autoscaled API, several replicas, aggressive edge caching     |
 
 Bulk downloads (CSV, GeoJSON, GeoParquet) and map tiles (PMTiles) are static
 files on object storage and never touch the API.
