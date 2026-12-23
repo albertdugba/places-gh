@@ -11,11 +11,6 @@ It lists schools, churches, mosques, banks, ATMs, hospitals, clinics, pharmacies
 
 PlacesGH is an independent open-source project, not affiliated with or endorsed by the Government of Ghana.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.webp">
-  <img src="docs/images/hero-light.webp" alt="The PlacesGH website: every place in Ghana, one open API">
-</picture>
-
 <table>
   <tr>
     <td width="72%"><img src="docs/images/live-map.webp" alt="The live map: schools near Accra on satellite imagery, listed nearest first"></td>
