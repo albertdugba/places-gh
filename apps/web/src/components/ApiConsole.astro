@@ -2,7 +2,7 @@
 // The API section: a console that replays real requests (src/data/examples.json,
 // from scripts/fetch-examples.ts). Pick a kind of place, read the response, and
 // hover a field or a note to see what it means and where it came from.
-import { API_HOST, DOCS_URL, GITHUB_URL } from '../config';
+import { API_HOST, DOCS_URL, GITHUB_URL, SDK_URL } from '../config';
 import examples from '../data/examples.json';
 import { formatDistance } from '../lib/format';
 
@@ -206,7 +206,7 @@ const panels = examples.map(toPanel);
       </div>
       <div class="actions">
         <a class="btn primary" href={DOCS_URL}>API reference</a>
-        <a class="btn" href={`${GITHUB_URL}/tree/main/packages/sdk`}>TypeScript SDK</a>
+        <a class="btn" href={SDK_URL} target="_blank" rel="noopener">TypeScript SDK</a>
       </div>
     </div>
 

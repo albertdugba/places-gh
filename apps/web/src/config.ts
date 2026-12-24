@@ -8,4 +8,6 @@ export const DOCS_URL = import.meta.env.PUBLIC_DOCS_URL ?? 'https://docs.placesg
 
 export const GITHUB_URL = 'https://github.com/albertdugba/placesgh';
 
+export const SDK_URL = 'https://www.npmjs.com/package/@placesgh/sdk';
+
 export const SITE_NAME = 'PlacesGH';
