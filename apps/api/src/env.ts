@@ -20,6 +20,13 @@ const schema = z.object({
   GITHUB_TOKEN: z.string().min(1).optional(),
   GITHUB_WEBHOOK_SECRET: z.string().min(16).optional(),
   GITHUB_API_URL: z.url().default('https://api.github.com'),
+  // Auth (better-auth). The OAuth App is a separate credential from GITHUB_TOKEN;
+  // GitHub sign-in is off until both client id and secret are set.
+  BETTER_AUTH_SECRET: z.string().min(1).optional(),
+  BETTER_AUTH_URL: z.url().optional(),
+  GITHUB_CLIENT_ID: z.string().min(1).optional(),
+  GITHUB_CLIENT_SECRET: z.string().min(1).optional(),
+  WEB_ORIGIN: z.url().optional(),
 });
 
 const parsed = schema.safeParse(process.env);
@@ -33,3 +40,6 @@ export const env = parsed.data;
 
 // Base URL for docs examples and the OpenAPI servers list.
 export const PUBLIC_API_URL = env.PUBLIC_API_URL ?? `http://localhost:${env.PORT}`;
+
+// better-auth's base URL: its own var if set, otherwise the public API URL.
+export const BETTER_AUTH_URL = env.BETTER_AUTH_URL ?? PUBLIC_API_URL;

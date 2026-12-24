@@ -7,6 +7,7 @@ import { logger } from 'hono/logger';
 import { requestId } from 'hono/request-id';
 import { secureHeaders } from 'hono/secure-headers';
 import { PUBLIC_API_URL } from './env';
+import { auth } from './lib/auth';
 import { API_DESCRIPTION, API_TAG_GROUPS, API_TAGS } from './lib/docs';
 import { docsPage } from './lib/docs-route';
 import { errorBody } from './lib/errors';
@@ -50,6 +51,9 @@ function useMiddleware(app: Router) {
 }
 
 function useRoutes(app: Router) {
+  // better-auth owns everything under /v1/auth (GitHub OAuth, sessions, API keys).
+  app.on(['GET', 'POST'], '/v1/auth/*', (c) => auth.handler(c.req.raw));
+
   app.route('/health', healthRoutes);
   app.route('/webhooks', webhookRoutes);
   app.route('/v1', collectionsRoutes);
