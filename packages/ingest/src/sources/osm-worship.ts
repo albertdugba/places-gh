@@ -4,7 +4,7 @@ import { type OsmPlace, type Tags, toOsmRecords } from './osm-records';
 import { overpassGhana, pickTags } from './overpass';
 import { lookup } from './rules';
 
-const KEPT_TAGS = ['religion', 'operator', 'service_times', 'website'] as const;
+const KEPT_TAGS = ['religion', 'operator', 'service_times'] as const;
 const VAGUE_DENOMINATIONS = new Set(['muslim', 'islam', 'christian', 'other']);
 const QUERY = `nwr["amenity"="place_of_worship"](area.gh);`;
 

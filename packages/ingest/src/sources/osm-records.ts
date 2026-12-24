@@ -11,6 +11,34 @@ export type OsmPlace = {
 
 export type DescribePlace = (tags: Tags) => OsmPlace | null;
 
+// OSM joins multiple values with ";" (e.g. two phone numbers in one tag).
+function splitValues(value: string | undefined): string[] | undefined {
+  const parts = value
+    ?.split(';')
+    .map((part) => part.trim())
+    .filter(Boolean);
+
+  return parts?.length ? parts : undefined;
+}
+
+// Contact and accessibility details any OSM place can carry, under either the
+// plain key or a `contact:` prefix. Phone and email can be lists, so they're
+// arrays; website stays a single URL.
+export function commonAttributes(tags: Tags): Record<string, unknown> {
+  const common: Record<string, unknown> = {};
+  const phone = splitValues(tags.phone ?? tags['contact:phone']);
+  const email = splitValues(tags.email ?? tags['contact:email']);
+  const website = splitValues(tags.website ?? tags['contact:website']);
+
+  if (phone) common.phone = phone;
+  if (email) common.email = email;
+  if (website) common.website = website[0];
+  if (tags.opening_hours) common.opening_hours = tags.opening_hours;
+  if (tags.wheelchair) common.wheelchair = tags.wheelchair;
+
+  return common;
+}
+
 function toRecord(element: OverpassElement, describe: DescribePlace): SourceRecord | null {
   const tags = element.tags ?? {};
   const location = coords(element);
@@ -24,7 +52,7 @@ function toRecord(element: OverpassElement, describe: DescribePlace): SourceReco
     name: place.name,
     category: place.category,
     location,
-    attributes: place.attributes,
+    attributes: { ...place.attributes, ...commonAttributes(tags) },
     digitalAddress: ghanaPostGps(tags),
     url: osmUrl(element),
     raw: tags,

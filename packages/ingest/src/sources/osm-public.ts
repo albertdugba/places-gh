@@ -9,7 +9,7 @@ import { overpassGhana, pickTags } from './overpass';
 const OWNED_ELSEWHERE =
   /^(school|college|university|kindergarten|childcare|hospital|clinic|doctors|pharmacy|dentist|bank|atm|bureau_de_change|place_of_worship)$/;
 
-const KEPT_TAGS = ['operator', 'phone', 'opening_hours', 'website'] as const;
+const KEPT_TAGS = ['operator'] as const;
 
 const QUERY = `
       nwr["amenity"~"^(police|fire_station|courthouse|townhall|post_office|prison)$"](area.gh);

@@ -9,10 +9,7 @@ const KEPT_TAGS = [
   'brand',
   'emergency',
   'beds',
-  'opening_hours',
   'healthcare:speciality',
-  'phone',
-  'website',
 ] as const;
 
 const QUERY = `

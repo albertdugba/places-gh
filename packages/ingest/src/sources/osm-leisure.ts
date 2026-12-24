@@ -8,9 +8,6 @@ const KEPT_TAGS = [
   'rooms',
   'operator',
   'brand',
-  'phone',
-  'website',
-  'opening_hours',
   'heritage',
   'wikidata',
 ] as const;

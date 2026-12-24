@@ -3,7 +3,7 @@ import { classifyEducation } from './classify-education';
 import { type OsmPlace, type Tags, toOsmRecords } from './osm-records';
 import { overpassGhana, pickTags } from './overpass';
 
-const KEPT_TAGS = ['operator', 'operator:type', 'isced:level', 'religion', 'website', 'grades'] as const;
+const KEPT_TAGS = ['operator', 'operator:type', 'isced:level', 'religion', 'grades'] as const;
 
 const QUERY = `
       nwr["amenity"~"^(childcare|kindergarten|school|college|university)$"](area.gh);
