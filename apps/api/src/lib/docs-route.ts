@@ -6,6 +6,7 @@ export const docsPage = () =>
     url: '/openapi.json',
     pageTitle: 'PlacesGH API',
     hideModels: true,
+    hideOpenInAiLinks: true,
     showDeveloperTools: 'never',
     defaultHttpClient: { targetKey: 'shell', clientKey: 'curl' },
     theme: 'none',

@@ -38,8 +38,31 @@ export function closePlace(playground: Playground) {
   motion.set(popup, { timer });
 }
 
+type Institution = {
+  slug: string;
+  name: string;
+  type: string;
+  logo: string;
+  ussd?: string;
+  swift?: string;
+};
+
+function institutionOf(place: Place): Institution | null {
+  const inst = (place.attributes as Record<string, unknown> | undefined)?.institution;
+  return inst && typeof inst === 'object' && 'logo' in inst ? (inst as Institution) : null;
+}
+
 const textHtml = (place: Place) =>
   `<div class="bubble-head"><span class="bubble-category" style="background:${colorFor(place.category, 'dark')}" aria-hidden="true">${svgOf(iconFor(place.category))}</span><div class="txt"><strong>${escapeHtml(place.display_name ?? place.name)}</strong><span>${escapeHtml(detailLine(place))}</span><em>${escapeHtml(areaLine(place.area))}</em></div></div>`;
+
+const codesHtml = (place: Place) => {
+  const inst = institutionOf(place);
+  if (!inst || (!inst.ussd && !inst.swift)) return '';
+  const bits: string[] = [];
+  if (inst.ussd) bits.push(`USSD <b>${escapeHtml(inst.ussd)}</b>`);
+  if (inst.swift) bits.push(`SWIFT <b>${escapeHtml(inst.swift)}</b>`);
+  return `<div class="bubble-codes">${bits.join('<span class="dot">·</span>')}</div>`;
+};
 
 function imageHtml(place: Place) {
   const satellite = satelliteImage(place.location);
@@ -113,7 +136,7 @@ export function showPlace(playground: Playground, place: Place, animate = true) 
   playground.sheet?.show('peek');
   playground.popup
     .setLngLat([lng, lat])
-    .setHTML('<button type="button" class="bubble-close" data-bubble-close aria-label="Close place details">×</button>' + imageHtml(place) + textHtml(place) + moreHtml())
+    .setHTML('<button type="button" class="bubble-close" data-bubble-close aria-label="Close place details">×</button>' + imageHtml(place) + textHtml(place) + codesHtml(place) + moreHtml())
     .addTo(playground.map);
   const card = playground.popup.getElement();
   if (card) {
@@ -141,9 +164,9 @@ export function showPlace(playground: Playground, place: Place, animate = true) 
 
   const figure = card?.querySelector<HTMLElement>('[data-bubble-image]');
   if (card && figure) {
-    const satellite = figure.querySelector('img');
-    satellite?.addEventListener('error', () => {
-      if (satellite.isConnected) figure.hidden = true;
+    const img = figure.querySelector('img');
+    img?.addEventListener('error', () => {
+      if (img.isConnected) figure.hidden = true;
     });
     void showPhoto(playground, place, card, figure);
   }
