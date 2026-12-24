@@ -3,14 +3,7 @@ import { classifyShopping, classifyTelecom, classifyTourism, networkOf } from '.
 import { type OsmPlace, type Tags, toOsmRecords } from './osm-records';
 import { overpassGhana, pickTags } from './overpass';
 
-const KEPT_TAGS = [
-  'stars',
-  'rooms',
-  'operator',
-  'brand',
-  'heritage',
-  'wikidata',
-] as const;
+const KEPT_TAGS = ['stars', 'rooms', 'operator', 'brand', 'heritage', 'wikidata'] as const;
 
 // Another importer owns these: a school with a museum, a hospital's pharmacy.
 const OWNED_ELSEWHERE =
@@ -53,8 +46,7 @@ function describeLeisure(tags: Tags): OsmPlace | null {
 export default defineSource({
   id: 'osm',
   name: 'osm-leisure',
-  description:
-    'Hotels and tourist sites, network service centres, markets and malls in Ghana from OpenStreetMap',
+  description: 'Hotels and tourist sites, network service centres, markets and malls in Ghana from OpenStreetMap',
   license: 'ODbL-1.0',
   baseConfidence: 0.55,
   fetch: async () => toOsmRecords(await overpassGhana(QUERY), describeLeisure),

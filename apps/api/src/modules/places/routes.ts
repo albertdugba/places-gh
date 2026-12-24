@@ -1,13 +1,7 @@
 import { createRoute } from '@hono/zod-openapi';
 import { errorResponses, json } from '../../lib/responses';
 import { createRouter } from '../../lib/router';
-import {
-  ListPlacesQuery,
-  PlaceDetailQuery,
-  PlaceDetailSchema,
-  PlaceIdParam,
-  PlaceListSchema,
-} from './schemas';
+import { ListPlacesQuery, PlaceDetailQuery, PlaceDetailSchema, PlaceIdParam, PlaceListSchema } from './schemas';
 import * as service from './service';
 
 const TAGS = ['Search every place'];

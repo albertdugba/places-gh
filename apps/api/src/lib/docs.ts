@@ -108,14 +108,12 @@ export const API_TAGS = [
   },
   {
     name: 'Government',
-    description:
-      'District assemblies, ministries, state agencies (GRA, DVLA, NIA, Passport Office…), post offices, prisons.',
+    description: 'District assemblies, ministries, state agencies (GRA, DVLA, NIA, Passport Office…), post offices, prisons.',
   },
   { name: 'Justice', description: 'Supreme Court, Court of Appeal, High, Circuit and District courts.' },
   {
     name: 'Tourism',
-    description:
-      'Hotels, guest houses, resorts, castles and forts, museums, national parks, waterfalls and beaches.',
+    description: 'Hotels, guest houses, resorts, castles and forts, museums, national parks, waterfalls and beaches.',
   },
   { name: 'Telecom', description: 'MTN, Telecel, AT and Glo service centres.' },
   { name: 'Markets and shopping', description: 'Markets, shopping malls and supermarkets.' },

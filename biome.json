@@ -1,12 +1,20 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "files": {
-    "includes": ["**", "!**/migrations", "!**/generated", "!**/dist", "!**/.astro", "!packages/sdk/src/openapi.ts"]
+    "includes": [
+      "**",
+      "!**/migrations",
+      "!**/generated",
+      "!**/dist",
+      "!**/.astro",
+      "!apps/web/src/data",
+      "!packages/sdk/src/openapi.ts"
+    ]
   },
   "formatter": {
     "indentStyle": "space",
     "indentWidth": 2,
-    "lineWidth": 110
+    "lineWidth": 135
   },
   "javascript": {
     "formatter": {

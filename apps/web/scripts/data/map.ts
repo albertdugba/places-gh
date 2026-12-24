@@ -20,12 +20,7 @@ function regionOutlines(projection: Projection) {
 }
 
 // Counts rows per grid cell, so the map draws one dot per cell instead of one per place.
-function binIntoCells(
-  { minLng, maxLat }: Projection,
-  table: 'places' | 'localities',
-  cell: number,
-  where: SQL,
-) {
+function binIntoCells({ minLng, maxLat }: Projection, table: 'places' | 'localities', cell: number, where: SQL) {
   return db.execute<Cell>(sql`
     SELECT round(((floor(ST_X(location::geometry) / ${cell}) + 0.5) * ${cell} - ${minLng}) * ${SCALE})::int AS x,
            round((${maxLat} - (floor(ST_Y(location::geometry) / ${cell}) + 0.5) * ${cell}) * ${SCALE})::int AS y,

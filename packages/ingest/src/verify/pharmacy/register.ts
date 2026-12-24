@@ -32,13 +32,7 @@ async function waitForTurn() {
 }
 
 // Keeping only these fields drops the superintendent pharmacist's name before it is ever stored.
-const withoutPersonalData = ({
-  name,
-  license_number,
-  location,
-  business_type,
-  in_good_standing,
-}: Licence) => ({
+const withoutPersonalData = ({ name, license_number, location, business_type, in_good_standing }: Licence) => ({
   name,
   license_number,
   location,

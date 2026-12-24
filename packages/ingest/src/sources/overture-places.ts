@@ -39,9 +39,7 @@ async function queryOverture(): Promise<OvertureRow[]> {
   const duckdb = await DuckDBInstance.create(':memory:');
   const connection = await duckdb.connect();
 
-  await connection.run(
-    `INSTALL httpfs; LOAD httpfs; INSTALL spatial; LOAD spatial; SET s3_region='us-west-2';`,
-  );
+  await connection.run(`INSTALL httpfs; LOAD httpfs; INSTALL spatial; LOAD spatial; SET s3_region='us-west-2';`);
   const reader = await connection.runAndReadAll(OVERTURE_QUERY);
 
   return reader.getRowObjectsJS();

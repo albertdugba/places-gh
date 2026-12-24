@@ -78,8 +78,7 @@ function nearestPlaces(query: HeroQuery) {
     LIMIT ${sql.raw(String(MAX_POINTS))}`);
 }
 
-const withNear = (query: HeroQuery) =>
-  `${query.path}${query.path.includes('?') ? '&' : '?'}near=${query.lat},${query.lng}`;
+const withNear = (query: HeroQuery) => `${query.path}${query.path.includes('?') ? '&' : '?'}near=${query.lat},${query.lng}`;
 
 async function replayQuery(projection: Projection, query: HeroQuery) {
   const rows = await nearestPlaces(query);
@@ -94,5 +93,4 @@ async function replayQuery(projection: Projection, query: HeroQuery) {
   };
 }
 
-export const buildQueries = (projection: Projection) =>
-  Promise.all(HERO_QUERIES.map((query) => replayQuery(projection, query)));
+export const buildQueries = (projection: Projection) => Promise.all(HERO_QUERIES.map((query) => replayQuery(projection, query)));

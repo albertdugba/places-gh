@@ -76,19 +76,14 @@ describe('resolveImage', () => {
   });
 
   test('skips a Commons file that has no licence metadata', async () => {
-    const { fetchJson } = stub([
-      { match: COMMONS_API, reply: { query: { pages: { '1': { imageinfo: [{ extmetadata: {} }] } } } } },
-    ]);
+    const { fetchJson } = stub([{ match: COMMONS_API, reply: { query: { pages: { '1': { imageinfo: [{ extmetadata: {} }] } } } } }]);
     const image = await resolveImage({ ...base, wikimediaCommons: 'Mystery.jpg' }, { fetchJson });
     assert.equal(image, null);
   });
 
   test('ignores a wikimedia_commons Category value (not a file)', async () => {
     const { fetchJson, calls } = stub([{ match: MAPILLARY_API, reply: { data: [] } }]);
-    const image = await resolveImage(
-      { ...base, wikimediaCommons: 'Category:Churches in Accra' },
-      { fetchJson },
-    );
+    const image = await resolveImage({ ...base, wikimediaCommons: 'Category:Churches in Accra' }, { fetchJson });
     assert.equal(image, null);
     assert.equal(
       calls.some((c) => c.includes(COMMONS_API)),
@@ -102,10 +97,7 @@ describe('resolveImage', () => {
     assert.equal(ok?.source, 'osm');
     assert.equal(ok?.license, null);
 
-    const blocked = await resolveImage(
-      { ...base, imageTag: 'https://maps.google.com/streetview?x=1' },
-      { fetchJson },
-    );
+    const blocked = await resolveImage({ ...base, imageTag: 'https://maps.google.com/streetview?x=1' }, { fetchJson });
     assert.equal(blocked, null);
   });
 

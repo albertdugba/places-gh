@@ -42,13 +42,7 @@ function loadPharmacies(db: Db, limit?: number) {
     ${limit ? sql`LIMIT ${limit}` : sql``}`);
 }
 
-function logProgress(
-  position: string,
-  pharmacy: OurPharmacy,
-  outcome: Outcome,
-  tally: Record<string, number>,
-  index: number,
-) {
+function logProgress(position: string, pharmacy: OurPharmacy, outcome: Outcome, tally: Record<string, number>, index: number) {
   if (outcome.kind === 'matched') {
     const licence = outcome.licences[0]!;
     console.log(
@@ -86,9 +80,7 @@ async function main() {
   writeReport(report);
 
   console.log('\nDone.', JSON.stringify(tally));
-  console.log(
-    write ? 'Licences stored for every match.' : 'Dry run: nothing written. Add --write to store matches.',
-  );
+  console.log(write ? 'Licences stored for every match.' : 'Dry run: nothing written. Add --write to store matches.');
   console.log(`Full report: ${REPORT_FILE}`);
 
   await close();

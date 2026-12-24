@@ -10,5 +10,4 @@ export function formatDistance(metres: number | null) {
 }
 
 // Drops empty parts and repeats: ["Osu", "Accra", "Accra"] → ["Osu", "Accra"].
-export const distinctParts = (parts: (string | null | undefined)[]) =>
-  [...new Set(parts.filter(Boolean))] as string[];
+export const distinctParts = (parts: (string | null | undefined)[]) => [...new Set(parts.filter(Boolean))] as string[];

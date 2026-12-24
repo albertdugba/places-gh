@@ -96,9 +96,7 @@ async function tryServer(url: string, query: string): Promise<Attempt> {
   if (response.ok) return readSuccessfulReply(host, response);
 
   if (!RETRYABLE_STATUSES.has(response.status)) {
-    throw new Error(
-      `Overpass (${host}) returned ${response.status}: ${(await response.text()).slice(0, 500)}`,
-    );
+    throw new Error(`Overpass (${host}) returned ${response.status}: ${(await response.text()).slice(0, 500)}`);
   }
 
   return { retry: `${host} busy (${response.status})` };
@@ -112,10 +110,7 @@ async function waitBeforeNextRound(round: number) {
 }
 
 // Runs Overpass statements that use the `.gh` area, trying each public server in turn.
-export async function overpassGhana(
-  selectors: string,
-  output = 'out center tags;',
-): Promise<OverpassElement[]> {
+export async function overpassGhana(selectors: string, output = 'out center tags;'): Promise<OverpassElement[]> {
   const query = buildQuery(selectors, output);
 
   for (let round = 1; round <= ROUNDS; round++) {
@@ -140,8 +135,7 @@ export const coords = (element: OverpassElement) => {
   return lat === undefined || lng === undefined ? null : { lat, lng };
 };
 
-export const osmUrl = (element: OverpassElement) =>
-  `https://www.openstreetmap.org/${element.type}/${element.id}`;
+export const osmUrl = (element: OverpassElement) => `https://www.openstreetmap.org/${element.type}/${element.id}`;
 
 // Kept for every place, as pointers to a photo of it.
 const PHOTO_TAGS = ['wikidata', 'wikimedia_commons'] as const;

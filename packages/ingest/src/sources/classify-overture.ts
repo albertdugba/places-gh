@@ -87,11 +87,9 @@ const NOT_WORSHIP =
   /\b(office|offices|secretariat|headquarters|hq|school|college|university|academy|institute|seminary|radio|tv|media|fm|bookshop|bookstore|foundation|ngo|youth|choir|fellowship|ministries office|hospital|clinic|guest ?house|hotel)\b/i;
 
 // "Rev. Kofi Mensah" is a person's page; "Rev. Dagadu Memorial Methodist Church" is a church.
-const CHURCH_WORD =
-  /\b(church|chapel|temple|cathedral|memorial|ministr(y|ies)|assembly|mosque|masjid|tabernacle|sanctuary)\b/i;
+const CHURCH_WORD = /\b(church|chapel|temple|cathedral|memorial|ministr(y|ies)|assembly|mosque|masjid|tabernacle|sanctuary)\b/i;
 
-const PERSON =
-  /^(rev|reverend|pastor|bishop|apostle|prophet|prophetess|evangelist|dr|mr|mrs|elder|deacon|deaconess)\b/i;
+const PERSON = /^(rev|reverend|pastor|bishop|apostle|prophet|prophetess|evangelist|dr|mr|mrs|elder|deacon|deaconess)\b/i;
 
 function matches(rule: PathRule, path: string) {
   const hasAny = rule.any === undefined || rule.any.some((segment) => path.includes(segment));
@@ -110,11 +108,9 @@ function applyRules(rules: PathRule[], path: string, name: string): string | nul
   return typeof rule.category === 'string' ? rule.category : rule.category(name);
 }
 
-const isWorshipPath = (path: string) =>
-  path.includes('place_of_worship') || path.includes('religious_organization');
+const isWorshipPath = (path: string) => path.includes('place_of_worship') || path.includes('religious_organization');
 
-const isNotWorship = (name: string) =>
-  NOT_WORSHIP.test(name) || (PERSON.test(name) && !CHURCH_WORD.test(name));
+const isNotWorship = (name: string) => NOT_WORSHIP.test(name) || (PERSON.test(name) && !CHURCH_WORD.test(name));
 
 // Facebook "religious organisations" count only when the name says what they are.
 function classifyReligiousOrganization(name: string) {

@@ -55,15 +55,7 @@ function addBuildings(map: MlMap) {
     minzoom: 13,
     paint: {
       'fill-extrusion-color': light ? '#e4ddcf' : '#1d2333',
-      'fill-extrusion-height': [
-        'interpolate',
-        ['linear'],
-        ['zoom'],
-        13,
-        0,
-        14.5,
-        ['coalesce', ['get', 'render_height'], 6],
-      ],
+      'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 13, 0, 14.5, ['coalesce', ['get', 'render_height'], 6]],
       'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
       'fill-extrusion-opacity': light ? 0.9 : 0.85,
     },

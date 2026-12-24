@@ -16,13 +16,7 @@ type Props = {
   columns?: number;
 };
 
-export default function SegmentedChoice({
-  name,
-  label,
-  choices,
-  initial = '',
-  columns = choices.length,
-}: Props) {
+export default function SegmentedChoice({ name, label, choices, initial = '', columns = choices.length }: Props) {
   const [value, setValue] = useState(initial);
   const input = useRef<HTMLInputElement>(null);
   const announced = useRef(initial);
@@ -46,11 +40,7 @@ export default function SegmentedChoice({
 
   return (
     <Tabs.Root value={value || null} onValueChange={(next) => setValue(String(next))} className="segmented">
-      <Tabs.List
-        className="segmented-list"
-        aria-label={label}
-        style={{ gridTemplateColumns: `repeat(${columns}, 1fr)` }}
-      >
+      <Tabs.List className="segmented-list" aria-label={label} style={{ gridTemplateColumns: `repeat(${columns}, 1fr)` }}>
         {choices.map(([choice, text]) => (
           <Tabs.Tab key={choice} value={choice} className="segmented-tab">
             {text}

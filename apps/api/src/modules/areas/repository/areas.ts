@@ -12,11 +12,7 @@ export async function resolveArea(level: AreaLevel, key: string) {
     .select({ id: adminAreas.id })
     .from(adminAreas)
     .where(
-      and(
-        eq(adminAreas.level, level),
-        isNull(adminAreas.validTo),
-        or(eq(adminAreas.id, normalizeId(key)), eq(adminAreas.slug, key)),
-      ),
+      and(eq(adminAreas.level, level), isNull(adminAreas.validTo), or(eq(adminAreas.id, normalizeId(key)), eq(adminAreas.slug, key))),
     );
 
   return row?.id;

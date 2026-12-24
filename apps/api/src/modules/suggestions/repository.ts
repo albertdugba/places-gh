@@ -43,12 +43,7 @@ export async function countRecentFrom(clientHash: string): Promise<number> {
 }
 
 // A similar name within 300 m, or anything of the same category within 40 m.
-export async function possibleDuplicates(
-  name: string,
-  category: string,
-  lat: number,
-  lng: number,
-): Promise<Nearby[]> {
+export async function possibleDuplicates(name: string, category: string, lat: number, lng: number): Promise<Nearby[]> {
   const point = geoPoint(lng, lat);
 
   return db.execute<Nearby>(sql`

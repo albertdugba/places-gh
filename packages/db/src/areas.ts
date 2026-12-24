@@ -7,8 +7,7 @@ export const NEIGHBOURHOOD_RADIUS_M = 1500;
 // Inlined as literals: bound parameters would reach Postgres typed as text.
 const metres = (value: number) => sql.raw(String(value));
 
-export const geoPoint = (lng: number, lat: number) =>
-  sql`ST_SetSRID(ST_MakePoint(${lng}, ${lat}), 4326)::geography`;
+export const geoPoint = (lng: number, lat: number) => sql`ST_SetSRID(ST_MakePoint(${lng}, ${lat}), 4326)::geography`;
 
 export const nearestLocalityId = (point: SQL) => sql`(
   SELECT l.id FROM localities l

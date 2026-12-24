@@ -2,14 +2,7 @@ import { z } from '@hono/zod-openapi';
 import { getCategory } from '@placesgh/categories';
 import { PlaceIdParam } from '../places/schemas';
 
-export const ISSUES = [
-  'closed',
-  'wrong_location',
-  'wrong_name',
-  'wrong_category',
-  'duplicate',
-  'other',
-] as const;
+export const ISSUES = ['closed', 'wrong_location', 'wrong_name', 'wrong_category', 'duplicate', 'other'] as const;
 
 // Each issue that changes a field needs the fix itself; "other" needs words.
 const REQUIRED_FOR: Partial<Record<(typeof ISSUES)[number], 'name' | 'category' | 'location' | 'note'>> = {
@@ -41,15 +34,9 @@ export const ReportBody = z
       .object({ lat: z.number().min(4.5).max(11.3), lng: z.number().min(-3.4).max(1.3) })
       .optional()
       .openapi({ description: 'Where it really is: the entrance. Required for `wrong_location`.' }),
-    note: z
-      .string()
-      .trim()
-      .max(500)
-      .optional()
-      .openapi({
-        description:
-          'Anything that helps the reviewer. Required for `other`. Public: it appears on the review issue on GitHub.',
-      }),
+    note: z.string().trim().max(500).optional().openapi({
+      description: 'Anything that helps the reviewer. Required for `other`. Public: it appears on the review issue on GitHub.',
+    }),
   })
   .superRefine((body, ctx) => {
     const field = REQUIRED_FOR[body.issue];

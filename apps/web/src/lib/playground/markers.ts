@@ -47,9 +47,7 @@ function toFeatures(places: Place[], currentTheme: Theme): Features {
 }
 
 function missingLooks(map: MlMap, places: Place[], currentTheme: Theme) {
-  const looks = new Map(
-    places.map((place) => [imageId(lookOf(place, currentTheme)), lookOf(place, currentTheme)]),
-  );
+  const looks = new Map(places.map((place) => [imageId(lookOf(place, currentTheme)), lookOf(place, currentTheme)]));
 
   return [...looks.entries()].filter(([id]) => !map.hasImage(id));
 }

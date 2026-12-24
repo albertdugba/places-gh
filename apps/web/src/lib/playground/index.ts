@@ -2,14 +2,7 @@
 // click anywhere to see which region, district and town it's in.
 import type { MapMouseEvent } from 'maplibre-gl';
 import { API_URL } from '../../config';
-import {
-  loadMapLibrary,
-  MAPBOX_STYLES,
-  MAPBOX_TOKEN,
-  type MapLibrary,
-  OPENFREEMAP_STYLES,
-  theme,
-} from '../map';
+import { loadMapLibrary, MAPBOX_STYLES, MAPBOX_TOKEN, type MapLibrary, OPENFREEMAP_STYLES, theme } from '../map';
 import { type AddPlace, setUpAddPlace } from './add-place';
 import { setNames } from './format';
 import { addLayers } from './layers';
@@ -187,9 +180,7 @@ function setUpFilters(playground: Playground) {
   for (const element of playground.all<HTMLInputElement | HTMLSelectElement>('[data-param]')) {
     const isSelect = element.tagName === 'SELECT';
 
-    element.addEventListener(isSelect ? 'change' : 'input', () =>
-      reloadResults(playground, isSelect ? 0 : 350),
-    );
+    element.addEventListener(isSelect ? 'change' : 'input', () => reloadResults(playground, isSelect ? 0 : 350));
   }
 }
 
@@ -220,9 +211,7 @@ function setUpControls(playground: Playground) {
     jumpToCity(playground, (event.target as HTMLSelectElement).value),
   );
 
-  one('[data-results]').addEventListener('click', (event) =>
-    openListedPlace(playground, event as MouseEvent),
-  );
+  one('[data-results]').addEventListener('click', (event) => openListedPlace(playground, event as MouseEvent));
 
   setUpFilters(playground);
   setUpCopy(playground);

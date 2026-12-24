@@ -12,8 +12,7 @@ function decodeEwkbPoint(hex: string): LngLat {
   const geometryType = littleEndian ? buffer.readUInt32LE(1) : buffer.readUInt32BE(1);
   const coordinatesStart = geometryType & EWKB_HAS_SRID ? 9 : 5;
 
-  const readDouble = (offset: number) =>
-    littleEndian ? buffer.readDoubleLE(offset) : buffer.readDoubleBE(offset);
+  const readDouble = (offset: number) => (littleEndian ? buffer.readDoubleLE(offset) : buffer.readDoubleBE(offset));
 
   return { lng: readDouble(coordinatesStart), lat: readDouble(coordinatesStart + 8) };
 }

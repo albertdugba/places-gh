@@ -63,9 +63,7 @@ export default function GlassSelect({ label, groups, attributes }: Props) {
             <Select.Popup className="glass-select-popup">
               {groups.map(([groupLabel, members]) => (
                 <Select.Group key={groupLabel ?? 'all'} className="glass-select-group">
-                  {groupLabel && (
-                    <Select.GroupLabel className="glass-select-group-label">{groupLabel}</Select.GroupLabel>
-                  )}
+                  {groupLabel && <Select.GroupLabel className="glass-select-group-label">{groupLabel}</Select.GroupLabel>}
                   {members.map(([optionValue, optionLabel]) => (
                     <Select.Item key={optionValue} value={optionValue} className="glass-select-item">
                       <Select.ItemIndicator className="glass-select-check">

@@ -67,8 +67,7 @@ export type CourtLevel = (typeof COURT_LEVELS)[number];
 export function courtLevel(name: string): CourtLevel {
   if (/supreme court/i.test(name)) return 'supreme';
   if (/court of appeal|appeal court/i.test(name)) return 'appeal';
-  if (/high court|commercial court|land court|labour court|financial court|fast track/i.test(name))
-    return 'high';
+  if (/high court|commercial court|land court|labour court|financial court|fast track/i.test(name)) return 'high';
   if (/circuit/i.test(name)) return 'circuit';
   // Motor courts hear traffic cases at district level; "majestrate" is a common spelling.
   if (/district court|ma[gj][ie]strate|motor court/i.test(name)) return 'district';

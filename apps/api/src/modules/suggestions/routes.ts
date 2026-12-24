@@ -22,10 +22,7 @@ const submitRoute = createRoute({
   ].join('\n'),
   request: { body: { content: { 'application/json': { schema: SuggestionBody } }, required: true } },
   responses: {
-    201: json(
-      SuggestionSchema.extend({ possible_duplicates: z.array(DuplicateSchema) }),
-      'Received, waiting for review',
-    ),
+    201: json(SuggestionSchema.extend({ possible_duplicates: z.array(DuplicateSchema) }), 'Received, waiting for review'),
     400: errorResponses[400],
     429: json(ErrorSchema, 'Too many suggestions from this client today'),
   },
@@ -49,8 +46,7 @@ const getRoute = createRoute({
   path: '/{id}',
   tags: TAGS,
   summary: 'Check a suggestion',
-  description:
-    'Whether a suggestion is still waiting, was accepted (with the new place id) or was declined, and why.',
+  description: 'Whether a suggestion is still waiting, was accepted (with the new place id) or was declined, and why.',
   request: { params: SuggestionIdParam },
   responses: { 200: json(SuggestionSchema, 'The suggestion'), ...errorResponses },
 });

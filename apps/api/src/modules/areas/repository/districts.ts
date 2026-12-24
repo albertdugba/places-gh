@@ -14,9 +14,7 @@ export type DistrictFilters = {
 };
 
 // Simplified to about 100 m so responses stay small; enough for maps.
-const simplifiedBoundary = sql<
-  string | null
->`ST_AsGeoJSON(ST_SimplifyPreserveTopology(${adminAreas.boundary}::geometry, 0.001), 5)`;
+const simplifiedBoundary = sql<string | null>`ST_AsGeoJSON(ST_SimplifyPreserveTopology(${adminAreas.boundary}::geometry, 0.001), 5)`;
 
 const districtColumns = (withBoundary: boolean) => ({
   id: adminAreas.id,
@@ -32,10 +30,7 @@ const districtColumns = (withBoundary: boolean) => ({
 });
 
 const selectDistricts = (withBoundary: boolean) =>
-  db
-    .select(districtColumns(withBoundary))
-    .from(adminAreas)
-    .leftJoin(region, eq(region.id, adminAreas.parentId));
+  db.select(districtColumns(withBoundary)).from(adminAreas).leftJoin(region, eq(region.id, adminAreas.parentId));
 
 function districtConditions(filters: DistrictFilters): SQL[] {
   const conditions: SQL[] = [eq(adminAreas.level, 'district'), isNull(adminAreas.validTo)];
@@ -54,9 +49,7 @@ export function listDistricts(filters: DistrictFilters) {
 }
 
 export async function getDistrict(id: string, withBoundary: boolean) {
-  const [row] = await selectDistricts(withBoundary).where(
-    and(eq(adminAreas.id, id), eq(adminAreas.level, 'district')),
-  );
+  const [row] = await selectDistricts(withBoundary).where(and(eq(adminAreas.id, id), eq(adminAreas.level, 'district')));
 
   return row;
 }

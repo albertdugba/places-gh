@@ -45,9 +45,7 @@ async function main() {
     };
 
     if (apply) {
-      await db.execute(
-        sql`update places set attributes = attributes || ${JSON.stringify(payload)}::jsonb where id = ${row.id}`,
-      );
+      await db.execute(sql`update places set attributes = attributes || ${JSON.stringify(payload)}::jsonb where id = ${row.id}`);
     }
   }
 

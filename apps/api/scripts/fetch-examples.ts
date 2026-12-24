@@ -43,9 +43,7 @@ async function fetchExample({ id, name, near }: Example) {
   return place;
 }
 
-const entries = await Promise.all(
-  Object.entries(EXAMPLES).map(async ([key, example]) => [key, await fetchExample(example)] as const),
-);
+const entries = await Promise.all(Object.entries(EXAMPLES).map(async ([key, example]) => [key, await fetchExample(example)] as const));
 
 writeFileSync(OUTPUT, `${JSON.stringify(Object.fromEntries(entries), null, 2)}\n`);
 console.log(`Saved ${entries.length} examples to ${OUTPUT}`);

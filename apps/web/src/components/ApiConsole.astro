@@ -53,13 +53,11 @@ const PRIMITIVE_HTML: Record<string, (value: Json) => string> = {
   number: (value) => `<span class="n">${value}</span>`,
 };
 
-const primitiveHtml = (value: Json) =>
-  PRIMITIVE_HTML[typeof value]?.(value) ?? `<span class="b">${String(value)}</span>`;
+const primitiveHtml = (value: Json) => PRIMITIVE_HTML[typeof value]?.(value) ?? `<span class="b">${String(value)}</span>`;
 
 const keyHtml = (key: string) => `<span class="k">"${escapeHtml(key)}"</span>${punctuation(': ')}`;
 
-const isObject = (value: Json): value is JsonObject =>
-  !!value && typeof value === 'object' && !Array.isArray(value);
+const isObject = (value: Json): value is JsonObject => !!value && typeof value === 'object' && !Array.isArray(value);
 
 const isContainer = (value: Json) => isObject(value) || Array.isArray(value);
 
@@ -128,8 +126,7 @@ const paramGroupAttr = (key: string) => (PARAM_GROUP[key] ? `data-k="${PARAM_GRO
 function curlHtml(example: Example) {
   const query = paramsOf(example)
     .map(
-      ([key, value]) =>
-        `<span class="q" ${paramGroupAttr(key!)}><i>${key}</i>${punctuation('=')}<b>${escapeHtml(value!)}</b></span>`,
+      ([key, value]) => `<span class="q" ${paramGroupAttr(key!)}><i>${key}</i>${punctuation('=')}<b>${escapeHtml(value!)}</b></span>`,
     )
     .join(punctuation('&amp;'));
 
@@ -137,13 +134,9 @@ function curlHtml(example: Example) {
 }
 
 function typescriptHtml(example: Example) {
-  const valueHtml = (value: string) =>
-    isNumber(value) ? `<em>${value}</em>` : `<b>'${escapeHtml(value)}'</b>`;
+  const valueHtml = (value: string) => (isNumber(value) ? `<em>${value}</em>` : `<b>'${escapeHtml(value)}'</b>`);
   const args = paramsOf(example)
-    .map(
-      ([key, value]) =>
-        `<span class="q" ${paramGroupAttr(key!)}><i>${key}</i>${punctuation(': ')}${valueHtml(value!)}</span>`,
-    )
+    .map(([key, value]) => `<span class="q" ${paramGroupAttr(key!)}><i>${key}</i>${punctuation(': ')}${valueHtml(value!)}</span>`)
     .join(punctuation(', '));
 
   return `<span class="c">const</span> { data } = <span class="c">await</span> <span class="v">gh</span>${punctuation('.')}<span class="m">${example.method}</span>({ ${args} });`;
@@ -180,13 +173,10 @@ function responseHtml(example: Example) {
 function areaTrail(place: ShownPlace) {
   const area = place.area ?? {};
 
-  return [area.region?.name, area.district?.name, area.locality?.name, area.neighbourhood?.name].filter(
-    Boolean,
-  );
+  return [area.region?.name, area.district?.name, area.locality?.name, area.neighbourhood?.name].filter(Boolean);
 }
 
-const attributeNames = (place: ShownPlace) =>
-  Object.keys(place.attributes ?? {}).filter((key) => !key.endsWith('_from'));
+const attributeNames = (place: ShownPlace) => Object.keys(place.attributes ?? {}).filter((key) => !key.endsWith('_from'));
 
 function toPanel(example: Example) {
   const place = example.response.data[0] as ShownPlace;

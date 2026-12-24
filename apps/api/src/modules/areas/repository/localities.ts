@@ -47,8 +47,7 @@ function localityConditions(filters: LocalityFilters): SQL[] {
   return conditions;
 }
 
-const nameMatches = (q: string) =>
-  or(sql`${localities.name} ILIKE ${containsPattern(q)}`, sql`${localities.name} % ${q}`)!;
+const nameMatches = (q: string) => or(sql`${localities.name} ILIKE ${containsPattern(q)}`, sql`${localities.name} % ${q}`)!;
 
 // Best match first; bigger places win ties, so Kumasi the city beats a Kumasi village.
 function searchLocalities(conditions: SQL[], q: string, limit: number) {
@@ -70,9 +69,7 @@ function pageLocalities(conditions: SQL[], afterId: string | undefined, limit: n
 export function listLocalities(filters: LocalityFilters, afterId: string | undefined, limit: number) {
   const conditions = localityConditions(filters);
 
-  return filters.q
-    ? searchLocalities(conditions, filters.q, limit)
-    : pageLocalities(conditions, afterId, limit);
+  return filters.q ? searchLocalities(conditions, filters.q, limit) : pageLocalities(conditions, afterId, limit);
 }
 
 export async function getLocality(id: string) {

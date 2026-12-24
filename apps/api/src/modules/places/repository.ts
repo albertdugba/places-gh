@@ -57,8 +57,7 @@ const selectPlaces = (point?: SQL) =>
     .leftJoin(locality, eq(locality.id, places.localityId))
     .leftJoin(neighbourhood, eq(neighbourhood.id, places.neighbourhoodId));
 
-const selectMatching = (point: SQL | undefined, conditions: SQL[]) =>
-  selectPlaces(point).where(and(...conditions));
+const selectMatching = (point: SQL | undefined, conditions: SQL[]) => selectPlaces(point).where(and(...conditions));
 
 type PlaceQuery = ReturnType<typeof selectMatching>;
 
@@ -70,12 +69,7 @@ function closestFirst(query: PlaceQuery, point: SQL, limit: number) {
 
 function bestMatchFirst(query: PlaceQuery, q: string, areaHit: SQL | undefined, limit: number) {
   return query
-    .orderBy(
-      ...(areaHit ? [desc(sql`(${areaHit})`)] : []),
-      desc(nameSimilarity(q)),
-      asc(places.name),
-      asc(places.id),
-    )
+    .orderBy(...(areaHit ? [desc(sql`(${areaHit})`)] : []), desc(nameSimilarity(q)), asc(places.name), asc(places.id))
     .limit(limit);
 }
 
@@ -90,8 +84,7 @@ export function findPlaces(filters: PlaceFilters, options: FindOptions) {
   const point = options.near ? geoPoint(options.near.lng, options.near.lat) : undefined;
   const search = options.q ? nameSearch(options.q) : undefined;
 
-  if (options.near && point)
-    conditions.push(sql`ST_DWithin(${places.location}, ${point}, ${options.near.radius})`);
+  if (options.near && point) conditions.push(sql`ST_DWithin(${places.location}, ${point}, ${options.near.radius})`);
   if (search) conditions.push(search.condition);
   if (!options.near && !options.q && options.afterId) conditions.push(gt(places.id, options.afterId));
 
