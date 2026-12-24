@@ -17,9 +17,7 @@ function findSource(name: string | undefined): Source {
   const source = sources.find((candidate) => candidate.name === name);
 
   if (!source) {
-    console.error(
-      `Usage: pnpm dry-run <source>\n  ${sources.map((candidate) => candidate.name).join('\n  ')}`,
-    );
+    console.error(`Usage: pnpm dry-run <source>\n  ${sources.map((candidate) => candidate.name).join('\n  ')}`);
     process.exit(1);
   }
 

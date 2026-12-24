@@ -14,9 +14,7 @@ export const banks = defineCollection({
   path: '/banks',
   tag: 'Banking',
   summary: 'Bank, savings & loans and microfinance branches',
-  description: describe(
-    'Branches of banks, savings & loans and microfinance companies. Filter by institution with `bank=gcb`.',
-  ),
+  description: describe('Branches of banks, savings & loans and microfinance companies. Filter by institution with `bank=gcb`.'),
   base: { category: 'finance.bank' },
   example: EXAMPLES.banks,
   query: bankParam,
@@ -27,9 +25,7 @@ export const atms = defineCollection({
   path: '/atms',
   tag: 'Banking',
   summary: 'ATMs',
-  description: describe(
-    'ATMs. The most common use: `near=lat,lng` for the closest ATMs, optionally `bank=ecobank`.',
-  ),
+  description: describe('ATMs. The most common use: `near=lat,lng` for the closest ATMs, optionally `bank=ecobank`.'),
   base: { category: 'finance.atm' },
   example: EXAMPLES.atms,
   query: bankParam,

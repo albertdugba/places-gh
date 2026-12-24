@@ -55,11 +55,6 @@ export const rateLimit = () =>
       for (const [name, value] of Object.entries(budgetHeaders(error))) c.header(name, value);
       c.header('Retry-After', seconds(error.msBeforeNext));
 
-      return errorBody(
-        c,
-        429,
-        'rate_limited',
-        `Too many requests: at most ${POINTS} a minute. Try again shortly.`,
-      );
+      return errorBody(c, 429, 'rate_limited', `Too many requests: at most ${POINTS} a minute. Try again shortly.`);
     }
   });

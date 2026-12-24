@@ -167,13 +167,9 @@ export function findDuplicates(records: SourceRecord[]): Problem[] {
 }
 
 export async function readCommunityPlaces(dir = COMMUNITY_DIR): Promise<CommunityPlaces> {
-  const names = (await readdir(dir).catch(() => [] as string[]))
-    .filter((name) => name.endsWith('.geojson'))
-    .sort();
+  const names = (await readdir(dir).catch(() => [] as string[])).filter((name) => name.endsWith('.geojson')).sort();
   const files = await Promise.all(
-    names.map(async (name) =>
-      parseCommunityFile(basename(name, '.geojson'), await readFile(join(dir, name), 'utf8')),
-    ),
+    names.map(async (name) => parseCommunityFile(basename(name, '.geojson'), await readFile(join(dir, name), 'utf8'))),
   );
 
   const records = files.flatMap((file) => file.records);
@@ -182,8 +178,7 @@ export async function readCommunityPlaces(dir = COMMUNITY_DIR): Promise<Communit
   return { records, problems };
 }
 
-export const formatProblem = ({ file, place, message }: Problem) =>
-  `data/community/${file}.geojson, ${place}: ${message}`;
+export const formatProblem = ({ file, place, message }: Problem) => `data/community/${file}.geojson, ${place}: ${message}`;
 
 async function fetchCommunityPlaces(): Promise<SourceRecord[]> {
   const { records, problems } = await readCommunityPlaces();

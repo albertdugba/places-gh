@@ -32,18 +32,7 @@ const jsonLd = [
       'Open dataset of schools, churches, mosques, banks, ATMs and forex bureaus in Ghana, with region, district and town for every place.',
     url: Astro.site?.href,
     sameAs: GITHUB_URL,
-    keywords: [
-      'Ghana',
-      'schools',
-      'churches',
-      'mosques',
-      'banks',
-      'ATMs',
-      'districts',
-      'MMDAs',
-      'open data',
-      'API',
-    ],
+    keywords: ['Ghana', 'schools', 'churches', 'mosques', 'banks', 'ATMs', 'districts', 'MMDAs', 'open data', 'API'],
     license: 'https://opendatacommons.org/licenses/odbl/1-0/',
     isAccessibleForFree: true,
     creator: { '@type': 'Organization', name: 'PlacesGH contributors', url: Astro.site?.href },
@@ -54,9 +43,7 @@ const jsonLd = [
     },
     variableMeasured: ['name', 'category', 'location', 'region', 'district', 'locality', 'confidence'],
     dateModified: stats.generated_at,
-    distribution: [
-      { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${API_URL}/v1/places` },
-    ],
+    distribution: [{ '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${API_URL}/v1/places` }],
   },
 ];
 ---

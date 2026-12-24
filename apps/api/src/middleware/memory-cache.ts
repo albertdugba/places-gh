@@ -10,8 +10,7 @@ const TTL_MS = 10 * 60 * 1000;
 
 const saved = new LRUCache<string, SavedResponse>({ max: MAX_ENTRIES, ttl: TTL_MS });
 
-const replay = (response: SavedResponse) =>
-  new Response(response.body, { status: response.status, headers: response.headers });
+const replay = (response: SavedResponse) => new Response(response.body, { status: response.status, headers: response.headers });
 
 async function save(key: string, response: Response) {
   const body = await response.clone().arrayBuffer();

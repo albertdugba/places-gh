@@ -5,12 +5,7 @@ import type { SourceRecord } from './define-source';
 const GHANA_BOUNDS = { minLng: -3.35, maxLng: 1.3, minLat: 4.6, maxLat: 11.25 };
 
 function isInsideGhana({ lng, lat }: SourceRecord['location']): boolean {
-  return (
-    lng >= GHANA_BOUNDS.minLng &&
-    lng <= GHANA_BOUNDS.maxLng &&
-    lat >= GHANA_BOUNDS.minLat &&
-    lat <= GHANA_BOUNDS.maxLat
-  );
+  return lng >= GHANA_BOUNDS.minLng && lng <= GHANA_BOUNDS.maxLng && lat >= GHANA_BOUNDS.minLat && lat <= GHANA_BOUNDS.maxLat;
 }
 
 export function validate(record: SourceRecord): string | null {

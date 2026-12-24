@@ -38,17 +38,11 @@ describe('names', () => {
 describe('places', () => {
   test('address names our town', () => {
     assert.equal(
-      samePlace(
-        ours,
-        licence('H/NO. 22/8, JOHN SARBAR ROAD, MARKET CIRCLE, ANAJI, SEKONDI-TAKORADI, Western'),
-      ),
+      samePlace(ours, licence('H/NO. 22/8, JOHN SARBAR ROAD, MARKET CIRCLE, ANAJI, SEKONDI-TAKORADI, Western')),
       'district',
     ); // Takoradi is a city, so only the district counts
     assert.equal(
-      samePlace(
-        { ...ours, locality: 'Anaji' },
-        licence('SSNIT FLATS, ANAJI, TAKORADI, SEKONDI-TAKORADI, Western'),
-      ),
+      samePlace({ ...ours, locality: 'Anaji' }, licence('SSNIT FLATS, ANAJI, TAKORADI, SEKONDI-TAKORADI, Western')),
       'street',
     );
   });
@@ -59,26 +53,17 @@ describe('places', () => {
       district: 'Okaikwei North Municipal District',
       locality: 'Accra',
     };
-    assert.equal(
-      samePlace(achimota, licence('H/NO. 28, SAMORA MACHEL ROAD, ASYLUM DOWN, ACCRA, AMA, Greater Accra')),
-      'region-only',
-    );
+    assert.equal(samePlace(achimota, licence('H/NO. 28, SAMORA MACHEL ROAD, ASYLUM DOWN, ACCRA, AMA, Greater Accra')), 'region-only');
   });
   test('district only, including council abbreviations', () => {
-    assert.equal(
-      samePlace(ours, licence('H/NO. 22/8, JOHN SARBAR ROAD, TAKORADI, STMA, Western')),
-      'district',
-    );
+    assert.equal(samePlace(ours, licence('H/NO. 22/8, JOHN SARBAR ROAD, TAKORADI, STMA, Western')), 'district');
     const adenta = {
       ...ours,
       region: 'Greater Accra',
       district: 'Adenta Municipal District',
       locality: 'Nyamekrom',
     };
-    assert.equal(
-      samePlace(adenta, licence('UNN. HSE, P & T MAIN GATE STR, PANTANG, ADENTAN, Greater Accra')),
-      'district',
-    );
+    assert.equal(samePlace(adenta, licence('UNN. HSE, P & T MAIN GATE STR, PANTANG, ADENTAN, Greater Accra')), 'district');
   });
   test('Western is not Western North', () => {
     assert.equal(samePlace(ours, licence('MAIN ST, TAKORADI, SEFWI WIAWSO, Western North')), 'no');

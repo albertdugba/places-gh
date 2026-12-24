@@ -44,10 +44,7 @@ describe('decideMatch', () => {
 
   test('matches an alternative name', () => {
     const c = candidate({ name: 'KATH', altNames: ['Komfo Anokye Teaching Hospital'] });
-    assert.equal(
-      decideMatch({ name: 'Komfo Anokye Teaching Hospital', category: 'health.hospital' }, [c]),
-      c,
-    );
+    assert.equal(decideMatch({ name: 'Komfo Anokye Teaching Hospital', category: 'health.hospital' }, [c]), c);
   });
 
   test('two churches sharing one word stay apart', () => {
@@ -88,10 +85,7 @@ describe('decideMatch', () => {
 
   test('campuses allow more distance than shops', () => {
     const c = candidate({ name: 'University of Ghana', category: 'education.university', distance: 280 });
-    assert.equal(
-      decideMatch({ name: 'University of Ghana, Legon', category: 'education.university' }, [c]),
-      c,
-    );
+    assert.equal(decideMatch({ name: 'University of Ghana, Legon', category: 'education.university' }, [c]), c);
   });
 
   test('basic school and JHS on one compound match across levels', () => {
@@ -102,10 +96,7 @@ describe('decideMatch', () => {
   test('picks the closer of two good candidates', () => {
     const far = candidate({ placeId: 'far', distance: 250, similarity: 0.9 });
     const near = candidate({ placeId: 'near', distance: 20, similarity: 0.9 });
-    assert.equal(
-      decideMatch({ name: 'Korle Bu Teaching Hospital', category: 'health.hospital' }, [far, near]),
-      near,
-    );
+    assert.equal(decideMatch({ name: 'Korle Bu Teaching Hospital', category: 'health.hospital' }, [far, near]), near);
   });
 });
 
@@ -117,8 +108,7 @@ describe('combinedConfidence', () => {
 });
 
 describe('church branches', () => {
-  const church = (over: Partial<Candidate>) =>
-    candidate({ category: 'religion.church', similarity: 0.3, distance: 15, ...over });
+  const church = (over: Partial<Candidate>) => candidate({ category: 'religion.church', similarity: 0.3, distance: 15, ...over });
   const rec = (name: string, denomination: string | null) => ({
     name,
     category: 'religion.church',

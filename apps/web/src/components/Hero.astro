@@ -13,36 +13,14 @@ const { parts } = stats;
 
 // Each cell shows a total, then turns through two of its parts. All real counts.
 const strip: View[][] = [
-  [
-    view(stats.schools, 'schools'),
-    view(parts.shs, 'senior high schools'),
-    view(parts.universities, 'universities'),
-  ],
-  [
-    view(stats.churches + stats.mosques, 'churches & mosques'),
-    view(stats.churches, 'churches'),
-    view(stats.mosques, 'mosques'),
-  ],
+  [view(stats.schools, 'schools'), view(parts.shs, 'senior high schools'), view(parts.universities, 'universities')],
+  [view(stats.churches + stats.mosques, 'churches & mosques'), view(stats.churches, 'churches'), view(stats.mosques, 'mosques')],
   [view(stats.banking, 'banks & ATMs'), view(parts.banks, 'bank branches'), view(parts.atms, 'ATMs')],
-  [
-    view(stats.health, 'health facilities'),
-    view(parts.hospitals, 'hospitals'),
-    view(parts.pharmacies, 'pharmacies'),
-  ],
-  [
-    view(stats.public, 'public services'),
-    view(parts.police, 'police stations'),
-    view(parts.courts, 'courts'),
-  ],
-  [
-    view(stats.tourism, 'hotels & sights'),
-    view(parts.hotels, 'hotels'),
-    view(parts.heritage, 'heritage sites'),
-  ],
+  [view(stats.health, 'health facilities'), view(parts.hospitals, 'hospitals'), view(parts.pharmacies, 'pharmacies')],
+  [view(stats.public, 'public services'), view(parts.police, 'police stations'), view(parts.courts, 'courts')],
+  [view(stats.tourism, 'hotels & sights'), view(parts.hotels, 'hotels'), view(parts.heritage, 'heritage sites')],
 ];
-const categories = [
-  'Education', 'Worship', 'Banking', 'Health', 'Public services', 'Tourism',
-];
+const categories = ['Education', 'Worship', 'Banking', 'Health', 'Public services', 'Tourism'];
 ---
 
 

@@ -21,12 +21,7 @@ async function countActivePlaces(db: Db, source: Source, categories: string[]): 
   return row?.n ?? 0;
 }
 
-async function markUnseenPlaces(
-  db: Db,
-  source: Source,
-  seenIds: string[],
-  categories: string[],
-): Promise<number> {
+async function markUnseenPlaces(db: Db, source: Source, seenIds: string[], categories: string[]): Promise<number> {
   const flagged = await db.execute<{ id: string }>(sql`
     UPDATE places p SET status = 'possibly_closed', updated_at = now()
     WHERE p.status = 'active' AND p.category = ANY(${asTextArray(categories)})
@@ -42,12 +37,7 @@ async function markUnseenPlaces(
   return flagged.length;
 }
 
-export async function flagMissingPlaces(
-  db: Db,
-  source: Source,
-  seenIds: string[],
-  categories: string[],
-): Promise<number> {
+export async function flagMissingPlaces(db: Db, source: Source, seenIds: string[], categories: string[]): Promise<number> {
   if (!categories.length) return 0;
 
   const held = await countActivePlaces(db, source, categories);

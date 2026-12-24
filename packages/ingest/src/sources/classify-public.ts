@@ -34,8 +34,7 @@ const TAG_RULES: TagRule[] = [
 ];
 
 // Mapped with these tags in Ghana, but not state offices or police stations.
-const NOT_STATE =
-  /\b(ndc|npp|cpp|party|union|association|foundation|ngo|zoomlion|dhl|fedex|ups|aramex|courier)\b/i;
+const NOT_STATE = /\b(ndc|npp|cpp|party|union|association|foundation|ngo|zoomlion|dhl|fedex|ups|aramex|courier)\b/i;
 
 const CHECKPOINT = /\b(check\s?-?point|barrier|police check)\b/i;
 

@@ -13,28 +13,19 @@ const court = (sourceId: string, name: string, lat: number, lng: number): Source
 const names = (records: SourceRecord[]) => records.map((record) => record.sourceId);
 
 test('drops an unnamed courthouse beside a named court', () => {
-  const records = [
-    court('node/1', 'Hohoe High Court', 7.1484, 0.4762),
-    court('way/2', 'Courthouse', 7.14841, 0.47614),
-  ];
+  const records = [court('node/1', 'Hohoe High Court', 7.1484, 0.4762), court('way/2', 'Courthouse', 7.14841, 0.47614)];
 
   assert.deepEqual(names(withoutDuplicateCourts(records)), ['node/1']);
 });
 
 test('keeps one of two unnamed courthouses mapped at the same spot', () => {
-  const records = [
-    court('node/3', 'Courthouse', 6.07288, 1.03445),
-    court('way/4', 'Courthouse', 6.07287, 1.03445),
-  ];
+  const records = [court('node/3', 'Courthouse', 6.07288, 1.03445), court('way/4', 'Courthouse', 6.07287, 1.03445)];
 
   assert.deepEqual(names(withoutDuplicateCourts(records)), ['node/3']);
 });
 
 test('keeps an unnamed courthouse with no court nearby', () => {
-  const records = [
-    court('node/5', 'Goaso District Court', 6.80311, -2.51965),
-    court('way/6', 'Courthouse', 6.80711, -2.51744),
-  ];
+  const records = [court('node/5', 'Goaso District Court', 6.80311, -2.51965), court('way/6', 'Courthouse', 6.80711, -2.51744)];
 
   assert.deepEqual(names(withoutDuplicateCourts(records)), ['node/5', 'way/6']);
 });

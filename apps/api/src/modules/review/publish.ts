@@ -41,9 +41,7 @@ function inBackground(publish: (id: string) => Promise<void>) {
   return (id: string) => {
     if (!github) return;
 
-    publish(id).catch((error) =>
-      console.error(`Posting ${id} to GitHub failed; the sweep retries it.`, error),
-    );
+    publish(id).catch((error) => console.error(`Posting ${id} to GitHub failed; the sweep retries it.`, error));
   };
 }
 

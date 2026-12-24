@@ -6,10 +6,7 @@ import { sources } from './sources';
 import type { Task } from './task';
 
 const sourceTasks = Object.fromEntries(
-  sources.map((source): [string, Task] => [
-    source.name,
-    { description: source.description, run: (db) => ingestSource(db, source) },
-  ]),
+  sources.map((source): [string, Task] => [source.name, { description: source.description, run: (db) => ingestSource(db, source) }]),
 );
 
 export const tasks: Record<string, Task> = {

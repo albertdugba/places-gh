@@ -69,10 +69,7 @@ function namesDifferByQualifier(pair: Pair): boolean {
 
 // The one with more sources wins, then the more specific (longer) name.
 function toMerge(pair: Pair): Merge {
-  const keepA =
-    pair.a_sources !== pair.b_sources
-      ? pair.a_sources > pair.b_sources
-      : pair.a_name.length >= pair.b_name.length;
+  const keepA = pair.a_sources !== pair.b_sources ? pair.a_sources > pair.b_sources : pair.a_name.length >= pair.b_name.length;
 
   return keepA
     ? { keep: pair.a, drop: pair.b, keepName: pair.a_name, dropName: pair.b_name, metres: pair.m }

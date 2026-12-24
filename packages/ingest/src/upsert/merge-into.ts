@@ -48,12 +48,7 @@ function withAltName(place: MatchedPlace, name: string): string[] {
 function shouldTakeName(place: MatchedPlace, name: string): boolean {
   const body = place.attributes.denomination as Denomination | undefined;
 
-  return Boolean(
-    !place.lockedFields.includes('name') &&
-      body &&
-      isGenericName(place.name, body) &&
-      !isGenericName(name, body),
-  );
+  return Boolean(!place.lockedFields.includes('name') && body && isGenericName(place.name, body) && !isGenericName(name, body));
 }
 
 function names(place: MatchedPlace, name: string) {

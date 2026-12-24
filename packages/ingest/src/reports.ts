@@ -6,29 +6,18 @@
 //   pnpm reports accept <id> --into <place>    a duplicate: merge it into <place>
 //   pnpm reports reject <id> "reason"          decline it; the sender sees the reason
 //   pnpm reports unlock <place> <field>        let imports update a field again
-import {
-  acceptReport,
-  createDb,
-  type PendingReport,
-  pendingReports,
-  ReviewError,
-  rejectReport,
-  unlockField,
-} from '@placesgh/db';
+import { acceptReport, createDb, type PendingReport, pendingReports, ReviewError, rejectReport, unlockField } from '@placesgh/db';
 import { lookup } from './sources/rules';
 
 const { db, close } = createDb(process.env.DATABASE_URL!, { max: 2, statementTimeoutMs: 60_000 });
 
-const osmMap = (lat: number, lng: number) =>
-  `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=19/${lat}/${lng}`;
+const osmMap = (lat: number, lng: number) => `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=19/${lat}/${lng}`;
 
 function printFix(row: PendingReport) {
   if (row.proposed_name) console.log(`  fix     name → "${row.proposed_name}"`);
   if (row.proposed_category) console.log(`  fix     category → ${row.proposed_category}`);
   if (row.proposed_lat !== null && row.proposed_lng !== null) {
-    console.log(
-      `  fix     move ${row.moved_m} m → ${row.proposed_lat.toFixed(6)}, ${row.proposed_lng.toFixed(6)}`,
-    );
+    console.log(`  fix     move ${row.moved_m} m → ${row.proposed_lat.toFixed(6)}, ${row.proposed_lng.toFixed(6)}`);
     console.log(`          ${osmMap(row.proposed_lat, row.proposed_lng)}`);
   }
 }
@@ -85,9 +74,7 @@ async function runCommand(name: string, id: string | undefined, rest: string[]) 
   const command = lookup(COMMANDS, name);
 
   if (!command || (command.needsId && !id)) {
-    console.log(
-      'Usage: pnpm reports [list | accept <id> [--into <place>] | reject <id> "reason" | unlock <place> <field>]',
-    );
+    console.log('Usage: pnpm reports [list | accept <id> [--into <place>] | reject <id> "reason" | unlock <place> <field>]');
     return;
   }
 

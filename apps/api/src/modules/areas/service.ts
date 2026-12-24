@@ -33,8 +33,7 @@ export async function requireArea(level: repo.AreaLevel, key: string, status: 40
   return id;
 }
 
-const optionalArea = (level: repo.AreaLevel, key: string | undefined) =>
-  key ? requireArea(level, key) : undefined;
+const optionalArea = (level: repo.AreaLevel, key: string | undefined) => (key ? requireArea(level, key) : undefined);
 
 export async function regions() {
   const rows = await repo.listRegions();
@@ -66,11 +65,7 @@ export async function localities(query: LocalitiesQuery) {
   const districtId = await optionalArea('district', query.district);
   const afterId = query.q ? undefined : decodeCursor(query.cursor, 'gh_lc_');
 
-  const rows = await repo.listLocalities(
-    { q: query.q, type: query.type, regionId, districtId },
-    afterId,
-    query.limit + 1,
-  );
+  const rows = await repo.listLocalities({ q: query.q, type: query.type, regionId, districtId }, afterId, query.limit + 1);
 
   const page = rows.slice(0, query.limit);
   const hasMore = !query.q && rows.length > query.limit;

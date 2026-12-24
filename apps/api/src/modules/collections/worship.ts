@@ -39,10 +39,7 @@ export const mosques = defineCollection({
   base: { category: 'religion.mosque' },
   example: EXAMPLES.mosques,
   query: {
-    denomination: z
-      .enum(nonEmptyKeys(MUSLIM_DENOMINATIONS))
-      .optional()
-      .openapi({ description: 'Where known.', example: 'sunni' }),
+    denomination: z.enum(nonEmptyKeys(MUSLIM_DENOMINATIONS)).optional().openapi({ description: 'Where known.', example: 'sunni' }),
   },
   filters: (query) => (query.denomination ? { denominations: [query.denomination] } : {}),
 });

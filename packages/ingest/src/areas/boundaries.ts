@@ -36,10 +36,7 @@ const slugify = (name: string) =>
 
 async function importRegionBoundaries(db: Db): Promise<number> {
   console.log('  fetching region boundaries…');
-  const regions = await overpassGhana(
-    `rel["boundary"="administrative"]["admin_level"="4"](area.gh);`,
-    'out geom;',
-  );
+  const regions = await overpassGhana(`rel["boundary"="administrative"]["admin_level"="4"](area.gh);`, 'out geom;');
 
   let updated = 0;
 
@@ -76,20 +73,14 @@ function districtValues(element: OverpassElement, name: string, wikidataId: stri
 }
 
 async function findDistrictId(db: Db, wikidataId: string): Promise<string | undefined> {
-  const [existing] = await db
-    .select({ id: adminAreas.id })
-    .from(adminAreas)
-    .where(eq(adminAreas.wikidataId, wikidataId));
+  const [existing] = await db.select({ id: adminAreas.id }).from(adminAreas).where(eq(adminAreas.wikidataId, wikidataId));
 
   return existing?.id;
 }
 
 async function importDistrictBoundaries(db: Db) {
   console.log('  fetching district boundaries…');
-  const districts = await overpassGhana(
-    `rel["boundary"="administrative"]["admin_level"="6"](area.gh);`,
-    'out geom;',
-  );
+  const districts = await overpassGhana(`rel["boundary"="administrative"]["admin_level"="6"](area.gh);`, 'out geom;');
 
   let added = 0;
   let updated = 0;
@@ -132,13 +123,7 @@ async function retireMissingDistricts(db: Db, seenWikidataIds: string[]): Promis
   const retired = await db
     .update(adminAreas)
     .set({ validTo: sql`CURRENT_DATE` })
-    .where(
-      and(
-        eq(adminAreas.level, 'district'),
-        isNull(adminAreas.validTo),
-        notInArray(adminAreas.wikidataId, seenWikidataIds),
-      ),
-    )
+    .where(and(eq(adminAreas.level, 'district'), isNull(adminAreas.validTo), notInArray(adminAreas.wikidataId, seenWikidataIds)))
     .returning({ id: adminAreas.id });
 
   return retired.length;

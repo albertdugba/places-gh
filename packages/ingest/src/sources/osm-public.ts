@@ -33,8 +33,7 @@ function addDetails(attributes: Record<string, unknown>, tags: Tags, name: strin
 // Mappers often tag a courthouse without knowing which court sits there.
 const UNNAMED_COURT = 'Courthouse';
 
-const nameOf = (tags: Tags) =>
-  tags.name?.trim() || (tags.amenity === 'courthouse' ? UNNAMED_COURT : undefined);
+const nameOf = (tags: Tags) => tags.name?.trim() || (tags.amenity === 'courthouse' ? UNNAMED_COURT : undefined);
 
 // An unnamed courthouse beside another court is usually that court's building.
 const SAME_COURT_WITHIN_M = 100;
@@ -70,8 +69,7 @@ export function withoutDuplicateCourts(records: SourceRecord[]): SourceRecord[] 
 export default defineSource({
   id: 'osm',
   name: 'osm-public',
-  description:
-    'Police, fire and ambulance stations, government offices and courts in Ghana from OpenStreetMap',
+  description: 'Police, fire and ambulance stations, government offices and courts in Ghana from OpenStreetMap',
   license: 'ODbL-1.0',
   baseConfidence: 0.55,
   fetch: async () => withoutDuplicateCourts(toOsmRecords(await overpassGhana(QUERY), describePublicPlace)),

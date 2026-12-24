@@ -1,15 +1,7 @@
 import { z } from '@hono/zod-openapi';
 
 export const AssemblyType = z.enum(['metropolitan', 'municipal', 'district']);
-export const LocalityType = z.enum([
-  'city',
-  'town',
-  'village',
-  'hamlet',
-  'suburb',
-  'neighbourhood',
-  'quarter',
-]);
+export const LocalityType = z.enum(['city', 'town', 'village', 'hamlet', 'suburb', 'neighbourhood', 'quarter']);
 
 const Ref = z.object({ id: z.string(), name: z.string() });
 export const RegionRef = Ref.openapi('RegionRef');
@@ -32,10 +24,7 @@ export const DistrictSchema = z
     name: z.string().openapi({ example: 'Accra Metropolitan District' }),
     slug: z.string().openapi({ example: 'accra-metropolitan' }),
     type: AssemblyType.nullable(),
-    capital: z
-      .string()
-      .nullable()
-      .openapi({ example: 'Accra', description: 'The town where the assembly sits.' }),
+    capital: z.string().nullable().openapi({ example: 'Accra', description: 'The town where the assembly sits.' }),
     region: RegionRef.nullable(),
     valid_from: z.string().nullable(),
     valid_to: z.string().nullable().openapi({ description: 'Set when a district has been split or merged.' }),

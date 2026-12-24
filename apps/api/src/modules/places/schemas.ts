@@ -3,14 +3,10 @@ import { categories } from '@placesgh/categories';
 import { DistrictRef, LocalityRef, RegionRef } from '../areas/schemas';
 
 // 'education.school.shs' → ['education', 'education.school', 'education.school.shs']
-const prefixesOf = (id: string) =>
-  id.split('.').map((_, index, parts) => parts.slice(0, index + 1).join('.'));
+const prefixesOf = (id: string) => id.split('.').map((_, index, parts) => parts.slice(0, index + 1).join('.'));
 
 // Every id and group, so the docs show a dropdown and typos fail with a clear message.
-const categoryValues = [...new Set(categories.flatMap((category) => prefixesOf(category.id)))].sort() as [
-  string,
-  ...string[],
-];
+const categoryValues = [...new Set(categories.flatMap((category) => prefixesOf(category.id)))].sort() as [string, ...string[]];
 
 const IncludeUnverified = z.coerce.boolean().default(false).openapi({
   description:
@@ -23,13 +19,7 @@ export const CategoryParam = z.enum(categoryValues).openapi({
 });
 
 export const commonQuery = {
-  q: z
-    .string()
-    .trim()
-    .min(2)
-    .max(100)
-    .optional()
-    .openapi({ description: 'Search by name. Tolerates typos: `achimota`, `prempe`.' }),
+  q: z.string().trim().min(2).max(100).optional().openapi({ description: 'Search by name. Tolerates typos: `achimota`, `prempe`.' }),
   near: z
     .string()
     .regex(/^-?\d+(\.\d+)?,\s*-?\d+(\.\d+)?$/, 'use "lat,lng", e.g. 5.6037,-0.1870')
@@ -46,10 +36,7 @@ export const commonQuery = {
     .default(2000)
     .openapi({ description: 'Search radius in metres when `near` is set (max 50 km).' }),
   region: z.string().optional().openapi({ description: 'Region id or slug', example: 'greater-accra' }),
-  district: z
-    .string()
-    .optional()
-    .openapi({ description: 'District id or slug', example: 'accra-metropolitan' }),
+  district: z.string().optional().openapi({ description: 'District id or slug', example: 'accra-metropolitan' }),
   locality: z
     .string()
     .regex(/^gh_lc_[0-9a-z]{12}$/)
@@ -75,26 +62,14 @@ export const commonQuery = {
     .max(1)
     .optional()
     .openapi({ description: 'Only places with at least this confidence (0–1).' }),
-  has_image: z.coerce
-    .boolean()
-    .optional()
-    .openapi({ description: 'Only places that have a photo (`has_image=true`).' }),
+  has_image: z.coerce.boolean().optional().openapi({ description: 'Only places that have a photo (`has_image=true`).' }),
   include_unverified: IncludeUnverified,
   updated_since: z.iso
     .datetime()
     .optional()
     .openapi({ description: 'Only places changed since this time (ISO 8601). For keeping a copy in sync.' }),
-  limit: z.coerce
-    .number()
-    .int()
-    .min(1)
-    .max(100)
-    .default(20)
-    .openapi({ description: 'Results per page (max 100).' }),
-  cursor: z
-    .string()
-    .optional()
-    .openapi({ description: 'The `next_cursor` from the previous page. Not used with `near` or `q`.' }),
+  limit: z.coerce.number().int().min(1).max(100).default(20).openapi({ description: 'Results per page (max 100).' }),
+  cursor: z.string().optional().openapi({ description: 'The `next_cursor` from the previous page. Not used with `near` or `q`.' }),
 };
 
 export const ListPlacesQuery = z.object({ category: CategoryParam.optional(), ...commonQuery });
@@ -141,8 +116,7 @@ export const PlaceSchema = z
         'The name to show people. Usually the same as `name`; a church branch named only after its denomination gets its area added, e.g. "ICGC, Osu".',
     }),
     alt_names: z.array(z.string()).openapi({
-      description:
-        'Other names sources use for this place, e.g. "Korle-Bu Teaching Hospital". Searched by `q`.',
+      description: 'Other names sources use for this place, e.g. "Korle-Bu Teaching Hospital". Searched by `q`.',
     }),
     category: z.string().openapi({ description: 'See `GET /v1/categories`.' }),
     location: z.object({ lat: z.number(), lng: z.number() }),

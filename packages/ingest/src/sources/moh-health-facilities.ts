@@ -89,8 +89,7 @@ function attributesOf(row: Row, name: string, category: string) {
 
   if (category === 'health.hospital') {
     const emergency = hospitalEmergency({}, `${name} (${row.Type})`);
-    if (emergency)
-      Object.assign(attributes, { emergency: emergency.emergency, emergency_from: emergency.from });
+    if (emergency) Object.assign(attributes, { emergency: emergency.emergency, emergency_from: emergency.from });
   }
 
   return attributes;
@@ -108,10 +107,7 @@ function toFacility(row: Row): Facility | null {
 
 // The list has no ids, so a facility is known by where the list says it is.
 const sourceIdOf = (row: Row) =>
-  createHash('sha1')
-    .update([row.Region, row.District, row.FacilityName, row.Town].map(lowerKey).join('|'))
-    .digest('hex')
-    .slice(0, 16);
+  createHash('sha1').update([row.Region, row.District, row.FacilityName, row.Town].map(lowerKey).join('|')).digest('hex').slice(0, 16);
 
 function toRecord(facility: Facility, category: string): SourceRecord {
   const { row, name, location } = facility;

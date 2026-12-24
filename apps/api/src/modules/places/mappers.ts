@@ -16,9 +16,7 @@ function toArea(row: PlaceRow) {
   return {
     region: row.regionId ? { id: row.regionId, name: row.regionName! } : null,
     district: row.districtId ? { id: row.districtId, name: row.districtName!, type: row.districtType } : null,
-    locality: row.localityId
-      ? { id: row.localityId, name: row.localityName!, type: row.localityType! }
-      : null,
+    locality: row.localityId ? { id: row.localityId, name: row.localityName!, type: row.localityType! } : null,
     neighbourhood: row.neighbourhoodId ? { id: row.neighbourhoodId, name: row.neighbourhoodName! } : null,
   };
 }

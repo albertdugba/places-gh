@@ -65,12 +65,6 @@ describe('Church of Pentecost names', () => {
     'Church Pentecost',
   ];
   for (const name of cop) test(name, () => assert.equal(denominationFromName(name), 'church_of_pentecost'));
-  const other = [
-    'Pentecost Apostolic Mission Church',
-    'E.A Pentecost Church',
-    'Pentecostal Revival Church',
-    'Copenhagen House',
-  ];
-  for (const name of other)
-    test(`not: ${name}`, () => assert.notEqual(denominationFromName(name), 'church_of_pentecost'));
+  const other = ['Pentecost Apostolic Mission Church', 'E.A Pentecost Church', 'Pentecostal Revival Church', 'Copenhagen House'];
+  for (const name of other) test(`not: ${name}`, () => assert.notEqual(denominationFromName(name), 'church_of_pentecost'));
 });

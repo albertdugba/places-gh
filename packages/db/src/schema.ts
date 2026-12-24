@@ -27,33 +27,13 @@ export const adminLevel = pgEnum('admin_level', ['region', 'district', 'sub_dist
 
 export const assemblyType = pgEnum('assembly_type', ['metropolitan', 'municipal', 'district']);
 
-export const localityType = pgEnum('locality_type', [
-  'city',
-  'town',
-  'village',
-  'hamlet',
-  'suburb',
-  'neighbourhood',
-  'quarter',
-]);
+export const localityType = pgEnum('locality_type', ['city', 'town', 'village', 'hamlet', 'suburb', 'neighbourhood', 'quarter']);
 
 export const placeStatus = pgEnum('place_status', ['active', 'possibly_closed', 'closed']);
 
-export const verificationLevel = pgEnum('verification_level', [
-  'unverified',
-  'corroborated',
-  'field_verified',
-  'official',
-]);
+export const verificationLevel = pgEnum('verification_level', ['unverified', 'corroborated', 'field_verified', 'official']);
 
-export const reportIssue = pgEnum('report_issue', [
-  'closed',
-  'wrong_location',
-  'wrong_name',
-  'wrong_category',
-  'duplicate',
-  'other',
-]);
+export const reportIssue = pgEnum('report_issue', ['closed', 'wrong_location', 'wrong_name', 'wrong_category', 'duplicate', 'other']);
 
 export const LOCKABLE_FIELDS = ['name', 'category', 'location', 'status'] as const;
 export type LockableField = (typeof LOCKABLE_FIELDS)[number];

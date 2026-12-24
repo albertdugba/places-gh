@@ -80,9 +80,7 @@ const words = (text: string) => text.split(' ').filter(Boolean);
 function namesFor(denomination: Denomination): string[] {
   const official = DENOMINATIONS[denomination].name.replace(/\(.*?\)/g, '');
 
-  return [...(ALIASES[denomination] ?? []), official, SHORT_NAMES[denomination] ?? ''].sort(
-    (a, b) => b.length - a.length,
-  );
+  return [...(ALIASES[denomination] ?? []), official, SHORT_NAMES[denomination] ?? ''].sort((a, b) => b.length - a.length);
 }
 
 // "ICGC" and "International Central Gospel Church" are generic;

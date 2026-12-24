@@ -225,8 +225,7 @@ export const colorFor = (category: string, theme: Theme) => {
 const LABEL_MIX = { light: ['#000000', 0.28], dark: ['#ffffff', 0.12] } as const;
 
 function mixHex(hex: string, withHex: string, amount: number) {
-  const channels = (value: string) =>
-    [1, 3, 5].map((start) => Number.parseInt(value.slice(start, start + 2), 16));
+  const channels = (value: string) => [1, 3, 5].map((start) => Number.parseInt(value.slice(start, start + 2), 16));
   const [from, to] = [channels(hex), channels(withHex)];
   const mixed = from.map((channel, index) => Math.round(channel + (to[index]! - channel) * amount));
 
@@ -266,9 +265,7 @@ function drawCircle(ctx: CanvasRenderingContext2D, size: number, fill: string, r
 }
 
 async function loadGlyph(icon: string) {
-  const svg = svgOf(icon)
-    .replaceAll('currentColor', GLYPH_COLOR)
-    .replace('stroke-width="2"', 'stroke-width="2.4"');
+  const svg = svgOf(icon).replaceAll('currentColor', GLYPH_COLOR).replace('stroke-width="2"', 'stroke-width="2.4"');
   const image = new Image();
   image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   await image.decode();

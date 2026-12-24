@@ -20,9 +20,7 @@ export type Where = Schemas['Where'];
 
 export type ClientOptions = { baseUrl?: string; apiKey?: string };
 
-type QueryOf<P extends keyof paths> = paths[P] extends { get: { parameters: { query?: infer Q } } }
-  ? Q
-  : never;
+type QueryOf<P extends keyof paths> = paths[P] extends { get: { parameters: { query?: infer Q } } } ? Q : never;
 
 // Every path whose GET answers with a page of places, such as /v1/schools.
 type ListPath = {
@@ -37,15 +35,10 @@ type Result<T> = { data?: T; error?: unknown; response: Response };
 
 const DEFAULT_BASE_URL = 'https://api.placesgh.dev';
 
-const authHeaders = (apiKey: string | undefined): Record<string, string> =>
-  apiKey ? { Authorization: `Bearer ${apiKey}` } : {};
+const authHeaders = (apiKey: string | undefined): Record<string, string> => (apiKey ? { Authorization: `Bearer ${apiKey}` } : {});
 
 function toError(response: Response, body: { error?: { code?: string; message?: string } } | undefined) {
-  return new PlacesGHError(
-    response.status,
-    body?.error?.code ?? 'unknown',
-    body?.error?.message ?? response.statusText,
-  );
+  return new PlacesGHError(response.status, body?.error?.code ?? 'unknown', body?.error?.message ?? response.statusText);
 }
 
 async function unwrap<T>(pending: Promise<Result<T>>): Promise<T> {
@@ -93,9 +86,7 @@ export function createClient({ baseUrl = DEFAULT_BASE_URL, apiKey }: ClientOptio
 
     where: (lat: number, lng: number) => unwrap(api.GET('/v1/where', { params: { query: { lat, lng } } })),
     regions: () => unwrap(api.GET('/v1/regions')),
-    districts: (query: QueryOf<'/v1/districts'> = {}) =>
-      unwrap(api.GET('/v1/districts', { params: { query } })),
-    localities: (query: QueryOf<'/v1/localities'> = {}) =>
-      unwrap(api.GET('/v1/localities', { params: { query } })),
+    districts: (query: QueryOf<'/v1/districts'> = {}) => unwrap(api.GET('/v1/districts', { params: { query } })),
+    localities: (query: QueryOf<'/v1/localities'> = {}) => unwrap(api.GET('/v1/localities', { params: { query } })),
   };
 }
