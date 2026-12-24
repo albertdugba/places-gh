@@ -53,6 +53,7 @@ const columns: { title: string; items: [string, string][] }[] = [
     items: [
       ['API reference', DOCS_URL],
       ['Live map', '/#playground'],
+      ['Data sources', '/#sources'],
       ['GitHub', GITHUB_URL],
       ['Contribute', `${GITHUB_URL}/blob/main/CONTRIBUTING.md`],
       ['Licence', `${GITHUB_URL}/blob/main/LICENSE`],
@@ -63,8 +64,6 @@ const columns: { title: string; items: [string, string][] }[] = [
 
 <footer class="footer">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="PlacesGH home"><Logo /> PlacesGH</a>
-
     <div class="cols">
       {
         columns.map((column) => (
@@ -82,27 +81,28 @@ const columns: { title: string; items: [string, string][] }[] = [
       }
     </div>
 
-    <!-- A big outline of the wordmark whose stroke fades from faint to gold,
-         left to right — the gradient line of the LangChain footer. -->
-    <svg class="mark" viewBox="0 0 1200 210" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-      <defs>
-        <!-- The Ghana flag across the word: red, gold, green — kept visible all
-             the way across, with a brighter sheen at the centre. -->
-        <linearGradient id="markFade" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#ef4450" stop-opacity="0.6" />
-          <stop offset="0.5" stop-color="#f7d58c" stop-opacity="0.72" />
-          <stop offset="1" stop-color="#5fd39a" stop-opacity="0.6" />
-        </linearGradient>
-      </defs>
-      <text
-        x="600"
-        y="162"
-        text-anchor="middle"
-        fill="none"
-        stroke="url(#markFade)"
-        stroke-width="1.1"
-        vector-effect="non-scaling-stroke">PlacesGH</text>
-    </svg>
+    <!-- A large outlined wordmark in Ghana's colours. -->
+    <div class="wordmark">
+      <Logo />
+      <svg class="mark" viewBox="0 0 1200 210" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <!-- Ghana's flag colours across the wordmark. -->
+          <linearGradient id="markFade" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#ce1126" />
+            <stop offset="0.5" stop-color="#bd8b00" />
+            <stop offset="1" stop-color="#006b3f" />
+          </linearGradient>
+        </defs>
+        <text
+          x="600"
+          y="162"
+          text-anchor="middle"
+          fill="none"
+          stroke="url(#markFade)"
+          stroke-width="2.5"
+          vector-effect="non-scaling-stroke">PlacesGH</text>
+      </svg>
+    </div>
 
     <div class="bar">
       <p class="status"><span class="dot"></span> Open data, free to use · updated {updated}</p>
@@ -118,38 +118,17 @@ const columns: { title: string; items: [string, string][] }[] = [
   .footer {
     position: relative;
     overflow: hidden;
-    /* A dark band at the foot of the light page, in the spirit of LangChain's
-       footer: the whole section switches to the dark palette. */
-    --hi: var(--d-hi);
-    --text: var(--d-text);
-    --muted: var(--d-muted);
-    --accent: var(--d-accent);
-    --line: var(--d-line);
-    --line-2: var(--d-line-2);
-    --footer-green: #5fd39a;
-    background: var(--d-bg);
-    color: var(--d-text);
-    border-top: 1px solid var(--d-line-2);
+    --footer-green: #138a57;
+    background: var(--raise);
+    color: var(--text);
+    border-top: 1px solid var(--line);
     padding-block: clamp(2.5rem, 5vw, 4rem) 2rem;
-  }
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-family: var(--mono);
-    font-size: 0.82rem;
-    color: var(--muted);
-    text-decoration: none;
-  }
-  .brand :global(svg) {
-    width: 18px;
-    height: 18px;
   }
   .cols {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 2rem;
-    margin-top: 2.5rem;
+    margin-top: 0;
   }
   .col h3 {
     margin: 0 0 1rem;
@@ -177,12 +156,24 @@ const columns: { title: string; items: [string, string][] }[] = [
   .col a:hover {
     color: var(--hi);
   }
+  .wordmark {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.5rem, 1.5vw, 1.5rem);
+    margin: clamp(2rem, 5vw, 3.5rem) 0 clamp(1.5rem, 4vw, 2.5rem);
+  }
+  .wordmark > :global(svg:first-child) {
+    width: clamp(2.5rem, 7vw, 6.5rem);
+    height: auto;
+    flex: none;
+  }
   /* A big outline of the wordmark; the stroke carries the gradient. */
   .mark {
     display: block;
-    width: 100%;
+    width: 0;
+    min-width: 0;
+    flex: 1;
     height: auto;
-    margin: clamp(2rem, 5vw, 3.5rem) 0 clamp(1.5rem, 4vw, 2.5rem);
     overflow: visible;
   }
   .mark text {
@@ -222,7 +213,7 @@ const columns: { title: string; items: [string, string][] }[] = [
     max-width: 60ch;
     font-size: 0.78rem;
     line-height: 1.5;
-    color: color-mix(in srgb, var(--muted) 80%, transparent);
+    color: var(--muted);
   }
   .fine a {
     color: inherit;

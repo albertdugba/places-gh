@@ -174,7 +174,7 @@ const data = {
 
   const dots = buildDots();
 
-  let colors = { dot: '#808080', hot: '#0a0a0a', line: '#6b6b6b' };
+  let colors = { dot: '#a0a0a0', hot: '#6dcf9f', line: '#a0a0a0' };
 
   // Pale dots vanish on the cream page, so the light theme starts them darker.
   let baseAlpha = 0.14;
@@ -183,9 +183,9 @@ const data = {
     const style = getComputedStyle(root);
 
     colors = {
-      dot: style.getPropertyValue('--accent').trim(),
-      hot: style.getPropertyValue('--hi').trim(),
-      line: style.getPropertyValue('--muted').trim(),
+      dot: style.getPropertyValue('--map-dot').trim(),
+      hot: style.getPropertyValue('--map-hot').trim(),
+      line: style.getPropertyValue('--map-dot').trim(),
     };
     baseAlpha = document.documentElement.dataset.theme === 'light' ? 0.3 : 0.14;
   }
@@ -359,7 +359,7 @@ const data = {
 
   function drawPulses(query: Query, elapsed: number, fade: number) {
     const [x, y] = query.at as [number, number];
-    ctx.strokeStyle = colors.dot;
+    ctx.strokeStyle = colors.hot;
 
     for (const lag of PULSE_LAGS) {
       const progress = (elapsed - lag) / PULSE_MS;
@@ -373,7 +373,7 @@ const data = {
   }
 
   function drawResult(x: number, y: number, progress: number, fade: number) {
-    ctx.fillStyle = colors.dot;
+    ctx.fillStyle = colors.hot;
     ctx.globalAlpha = 0.22 * progress * fade;
     circle(x, y, 4.5 * progress);
     ctx.fill();
@@ -519,9 +519,15 @@ const data = {
 
 <style>
   .live {
+    --map-dot: #a0a0a0;
+    --map-hot: #6dcf9f;
     position: relative;
     width: 100%;
     perspective: 1400px;
+  }
+  :global([data-theme="light"]) .live {
+    --map-dot: #555555;
+    --map-hot: #087a4a;
   }
   .tilt {
     position: absolute;
@@ -572,8 +578,8 @@ const data = {
   .method {
     padding: 0.1rem 0.4rem;
     border-radius: 5px;
-    background: color-mix(in srgb, var(--accent) 16%, transparent);
-    color: var(--accent);
+    background: color-mix(in srgb, var(--map-hot) 13%, transparent);
+    color: var(--map-hot);
     font-size: 0.82em;
     font-weight: 600;
     letter-spacing: 0.06em;

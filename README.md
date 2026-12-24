@@ -13,8 +13,8 @@ PlacesGH is an independent open-source project, not affiliated with or endorsed 
 
 <table>
   <tr>
-    <td width="72%"><img src="docs/images/live-map.webp" alt="The live map: schools near Accra on satellite imagery, listed nearest first"></td>
-    <td width="28%"><img src="docs/images/phone.webp" alt="The live map on a phone, with a place card open above the list"></td>
+    <td width="72%"><img src="docs/images/live-map-current.jpg" alt="PlacesGH's satellite map showing schools in Accra, with a selected school's details"></td>
+    <td width="28%"><img src="docs/images/phone-current.jpg" alt="PlacesGH's mobile map showing nearby schools and search filters"></td>
   </tr>
   <tr>
     <td align="center">Try the API on a live map</td>

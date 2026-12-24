@@ -417,29 +417,29 @@ const panels = examples.map(toPanel);
 
   /* A black console in both themes: the dark palette, set on the console itself. */
   .console {
-    --panel: #0b0a08;
-    --raise: #1a1712;
+    --panel: #0b0b0b;
+    --raise: #191919;
     --hi: var(--d-hi);
     --text: var(--d-text);
-    --muted: #b6ab94; /* raised from the page's muted for contrast on black */
+    --muted: #b8b8b8;
     --syn-key: #8cc8ff; /* keys, parameter names */
     --syn-str: #a8e0a0; /* strings */
     --syn-num: #ffb86b; /* numbers */
     --syn-lit: #d4a6ff; /* true, false, null; keywords */
     --syn-fn: #7ee0d6; /* methods */
-    --syn-punc: #8d8573; /* braces, commas */
+    --syn-punc: #999999; /* braces, commas */
     --accent: var(--d-accent);
-    --line: rgb(247 213 140 / 0.16);
-    --card-line: rgb(233 223 200 / 0.15);
-    --card-line-strong: rgb(233 223 200 / 0.26);
-    --card-head: #121009;
+    --line: rgb(255 255 255 / 0.16);
+    --card-line: rgb(255 255 255 / 0.15);
+    --card-line-strong: rgb(255 255 255 / 0.26);
+    --card-head: #121212;
     font-family: var(--mono);
     background: var(--panel);
-    border-color: #0b0a08;
+    border-color: #0b0b0b;
     color: var(--text);
   }
   :global([data-theme='dark']) .console {
-    border-color: rgb(233 223 200 / 0.1);
+    border-color: rgb(255 255 255 / 0.1);
   }
 
   /* Example picker and language toggle */

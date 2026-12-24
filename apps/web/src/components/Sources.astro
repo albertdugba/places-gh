@@ -1,0 +1,177 @@
+---
+import { GITHUB_URL } from '../config';
+
+const sources = [
+  {
+    name: 'OpenStreetMap',
+    description: 'Places, map features and boundaries contributed by people around the world.',
+    licence: 'ODbL 1.0',
+    href: 'https://www.openstreetmap.org/copyright',
+  },
+  {
+    name: 'Overture Maps',
+    description: 'Additional place records from the open Overture Maps dataset.',
+    licence: 'CDLA Permissive 2.0',
+    href: 'https://overturemaps.org/',
+  },
+  {
+    name: 'Ghana Ministry of Health',
+    description: 'A public health facility list from around 2016, published on data.gov.gh.',
+    licence: 'CC BY 4.0',
+    href: 'https://data.gov.gh/dataset/health-facility-ghana',
+  },
+  {
+    name: 'Community contributions',
+    description: 'Places and corrections contributed to the project for review.',
+    licence: 'ODbL 1.0',
+    href: `${GITHUB_URL}/tree/main/data/community`,
+  },
+];
+---
+
+<section id="sources" class="sources" aria-labelledby="sources-heading">
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <p class="eyebrow">OPEN DATA, WITH CONTEXT</p>
+        <h2 id="sources-heading">Where the data comes from.</h2>
+      </div>
+      <p class="intro-copy">
+        PlacesGH brings together open sources to make places in Ghana easier to find and build with.
+        You can trace a place back to the sources that contributed to it.
+      </p>
+    </div>
+
+    <div class="source-list" aria-label="Data sources">
+      {sources.map((source) => (
+        <a class="source" href={source.href}>
+          <span class="source-name">{source.name}</span>
+          <span class="source-description">{source.description}</span>
+          <span class="source-licence">{source.licence}</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </div>
+
+    <div class="notes">
+      <div>
+        <h3>How it comes together</h3>
+        <ol class="steps">
+          <li><strong>Collect</strong><span>Import places from the open datasets above.</span></li>
+          <li><strong>Check &amp; match</strong><span>Standardise fields, validate records and match possible duplicates by source ID, name and distance.</span></li>
+          <li><strong>Locate</strong><span>Assign places to their region, district and locality where available.</span></li>
+        </ol>
+        <p class="limitations">
+          Each place retains source references in the API. Coverage varies, and names, locations or
+          opening details can be incomplete or out of date. Check individual source licences when reusing data.
+        </p>
+        <a class="text-link" href={`${GITHUB_URL}/blob/main/docs/guide/data-and-contributing.md`}>
+          Read about the data <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <div>
+        <h3>Know a place we should fix?</h3>
+        <p>
+          On the map, use <strong>Add</strong> for a missing place or select a place and choose
+          <strong>Report a problem</strong>. Suggestions are reviewed before they appear.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="/#playground">Suggest a change <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href={`${GITHUB_URL}/issues/new?title=Data%20source%20suggestion`}>Suggest a source <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sources {
+    border-top: 1px solid var(--line);
+  }
+  .intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: end;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+  .eyebrow {
+    margin: 0 0 1.1rem;
+    color: var(--muted);
+    font: 0.72rem/1.4 var(--mono);
+    letter-spacing: 0.06em;
+  }
+  h2 { max-width: 13ch; }
+  .intro-copy {
+    max-width: 46ch;
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.08rem;
+    line-height: 1.65;
+  }
+  .source-list {
+    border-top: 1px solid var(--line-2);
+  }
+  .source {
+    display: grid;
+    grid-template-columns: minmax(12rem, 1fr) minmax(0, 1.5fr) minmax(9rem, auto) auto;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.35rem 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .source-name {
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--hi);
+  }
+  .source-description {
+    max-width: 55ch;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .source-licence { color: var(--muted); font: 0.72rem/1.4 var(--mono); }
+  .arrow, .text-link span { color: #087a4a; }
+  .arrow { transition: transform 0.15s ease; }
+  .source:hover .arrow { transform: translate(3px, -3px); }
+  .source:hover .source-name { text-decoration: underline; text-underline-offset: 4px; }
+  .notes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    margin-top: clamp(3rem, 6vw, 5rem);
+  }
+  .notes h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .notes p {
+    max-width: 54ch;
+    margin: 1rem 0 1.4rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .notes strong { color: var(--text); font-weight: 600; }
+  .steps { list-style: none; padding: 0; margin: 1.4rem 0 0; display: grid; gap: 0.9rem; }
+  .steps li { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
+  .steps strong { color: var(--text); }
+  .notes .limitations { font-size: 0.9rem; }
+  .text-link {
+    color: var(--text);
+    font: 0.8rem/1.5 var(--mono);
+    text-decoration: none;
+  }
+  .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+  @media (max-width: 700px) {
+    .intro, .notes { grid-template-columns: 1fr; }
+    .intro { gap: 1.25rem; }
+    .source { grid-template-columns: 1fr auto; gap: 0.4rem 1rem; }
+    .source-description { grid-column: 1; grid-row: 2; }
+    .source-licence { grid-column: 1; grid-row: 3; }
+    .arrow { grid-column: 2; grid-row: 1 / 4; }
+  }
+</style>
