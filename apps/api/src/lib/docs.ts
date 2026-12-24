@@ -63,6 +63,15 @@ core parameters, so you only learn them once:
   \`alt_names\`. \`GET /v1/places/{id}\` lists every source.
 - \`GET /v1/places/{id}\` adds \`sources\`: where the data came from, and its license
 
+## Banks and financial institutions
+
+Branches of banks, savings & loans and microfinance companies carry an \`institution\`
+object inside \`attributes\` with the institution's name, type, a logo path (served from the
+PlacesGH site) and — for banks
+where it is confirmed — the USSD banking code and SWIFT/BIC. Codes that could not be
+verified are left out rather than guessed. Every institution is cross-checked against the
+Bank of Ghana register of licensed institutions.
+
 ## Errors
 
 Errors use HTTP status codes and one shape:
@@ -74,6 +83,9 @@ Code is MIT. Place data comes mostly from **OpenStreetMap** (© OpenStreetMap
 contributors, [ODbL](https://opendatacommons.org/licenses/odbl/)). If you use it,
 credit OpenStreetMap. Found a mistake? Fix it on [openstreetmap.org](https://www.openstreetmap.org)
 and PlacesGH picks it up on the next import.
+
+Institution logos are the trademarks of their respective owners, shown only to identify a
+branch, and are not part of the open dataset or its licence.
 `.trim();
 
 // Sections in the docs sidebar, in this order.

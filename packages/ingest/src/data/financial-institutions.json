@@ -1,0 +1,522 @@
+[
+  {
+    "slug": "absa-bank-ghana",
+    "name": "Absa Bank Ghana",
+    "type": "bank",
+    "logo": "/logos/absa-bank-ghana.png",
+    "aliases": ["Absa", "Absa Bank", "Barclays"],
+    "swift": "BARCGHAC"
+  },
+  {
+    "slug": "access-bank-ghana",
+    "name": "Access Bank Ghana",
+    "type": "bank",
+    "logo": "/logos/access-bank-ghana.png",
+    "aliases": ["Access Bank", "Access"],
+    "ussd": "*901#",
+    "swift": "ABNGGHAC"
+  },
+  {
+    "slug": "agricultural-development-bank",
+    "name": "Agricultural Development Bank",
+    "type": "bank",
+    "logo": "/logos/agricultural-development-bank.png",
+    "aliases": ["Agricultural Development Bank", "ADB", "ADB Bank"],
+    "ussd": "*767#"
+  },
+  {
+    "slug": "bank-of-africa-ghana",
+    "name": "Bank of Africa Ghana",
+    "type": "bank",
+    "logo": "/logos/bank-of-africa-ghana.png",
+    "aliases": ["Bank of Africa", "BOA"]
+  },
+  {
+    "slug": "calbank",
+    "name": "CalBank",
+    "type": "bank",
+    "logo": "/logos/calbank.png",
+    "aliases": ["CalBank", "Cal Bank", "CAL Bank"]
+  },
+  {
+    "slug": "consolidated-bank-ghana",
+    "name": "Consolidated Bank Ghana",
+    "type": "bank",
+    "logo": "/logos/consolidated-bank-ghana.png",
+    "aliases": ["Consolidated Bank Ghana", "Consolidated Bank", "CBG"],
+    "ussd": "*924#"
+  },
+  {
+    "slug": "ecobank-ghana",
+    "name": "Ecobank Ghana",
+    "type": "bank",
+    "logo": "/logos/ecobank-ghana.png",
+    "aliases": ["Ecobank", "Eco Bank"],
+    "ussd": "*770#",
+    "swift": "ECOCGHAC"
+  },
+  {
+    "slug": "fidelity-bank-ghana",
+    "name": "Fidelity Bank Ghana",
+    "type": "bank",
+    "logo": "/logos/fidelity-bank-ghana.png",
+    "aliases": ["Fidelity Bank", "Fidelity"],
+    "ussd": "*776#",
+    "swift": "FBLIGHAC"
+  },
+  {
+    "slug": "first-atlantic-bank",
+    "name": "First Atlantic Bank",
+    "type": "bank",
+    "logo": "/logos/first-atlantic-bank.png",
+    "aliases": ["First Atlantic Bank", "First Atlantic"]
+  },
+  {
+    "slug": "first-bank-ghana",
+    "name": "First Bank Ghana",
+    "type": "bank",
+    "logo": "/logos/first-bank-ghana.png",
+    "aliases": ["FirstBank", "First Bank", "FBN", "FBNBank"],
+    "ussd": "*894#"
+  },
+  {
+    "slug": "first-national-bank-ghana",
+    "name": "First National Bank Ghana",
+    "type": "bank",
+    "logo": "/logos/first-national-bank-ghana.png",
+    "aliases": ["First National Bank", "FNB"]
+  },
+  {
+    "slug": "gcb-bank",
+    "name": "GCB Bank",
+    "type": "bank",
+    "logo": "/logos/gcb-bank.png",
+    "aliases": ["GCB Bank", "GCB", "Ghana Commercial Bank"],
+    "ussd": "*422#",
+    "swift": "GHCBGHAC"
+  },
+  {
+    "slug": "guaranty-trust-bank-ghana",
+    "name": "Guaranty Trust Bank Ghana",
+    "type": "bank",
+    "logo": "/logos/guaranty-trust-bank-ghana.png",
+    "aliases": ["GT Bank", "GTBank", "Guaranty Trust", "GTCO", "GTB"],
+    "ussd": "*737#",
+    "swift": "GTBIGHAC"
+  },
+  {
+    "slug": "national-investment-bank",
+    "name": "National Investment Bank",
+    "type": "bank",
+    "logo": "/logos/national-investment-bank.png",
+    "aliases": ["National Investment Bank", "NIB"],
+    "swift": "NIBGGHAC"
+  },
+  {
+    "slug": "omnibsic-bank-ghana",
+    "name": "OmniBSIC Bank Ghana",
+    "type": "bank",
+    "logo": "/logos/omnibsic-bank-ghana.png",
+    "aliases": ["OmniBSIC", "Omni BSIC", "OmniBank"]
+  },
+  {
+    "slug": "prudential-bank",
+    "name": "Prudential Bank",
+    "type": "bank",
+    "logo": "/logos/prudential-bank.png",
+    "aliases": ["Prudential Bank", "Prudential"],
+    "swift": "PUBKGHAC"
+  },
+  {
+    "slug": "republic-bank-ghana",
+    "name": "Republic Bank Ghana",
+    "type": "bank",
+    "logo": "/logos/republic-bank-ghana.png",
+    "aliases": ["Republic Bank", "Republic", "HFC Bank"],
+    "swift": "HFCAGHAC"
+  },
+  {
+    "slug": "societe-generale-ghana",
+    "name": "Societe Generale Ghana",
+    "type": "bank",
+    "logo": "/logos/societe-generale-ghana.png",
+    "aliases": ["Societe Generale", "Société Générale", "SG Ghana", "SG-SSB", "SG SSB"]
+  },
+  {
+    "slug": "stanbic-bank-ghana",
+    "name": "Stanbic Bank Ghana",
+    "type": "bank",
+    "logo": "/logos/stanbic-bank-ghana.png",
+    "aliases": ["Stanbic Bank", "Stanbic"],
+    "ussd": "*715#",
+    "swift": "SBICGHAC"
+  },
+  {
+    "slug": "standard-chartered-bank-ghana",
+    "name": "Standard Chartered Bank Ghana",
+    "type": "bank",
+    "logo": "/logos/standard-chartered-bank-ghana.png",
+    "aliases": ["Standard Chartered", "StanChart", "SCB"],
+    "ussd": "*977#",
+    "swift": "SCBLGHAC"
+  },
+  {
+    "slug": "united-bank-for-africa-ghana",
+    "name": "United Bank for Africa Ghana",
+    "type": "bank",
+    "logo": "/logos/united-bank-for-africa-ghana.png",
+    "aliases": ["UBA", "United Bank for Africa"],
+    "ussd": "*822#"
+  },
+  {
+    "slug": "universal-merchant-bank-ghana",
+    "name": "Universal Merchant Bank Ghana",
+    "type": "bank",
+    "logo": "/logos/universal-merchant-bank-ghana.png",
+    "aliases": ["Universal Merchant Bank", "UMB", "Merchant Bank"]
+  },
+  {
+    "slug": "zenith-bank-ghana",
+    "name": "Zenith Bank Ghana",
+    "type": "bank",
+    "logo": "/logos/zenith-bank-ghana.png",
+    "aliases": ["Zenith Bank", "Zenith"],
+    "ussd": "*966#"
+  },
+  {
+    "slug": "afro-arab-microfinance",
+    "name": "Afro-Arab Microfinance",
+    "type": "microfinance",
+    "logo": "/logos/afro-arab-microfinance.png",
+    "aliases": ["Afro-Arab Microfinance", "Afro-Arab"]
+  },
+  {
+    "slug": "albrim-microfinance",
+    "name": "Albrim Microfinance",
+    "type": "microfinance",
+    "logo": "/logos/albrim-microfinance.png",
+    "aliases": ["Albrim Microfinance", "Albrim"]
+  },
+  {
+    "slug": "bidvest-microfinance",
+    "name": "Bidvest Microfinance",
+    "type": "microfinance",
+    "logo": "/logos/bidvest-microfinance.png",
+    "aliases": ["Bidvest Microfinance", "Bidvest"]
+  },
+  {
+    "slug": "boston-premier-microfinance",
+    "name": "Boston Premier Microfinance",
+    "type": "microfinance",
+    "logo": "/logos/boston-premier-microfinance.png",
+    "aliases": ["Boston Premier Microfinance", "Boston Premier"]
+  },
+  {
+    "slug": "cagl-group-microfinance",
+    "name": "CAGL Group - Microfinance",
+    "type": "microfinance",
+    "logo": "/logos/cagl-group-microfinance.png",
+    "aliases": ["CAGL Group - Microfinance", "CAGL Group -"]
+  },
+  {
+    "slug": "cashpoint-microfinance",
+    "name": "Cashpoint Microfinance",
+    "type": "microfinance",
+    "logo": "/logos/cashpoint-microfinance.png",
+    "aliases": ["Cashpoint Microfinance", "Cashpoint"]
+  },
+  {
+    "slug": "cidan-capital-microfinance",
+    "name": "CIDAN Capital Microfinance",
+    "type": "microfinance",
+    "logo": "/logos/cidan-capital-microfinance.png",
+    "aliases": ["CIDAN Capital Microfinance", "CIDAN Capital"]
+  },
+  {
+    "slug": "cran-microfinance",
+    "name": "CRAN Microfinance",
+    "type": "microfinance",
+    "logo": "/logos/cran-microfinance.png",
+    "aliases": ["CRAN Microfinance", "CRAN"]
+  },
+  {
+    "slug": "dci-microfinance",
+    "name": "Dci Microfinance",
+    "type": "microfinance",
+    "logo": "/logos/dci-microfinance.png",
+    "aliases": ["Dci Microfinance", "Dci"]
+  },
+  {
+    "slug": "equity-focus-microfinance",
+    "name": "Equity Focus Microfinance",
+    "type": "microfinance",
+    "logo": "/logos/equity-focus-microfinance.png",
+    "aliases": ["Equity Focus Microfinance", "Equity Focus"]
+  },
+  {
+    "slug": "family-trust-capital-microfinance",
+    "name": "Family Trust Capital Microfinance",
+    "type": "microfinance",
+    "logo": "/logos/family-trust-capital-microfinance.png",
+    "aliases": ["Family Trust Capital Microfinance", "Family Trust Capital"]
+  },
+  {
+    "slug": "maroon-capital-microfinance",
+    "name": "Maroon Capital Microfinance",
+    "type": "microfinance",
+    "logo": "/logos/maroon-capital-microfinance.png",
+    "aliases": ["Maroon Capital Microfinance", "Maroon Capital"]
+  },
+  {
+    "slug": "principal-capital-microfinance",
+    "name": "Principal Capital Microfinance",
+    "type": "microfinance",
+    "logo": "/logos/principal-capital-microfinance.png",
+    "aliases": ["Principal Capital Microfinance", "Principal Capital"]
+  },
+  {
+    "slug": "solis-microfinance",
+    "name": "Solis Microfinance",
+    "type": "microfinance",
+    "logo": "/logos/solis-microfinance.png",
+    "aliases": ["Solis Microfinance", "Solis"]
+  },
+  {
+    "slug": "stegenor-microfinance",
+    "name": "Stegenor Microfinance",
+    "type": "microfinance",
+    "logo": "/logos/stegenor-microfinance.png",
+    "aliases": ["Stegenor Microfinance", "Stegenor"]
+  },
+  {
+    "slug": "success-for-people-microfinance",
+    "name": "Success For People Microfinance",
+    "type": "microfinance",
+    "logo": "/logos/success-for-people-microfinance.png",
+    "aliases": ["Success For People Microfinance", "Success For People"]
+  },
+  {
+    "slug": "tailored-solutions-microfinance",
+    "name": "Tailored Solutions Microfinance",
+    "type": "microfinance",
+    "logo": "/logos/tailored-solutions-microfinance.png",
+    "aliases": ["Tailored Solutions Microfinance", "Tailored Solutions"]
+  },
+  {
+    "slug": "talent-microfinance-services",
+    "name": "Talent Microfinance Services",
+    "type": "microfinance",
+    "logo": "/logos/talent-microfinance-services.png",
+    "aliases": ["Talent Microfinance Services", "Talent"]
+  },
+  {
+    "slug": "the-mint-microfinance",
+    "name": "The Mint Microfinance",
+    "type": "microfinance",
+    "logo": "/logos/the-mint-microfinance.png",
+    "aliases": ["The Mint Microfinance", "The Mint"]
+  },
+  {
+    "slug": "tiger-force-microfinance",
+    "name": "Tiger Force Microfinance",
+    "type": "microfinance",
+    "logo": "/logos/tiger-force-microfinance.png",
+    "aliases": ["Tiger Force Microfinance", "Tiger Force"]
+  },
+  {
+    "slug": "universal-microfinance",
+    "name": "Universal Microfinance",
+    "type": "microfinance",
+    "logo": "/logos/universal-microfinance.png",
+    "aliases": ["Universal Microfinance", "Universal"]
+  },
+  {
+    "slug": "bank-of-ghana",
+    "name": "Bank of Ghana",
+    "type": "other",
+    "logo": "/logos/bank-of-ghana.png",
+    "aliases": ["Bank of Ghana"]
+  },
+  {
+    "slug": "abii-national-savings-and-loans",
+    "name": "ABii National Savings and Loans",
+    "type": "savings_loans",
+    "logo": "/logos/abii-national-savings-and-loans.png",
+    "aliases": ["ABii National Savings and Loans", "ABii National"]
+  },
+  {
+    "slug": "adehyeman-savings-and-loans",
+    "name": "Adehyeman Savings and Loans Company",
+    "type": "savings_loans",
+    "logo": "/logos/adehyeman-savings-and-loans.png",
+    "aliases": ["Adehyeman Savings and Loans Company", "Adehyeman"]
+  },
+  {
+    "slug": "advans-ghana-savings-and-loans",
+    "name": "Advans Ghana Savings and Loans",
+    "type": "savings_loans",
+    "logo": "/logos/advans-ghana-savings-and-loans.png",
+    "aliases": ["Advans Ghana Savings and Loans", "Advans Ghana"]
+  },
+  {
+    "slug": "affinity-ghana-savings-and-loans",
+    "name": "Affinity Ghana Savings and Loans",
+    "type": "savings_loans",
+    "logo": "/logos/affinity-ghana-savings-and-loans.png",
+    "aliases": ["Affinity Ghana Savings and Loans", "Affinity Ghana"]
+  },
+  {
+    "slug": "asa-savings-and-loans-company",
+    "name": "Asa Savings and Loans Company",
+    "type": "savings_loans",
+    "logo": "/logos/asa-savings-and-loans-company.png",
+    "aliases": ["Asa Savings and Loans Company", "Asa"]
+  },
+  {
+    "slug": "bayport-savings-and-loans",
+    "name": "Bayport Savings and Loans",
+    "type": "savings_loans",
+    "logo": "/logos/bayport-savings-and-loans.png",
+    "aliases": ["Bayport Savings and Loans", "Bayport"]
+  },
+  {
+    "slug": "best-point-savings-and-loans",
+    "name": "Best Point Savings and Loans",
+    "type": "savings_loans",
+    "logo": "/logos/best-point-savings-and-loans.png",
+    "aliases": ["Best Point Savings and Loans", "Best Point"]
+  },
+  {
+    "slug": "bond-savings-and-loans",
+    "name": "Bond Savings and Loans",
+    "type": "savings_loans",
+    "logo": "/logos/bond-savings-and-loans.png",
+    "aliases": ["Bond Savings and Loans", "Bond"]
+  },
+  {
+    "slug": "brac-ghana-savings-and-loans",
+    "name": "BRAC Ghana Savings and Loans",
+    "type": "savings_loans",
+    "logo": "/logos/brac-ghana-savings-and-loans.png",
+    "aliases": ["BRAC Ghana Savings and Loans", "BRAC Ghana"]
+  },
+  {
+    "slug": "direct-savings-and-loans",
+    "name": "Direct Savings and Loans",
+    "type": "savings_loans",
+    "logo": "/logos/direct-savings-and-loans.png",
+    "aliases": ["Direct Savings and Loans", "Direct"]
+  },
+  {
+    "slug": "equity-savings-and-loans",
+    "name": "Equity Savings and Loans",
+    "type": "savings_loans",
+    "logo": "/logos/equity-savings-and-loans.png",
+    "aliases": ["Equity Savings and Loans", "Equity"]
+  },
+  {
+    "slug": "golden-link-savings-and-loans",
+    "name": "Golden Link Savings and Loans",
+    "type": "savings_loans",
+    "logo": "/logos/golden-link-savings-and-loans.png",
+    "aliases": ["Golden Link Savings and Loans", "Golden Link"]
+  },
+  {
+    "slug": "golden-pride-savings-and-loans",
+    "name": "Golden Pride Savings and Loans",
+    "type": "savings_loans",
+    "logo": "/logos/golden-pride-savings-and-loans.png",
+    "aliases": ["Golden Pride Savings and Loans", "Golden Pride"]
+  },
+  {
+    "slug": "izwe-savings-and-loans",
+    "name": "Izwe Savings and Loans",
+    "type": "savings_loans",
+    "logo": "/logos/izwe-savings-and-loans.png",
+    "aliases": ["Izwe Savings and Loans", "Izwe"]
+  },
+  {
+    "slug": "jins-savings-and-loans",
+    "name": "Jins Savings and Loans",
+    "type": "savings_loans",
+    "logo": "/logos/jins-savings-and-loans.png",
+    "aliases": ["Jins Savings and Loans", "Jins"]
+  },
+  {
+    "slug": "letshego-savings-and-loans",
+    "name": "Letshego Savings and Loans",
+    "type": "savings_loans",
+    "logo": "/logos/letshego-savings-and-loans.png",
+    "aliases": ["Letshego Savings and Loans", "Letshego"]
+  },
+  {
+    "slug": "multi-credit-savings-and-loans-co",
+    "name": "Multi Credit Savings and Loans Co",
+    "type": "savings_loans",
+    "logo": "/logos/multi-credit-savings-and-loans-co.png",
+    "aliases": ["Multi Credit Savings and Loans Co", "Multi Credit"]
+  },
+  {
+    "slug": "opportunity-international-savings-and-loans-co",
+    "name": "Opportunity International Savings and Loans Co",
+    "type": "savings_loans",
+    "logo": "/logos/opportunity-international-savings-and-loans-co.png",
+    "aliases": ["Opportunity International Savings and Loans Co", "Opportunity International"]
+  },
+  {
+    "slug": "pacific-savings-and-loans-co",
+    "name": "Pacific Savings and Loans Co",
+    "type": "savings_loans",
+    "logo": "/logos/pacific-savings-and-loans-co.png",
+    "aliases": ["Pacific Savings and Loans Co", "Pacific"]
+  },
+  {
+    "slug": "pan-african-savings-and-loans",
+    "name": "Pan-African Savings and Loans Company",
+    "type": "savings_loans",
+    "logo": "/logos/pan-african-savings-and-loans.png",
+    "aliases": ["Pan-African Savings and Loans Company", "Pan-African"]
+  },
+  {
+    "slug": "progress-savings-and-loans",
+    "name": "Progress Savings and Loans",
+    "type": "savings_loans",
+    "logo": "/logos/progress-savings-and-loans.png",
+    "aliases": ["Progress Savings and Loans", "Progress"]
+  },
+  {
+    "slug": "services-integrity-savings-and-loans",
+    "name": "Services Integrity Savings and Loans",
+    "type": "savings_loans",
+    "logo": "/logos/services-integrity-savings-and-loans.png",
+    "aliases": ["Services Integrity Savings and Loans", "Services Integrity"]
+  },
+  {
+    "slug": "sic-life-savings-and-loans",
+    "name": "SIC Life Savings and Loans",
+    "type": "savings_loans",
+    "logo": "/logos/sic-life-savings-and-loans.png",
+    "aliases": ["SIC Life Savings and Loans", "SIC Life"]
+  },
+  {
+    "slug": "sinapi-aba-savings-and-loans",
+    "name": "Sinapi Aba Savings and Loans Company",
+    "type": "savings_loans",
+    "logo": "/logos/sinapi-aba-savings-and-loans.png",
+    "aliases": ["Sinapi Aba Savings and Loans Company", "Sinapi Aba"]
+  },
+  {
+    "slug": "the-seed-funds-savings-and-loans",
+    "name": "The Seed Funds Savings and Loans",
+    "type": "savings_loans",
+    "logo": "/logos/the-seed-funds-savings-and-loans.png",
+    "aliases": ["The Seed Funds Savings and Loans", "The Seed Funds"]
+  },
+  {
+    "slug": "utrak-savings-and-loans",
+    "name": "Utrak Savings and Loans",
+    "type": "savings_loans",
+    "logo": "/logos/utrak-savings-and-loans.png",
+    "aliases": ["Utrak Savings and Loans", "Utrak"]
+  }
+]
