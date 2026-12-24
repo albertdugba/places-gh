@@ -1,0 +1,37 @@
+# Quality gate for @placesgh/sdk: typecheck, build, test, and verify the
+# published package resolves correctly for ESM, CJS and bundlers.
+name: SDK
+
+on:
+  pull_request:
+    paths:
+      - packages/sdk/**
+      - .github/workflows/sdk.yml
+  push:
+    branches: [main]
+    paths:
+      - packages/sdk/**
+      - .github/workflows/sdk.yml
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm --filter @placesgh/sdk typecheck
+      - run: pnpm --filter @placesgh/sdk build
+      - run: pnpm --filter @placesgh/sdk test
+
+      # Fails if the package's exports/types are misconfigured for any consumer.
+      - name: Verify package exports
+        run: pnpm --filter @placesgh/sdk check:exports

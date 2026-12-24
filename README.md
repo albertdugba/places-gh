@@ -51,6 +51,25 @@ curl "localhost:3000/v1/where?lat=5.6505&lng=-0.1862"
 
 The full reference is at `/docs` while the API runs.
 
+## TypeScript SDK
+
+[`@placesgh/sdk`](packages/sdk) is a fully typed client — its types come from the API's own OpenAPI document, so they can't drift from the server. It runs in Node, browsers and edge runtimes, and the public API needs no key.
+
+```bash
+npm install @placesgh/sdk
+```
+
+```ts
+import { createClient } from '@placesgh/sdk';
+
+const placesgh = createClient();
+
+const banks = await placesgh.banks({ near: '5.5576,-0.1744', radius: 3000 }); // near Labone, Accra
+const place = await placesgh.places.get('gh_pl_wa2hqstwr429');
+```
+
+See [`packages/sdk`](packages/sdk) for every method and the options.
+
 ## Run it
 
 You need [Docker](https://www.docker.com/products/docker-desktop/).

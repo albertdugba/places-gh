@@ -77,6 +77,7 @@ export function createClient({ baseUrl = DEFAULT_BASE_URL, apiKey }: ClientOptio
     banks: list('/v1/banks'),
     atms: list('/v1/atms'),
     forexBureaus: list('/v1/forex-bureaus'),
+    mobileMoney: list('/v1/mobile-money'),
 
     hospitals: list('/v1/hospitals'),
     clinics: list('/v1/clinics'),
