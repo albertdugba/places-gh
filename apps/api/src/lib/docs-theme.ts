@@ -1,65 +1,67 @@
-// Styles the Scalar API reference to match the website: warm near-black with
-// gold tints in dark mode, cream in light mode, Geist and Geist Mono.
+// Styles the Scalar API reference to match the website's black-and-white theme:
+// near-black in dark mode, off-white in light mode, grey accents, Manrope and
+// Geist Mono. The one touch of colour is a muted green for success, as on the
+// site's live map.
 export const DOCS_CSS = `
-@import url('https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5/index.css');
+@import url('https://cdn.jsdelivr.net/npm/@fontsource-variable/manrope@5/index.css');
 @import url('https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css');
 
 :root {
-  --scalar-font: 'Geist Variable', system-ui, sans-serif;
+  --scalar-font: 'Manrope Variable', system-ui, sans-serif;
   --scalar-font-code: 'Geist Mono Variable', ui-monospace, Menlo, monospace;
   --scalar-radius: 4px;
   --scalar-radius-lg: 8px;
   --scalar-radius-xl: 10px;
 }
 .dark-mode {
-  --scalar-background-1: #0a0907;
-  --scalar-background-2: #12100c;
-  --scalar-background-3: #19160f;
-  --scalar-background-accent: rgb(242 193 78 / 0.12);
-  --scalar-color-1: #fbf5e6;
-  --scalar-color-2: #c9bea6;
-  --scalar-color-3: #9d917a;
-  --scalar-color-accent: #f2c14e;
-  --scalar-border-color: rgb(242 193 78 / 0.14);
-  --scalar-sidebar-background-1: #0a0907;
-  --scalar-sidebar-color-1: #fbf5e6;
-  --scalar-sidebar-color-2: #9d917a;
-  --scalar-sidebar-border-color: rgb(242 193 78 / 0.14);
-  --scalar-sidebar-item-hover-background: rgb(242 193 78 / 0.06);
-  --scalar-sidebar-item-active-background: rgb(242 193 78 / 0.12);
-  --scalar-sidebar-color-active: #f2c14e;
-  --scalar-sidebar-search-background: #12100c;
-  --scalar-sidebar-search-border-color: rgb(242 193 78 / 0.2);
-  --scalar-button-1: #f6ecd6;
-  --scalar-button-1-color: #0a0907;
-  --scalar-button-1-hover: #e9dfc8;
+  --scalar-background-1: #0a0a0a;
+  --scalar-background-2: #141414;
+  --scalar-background-3: #1e1e1e;
+  --scalar-background-accent: rgb(255 255 255 / 0.08);
+  --scalar-color-1: #f4f4f4;
+  --scalar-color-2: #b0b0b0;
+  --scalar-color-3: #808080;
+  --scalar-color-accent: #e4e4e4;
+  --scalar-border-color: rgb(255 255 255 / 0.12);
+  --scalar-sidebar-background-1: #0a0a0a;
+  --scalar-sidebar-color-1: #f4f4f4;
+  --scalar-sidebar-color-2: #808080;
+  --scalar-sidebar-border-color: rgb(255 255 255 / 0.12);
+  --scalar-sidebar-item-hover-background: rgb(255 255 255 / 0.05);
+  --scalar-sidebar-item-active-background: rgb(255 255 255 / 0.08);
+  --scalar-sidebar-color-active: #f4f4f4;
+  --scalar-sidebar-search-background: #141414;
+  --scalar-sidebar-search-border-color: rgb(255 255 255 / 0.14);
+  --scalar-button-1: #f4f4f4;
+  --scalar-button-1-color: #0a0a0a;
+  --scalar-button-1-hover: #e0e0e0;
   --scalar-color-green: #5fd39a;
-  --scalar-color-blue: #f2c14e;
+  --scalar-color-blue: #cfcfcf;
 }
 .light-mode {
-  --scalar-background-1: #faf6ec;
-  --scalar-background-2: #f2ecdd;
-  --scalar-background-3: #e9e1cd;
-  --scalar-background-accent: rgb(143 101 0 / 0.1);
-  --scalar-color-1: #0b0a08;
-  --scalar-color-2: #4a4234;
-  --scalar-color-3: #74695a;
-  --scalar-color-accent: #8f6500;
-  --scalar-border-color: rgb(42 37 27 / 0.12);
-  --scalar-sidebar-background-1: #faf6ec;
-  --scalar-sidebar-color-1: #0b0a08;
-  --scalar-sidebar-color-2: #74695a;
-  --scalar-sidebar-border-color: rgb(42 37 27 / 0.12);
-  --scalar-sidebar-item-hover-background: rgb(42 37 27 / 0.05);
-  --scalar-sidebar-item-active-background: rgb(143 101 0 / 0.1);
-  --scalar-sidebar-color-active: #8f6500;
+  --scalar-background-1: #f6f6f6;
+  --scalar-background-2: #efefef;
+  --scalar-background-3: #e6e6e6;
+  --scalar-background-accent: rgb(0 0 0 / 0.05);
+  --scalar-color-1: #171717;
+  --scalar-color-2: #4a4a4a;
+  --scalar-color-3: #6e6e6e;
+  --scalar-color-accent: #333333;
+  --scalar-border-color: rgb(0 0 0 / 0.12);
+  --scalar-sidebar-background-1: #f6f6f6;
+  --scalar-sidebar-color-1: #171717;
+  --scalar-sidebar-color-2: #6e6e6e;
+  --scalar-sidebar-border-color: rgb(0 0 0 / 0.1);
+  --scalar-sidebar-item-hover-background: rgb(0 0 0 / 0.04);
+  --scalar-sidebar-item-active-background: rgb(0 0 0 / 0.06);
+  --scalar-sidebar-color-active: #111111;
   --scalar-sidebar-search-background: #ffffff;
-  --scalar-sidebar-search-border-color: rgb(42 37 27 / 0.2);
-  --scalar-button-1: #16130d;
-  --scalar-button-1-color: #faf6ec;
-  --scalar-button-1-hover: #2a251b;
+  --scalar-sidebar-search-border-color: rgb(0 0 0 / 0.18);
+  --scalar-button-1: #171717;
+  --scalar-button-1-color: #f6f6f6;
+  --scalar-button-1-hover: #2a2a2a;
   --scalar-color-green: #138a57;
-  --scalar-color-blue: #8f6500;
+  --scalar-color-blue: #444444;
 }
 /* Thin, large headings like the website. */
 .section-header h1, .section-header h2, h1.section-header-label, .introduction-section h1 {

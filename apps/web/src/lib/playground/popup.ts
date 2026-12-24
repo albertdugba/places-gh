@@ -6,36 +6,11 @@ import { syncSelectedResult } from './results';
 import type { Place, Playground } from './types';
 import { closeWhere } from './where';
 
-const MOTION_MS = 240;
-const motion = new WeakMap<Playground['popup'], { frame?: number; timer?: number }>();
-
-function cancelMotion(popup: Playground['popup']) {
-  const pending = motion.get(popup);
-  if (pending?.frame !== undefined) cancelAnimationFrame(pending.frame);
-  if (pending?.timer !== undefined) clearTimeout(pending.timer);
-  motion.delete(popup);
-}
-
 export function closePlace(playground: Playground) {
   const { popup } = playground;
-  const bubble = popup.getElement();
-  const surface = bubble?.querySelector<HTMLElement>('.mapboxgl-popup-content, .maplibregl-popup-content');
-  if (!bubble || !surface || !popup.isOpen()) return;
+  if (!popup.isOpen()) return;
   syncSelectedResult(playground);
-  cancelMotion(popup);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    popup.remove();
-    return;
-  }
-  surface.classList.add('bubble-morph');
-  surface.getBoundingClientRect();
-  surface.classList.remove('bubble-open');
-  surface.classList.add('bubble-closing');
-  const timer = window.setTimeout(() => {
-    if (popup.getElement() === bubble && surface.classList.contains('bubble-closing')) popup.remove();
-    motion.delete(popup);
-  }, MOTION_MS);
-  motion.set(popup, { timer });
+  popup.remove();
 }
 
 const textHtml = (place: Place) =>
@@ -106,9 +81,8 @@ async function showPhoto({ popup }: Playground, place: Place, card: HTMLElement,
   image.src = photo.src;
 }
 
-export function showPlace(playground: Playground, place: Place, animate = true) {
+export function showPlace(playground: Playground, place: Place) {
   const { lat, lng } = place.location;
-  cancelMotion(playground.popup);
   closeWhere(playground);
   playground.sheet?.show('peek');
   playground.popup
@@ -121,20 +95,6 @@ export function showPlace(playground: Playground, place: Place, animate = true) 
     syncSelectedResult(playground, place.id);
     const surface = card.querySelector<HTMLElement>('.mapboxgl-popup-content, .maplibregl-popup-content');
     surface?.style.setProperty('--bubble-accent', colorFor(place.category, 'dark'));
-    surface?.classList.remove('bubble-open', 'bubble-closing');
-    if (surface && animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      surface.classList.add('bubble-morph');
-      // Flush the initial state so a second selection starts at its new marker.
-      surface.getBoundingClientRect();
-      const frame = requestAnimationFrame(() => {
-        surface.classList.add('bubble-open');
-        motion.delete(playground.popup);
-      });
-      motion.set(playground.popup, { frame });
-    } else if (surface) {
-      surface.classList.remove('bubble-morph');
-      surface.classList.add('bubble-open');
-    }
   }
   card?.querySelector('[data-bubble-close]')?.addEventListener('click', () => closePlace(playground));
   card?.querySelector('[data-popup-report]')?.addEventListener('click', () => playground.report?.(place));
