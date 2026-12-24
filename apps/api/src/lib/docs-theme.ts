@@ -37,6 +37,8 @@ export const DOCS_CSS = `
   --scalar-button-1-hover: #e0e0e0;
   --scalar-color-green: #5fd39a;
   --scalar-color-blue: #cfcfcf;
+  --pgh-method-get: #5fd39a;
+  --pgh-method-post: #6ba5f7;
 }
 .light-mode {
   --scalar-background-1: #f6f6f6;
@@ -62,10 +64,26 @@ export const DOCS_CSS = `
   --scalar-button-1-hover: #2a2a2a;
   --scalar-color-green: #138a57;
   --scalar-color-blue: #444444;
+  --pgh-method-get: #138a57;
+  --pgh-method-post: #1d6fe0;
 }
-/* Thin, large headings like the website. */
+/* Large headings, a touch bolder than the site's thin weight. */
 .section-header h1, .section-header h2, h1.section-header-label, .introduction-section h1 {
-  font-weight: 300 !important;
+  font-weight: 500 !important;
   letter-spacing: -0.03em;
+}
+/* Slightly bolder sidebar navigation labels. */
+.scalar-sidebar-button {
+  font-weight: 500 !important;
+}
+/* HTTP method badges keep conventional colours (GET green, POST blue) so the
+   endpoint list is easy to scan — the one place colour is allowed here. */
+.sidebar-heading-type[style*="--scalar-color-blue"],
+.endpoint-method[style*="--scalar-color-blue"] {
+  color: var(--pgh-method-get) !important;
+}
+.sidebar-heading-type[style*="--scalar-color-green"],
+.endpoint-method[style*="--scalar-color-green"] {
+  color: var(--pgh-method-post) !important;
 }
 `;

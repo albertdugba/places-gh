@@ -2,7 +2,7 @@
 # tags that map to it (used by the importer).
 - id: finance.bank
   name: Bank
-  description: Bank branch (universal bank, rural/community bank)
+  description: Bank, savings & loans or microfinance branch (universal and rural/community banks, savings & loans and microfinance companies)
   osm: { amenity: bank }
   attributes: [operator, brand, opening_hours]
 
