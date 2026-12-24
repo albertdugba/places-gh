@@ -179,7 +179,7 @@ function openListedPlace(playground: Playground, event: MouseEvent) {
     zoom: Math.max(playground.map.getZoom(), 15),
     offset: playground.sheet?.placeOffset() ?? [0, 0],
   });
-  showPlace(playground, place, event.detail !== 0);
+  showPlace(playground, place);
 }
 
 // Selects reload at once; typing waits for a pause.

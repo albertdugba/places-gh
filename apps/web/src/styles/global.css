@@ -208,6 +208,12 @@ code {
   margin-inline: auto;
 }
 
+@media (max-width: 640px) {
+  .wrap {
+    width: min(100% - 1.5rem, var(--max));
+  }
+}
+
 section {
   padding-block: clamp(5rem, 12vw, 10rem);
 }
