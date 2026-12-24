@@ -3,17 +3,7 @@ import { classifyHealth, hospitalEmergency, inferOwnership } from './classify-he
 import { type OsmPlace, type Tags, toOsmRecords } from './osm-records';
 import { overpassGhana, pickTags } from './overpass';
 
-const KEPT_TAGS = [
-  'operator',
-  'operator:type',
-  'brand',
-  'emergency',
-  'beds',
-  'opening_hours',
-  'healthcare:speciality',
-  'phone',
-  'website',
-] as const;
+const KEPT_TAGS = ['operator', 'operator:type', 'brand', 'emergency', 'beds', 'healthcare:speciality'] as const;
 
 const QUERY = `
       nwr["amenity"~"^(hospital|clinic|doctors|pharmacy|dentist)$"](area.gh);

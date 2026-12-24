@@ -165,6 +165,9 @@
       "brand": "Ecobank",
       "operator": "Ecobank Ghana PLC",
       "opening_hours": "Mo-Fr 08:30-16:00; Sa 09:00-14:00; PH off",
+      "phone": ["+233302681146"],
+      "website": "https://ecobank.com/gh",
+      "has_atm": true,
       "institution": {
         "name": "Ecobank Ghana",
         "slug": "ecobank-ghana",

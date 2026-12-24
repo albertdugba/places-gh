@@ -3,7 +3,7 @@ import { classifyShopping, classifyTelecom, classifyTourism, networkOf } from '.
 import { type OsmPlace, type Tags, toOsmRecords } from './osm-records';
 import { overpassGhana, pickTags } from './overpass';
 
-const KEPT_TAGS = ['stars', 'rooms', 'operator', 'brand', 'phone', 'website', 'opening_hours', 'heritage', 'wikidata'] as const;
+const KEPT_TAGS = ['stars', 'rooms', 'operator', 'brand', 'heritage', 'wikidata'] as const;
 
 // Another importer owns these: a school with a museum, a hospital's pharmacy.
 const OWNED_ELSEWHERE =
