@@ -1,0 +1,56 @@
+# Runs the Drizzle migrations against a throwaway PostGIS database and fails if
+# any of them don't apply cleanly from an empty schema. This gates merges so a
+# broken or missing migration never reaches the branch Dekka deploys. It does
+# not touch any real database; applying migrations to production happens on
+# Dekka at deploy time (the service's pre-deploy command), not here.
+name: DB migrations
+
+on:
+  pull_request:
+    paths:
+      - packages/db/**
+      - .github/workflows/migrate.yml
+  push:
+    branches: [main]
+    paths:
+      - packages/db/**
+      - .github/workflows/migrate.yml
+
+permissions:
+  contents: read
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+
+    # A fresh PostGIS matching the production major version and the local image,
+    # thrown away when the job ends.
+    services:
+      postgres:
+        image: imresamu/postgis:16-3.5
+        env:
+          POSTGRES_USER: placesgh
+          POSTGRES_PASSWORD: placesgh
+          POSTGRES_DB: placesgh
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U placesgh -h 127.0.0.1"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 30
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      # Applies every migration in order against the empty database.
+      - name: Apply migrations
+        run: pnpm --filter @placesgh/db exec tsx src/migrate.ts
+        env:
+          DATABASE_URL: postgres://placesgh:placesgh@localhost:5432/placesgh
