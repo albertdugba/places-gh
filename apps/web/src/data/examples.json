@@ -16,6 +16,9 @@
           "id": "gh_pl_kqjwfrnqh8sv",
           "name": "Armed Forces Senior High/Technical School",
           "display_name": "Armed Forces Senior High/Technical School",
+          "alt_names": [
+            "Armed Forces Senior High Technical School"
+          ],
           "category": "education.school.shs",
           "location": {
             "lat": 6.6921547,
@@ -42,15 +45,19 @@
             }
           },
           "attributes": {
+            "email": [
+              "armedforceskumasishst@ges.gov.gh"
+            ],
+            "phone": "+233553562961",
             "website": "http://afshts.edu.gh/",
             "operator": "Ghana Education Service",
             "isced:level": "3",
             "operator:type": "public"
           },
           "status": "active",
-          "verification": "unverified",
-          "confidence": 0.6,
-          "updated_at": "2026-12-21T14:25:04.173Z",
+          "verification": "corroborated",
+          "confidence": 0.78,
+          "updated_at": "2026-12-24T14:30:37.169Z",
           "distance_m": 694
         }
       ]
@@ -61,6 +68,12 @@
         "source_id": "way/614482168",
         "license": "ODbL-1.0",
         "url": "https://www.openstreetmap.org/way/614482168"
+      },
+      {
+        "source": "overture",
+        "source_id": "d9234676-b1f2-41b6-86d1-a8655e616396",
+        "license": "CDLA-Permissive-2.0",
+        "url": "https://explore.overturemaps.org/#16/6.69343984/-1.62973807"
       }
     ]
   },
@@ -172,13 +185,22 @@
           "digital_address": "WS-247-1701",
           "attributes": {
             "brand": "National Investment Bank",
+            "email": [
+              "takoradi.branch@nib-ghana.com"
+            ],
+            "phone": [
+              "+233 30 265 0569",
+              "+233 30 265 0570"
+            ],
+            "has_atm": true,
+            "website": "https://www.nib-ghana.com",
             "operator": "National Investment Bank Limited",
             "opening_hours": "Mo-Fr 08:30-16:00; PH off"
           },
           "status": "active",
           "verification": "unverified",
           "confidence": 0.6,
-          "updated_at": "2026-12-21T16:23:31.980Z",
+          "updated_at": "2026-12-24T13:50:44.224Z",
           "distance_m": 224
         }
       ]
@@ -205,13 +227,13 @@
     "response": {
       "data": [
         {
-          "id": "gh_pl_jcxb392b38zb",
-          "name": "Komfo Anokye Teaching Hospital",
-          "display_name": "Komfo Anokye Teaching Hospital",
+          "id": "gh_pl_bewwrx3sc1z1",
+          "name": "Maternal and Child Health Hospital",
+          "display_name": "Maternal and Child Health Hospital",
           "category": "health.hospital",
           "location": {
-            "lat": 6.6967953,
-            "lng": -1.6297951
+            "lat": 6.69316,
+            "lng": -1.62531
           },
           "area": {
             "region": {
@@ -234,27 +256,24 @@
             }
           },
           "attributes": {
-            "website": "http://www.kathhsp.org",
-            "wikidata": "Q6428308",
-            "emergency": "yes",
             "ownership": "government",
-            "emergency_from": "tag",
-            "ownership_from": "name"
+            "facility_type": "Hospital",
+            "ownership_from": "moh_list"
           },
           "status": "active",
           "verification": "unverified",
-          "confidence": 0.55,
-          "updated_at": "2026-12-21T16:31:51.993Z",
-          "distance_m": 920
+          "confidence": 0.4,
+          "updated_at": "2026-12-22T15:20:33.405Z",
+          "distance_m": 286
         }
       ]
     },
     "sources": [
       {
-        "source": "osm",
-        "source_id": "way/556253601",
-        "license": "ODbL-1.0",
-        "url": "https://www.openstreetmap.org/way/556253601"
+        "source": "moh",
+        "source_id": "9a0933ff5e84ae6c",
+        "license": "CC-BY-4.0",
+        "url": "https://data.gov.gh/dataset/health-facility-ghana"
       }
     ]
   },
@@ -300,10 +319,13 @@
               "name": "Airport City"
             }
           },
+          "attributes": {
+            "phone": "+233302773906"
+          },
           "status": "active",
-          "verification": "unverified",
-          "confidence": 0.55,
-          "updated_at": "2026-12-21T16:17:20.144Z",
+          "verification": "corroborated",
+          "confidence": 0.75,
+          "updated_at": "2026-12-23T17:46:45.905Z",
           "distance_m": 1221
         }
       ]
@@ -314,6 +336,12 @@
         "source_id": "node/30729986",
         "license": "ODbL-1.0",
         "url": "https://www.openstreetmap.org/node/30729986"
+      },
+      {
+        "source": "overture",
+        "source_id": "9c302e23-7056-41b8-93c5-b391733cdac7",
+        "license": "CDLA-Permissive-2.0",
+        "url": "https://explore.overturemaps.org/#16/5.60833801/-0.17670398"
       }
     ]
   },
@@ -359,10 +387,16 @@
             "heritage": "1",
             "wikidata": "Q478471"
           },
+          "image": {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/St%20Jago.JPG?width=1024",
+            "source": "wikidata",
+            "license": "Public domain",
+            "attribution": "Wikimedia Commons"
+          },
           "status": "active",
           "verification": "unverified",
           "confidence": 0.55,
-          "updated_at": "2026-12-21T19:05:01.158Z",
+          "updated_at": "2026-12-24T00:22:29.458Z",
           "distance_m": 19
         }
       ]

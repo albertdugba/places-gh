@@ -946,9 +946,9 @@ const cities: [string, string][] = [
     display: grid;
     grid-template-columns: 30px 1fr auto;
     align-items: center;
-    gap: 1px 11px;
+    gap: 2px 11px;
     width: 100%;
-    padding: 8px 14px 8px 12px;
+    padding: 12px 14px 12px 12px;
     border: 0;
     background: none;
     text-align: left;
@@ -1391,7 +1391,9 @@ const cities: [string, string][] = [
       right: 10px;
       bottom: auto;
     }
-    .hint,
+    .hint {
+      display: none;
+    }
     .where {
       top: 106px;
       left: 10px;

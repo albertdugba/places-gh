@@ -178,8 +178,7 @@ const categories = ['Education', 'Worship', 'Banking', 'Health', 'Public service
     position: relative;
     overflow: hidden;
   }
-  /* A soft gold aura behind the map, and a faint top hairline of light: quiet
-     depth in the calm, high-contrast spirit of a Linear hero. */
+  /* A soft neutral wash adds depth behind the map. */
   .hero::before {
     content: "";
     position: absolute;
@@ -245,6 +244,10 @@ const categories = ['Education', 'Worship', 'Banking', 'Health', 'Public service
     width: 13px;
     height: 13px;
   }
+  :global([data-theme="light"]) .oss .icon {
+    background: #e2f1e8;
+    color: #006b3f;
+  }
   .oss b {
     font-weight: 500;
     color: var(--hi);
@@ -275,8 +278,14 @@ const categories = ['Education', 'Worship', 'Banking', 'Health', 'Public service
     color: var(--muted);
   }
   .made::before {
-    content: "◉ ";
-    color: var(--accent);
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 4px;
+    margin-right: 0.6rem;
+    vertical-align: middle;
+    border-radius: 2px;
+    background: linear-gradient(to right, #ce1126 0 33.33%, #e5b800 33.33% 66.66%, #006b3f 66.66%);
   }
   .map {
     margin: 0;
@@ -313,6 +322,7 @@ const categories = ['Education', 'Worship', 'Banking', 'Health', 'Public service
   }
   .snapshot-heading a:hover { color: var(--accent); }
   .snapshot-heading a span { color: var(--accent); }
+  :global([data-theme="light"]) .snapshot-heading a span { color: #006b3f; }
   .strip {
     list-style: none;
     margin: 0;
