@@ -50,7 +50,6 @@ test('a non-2xx response throws a PlacesGHError carrying status and code', async
 
   await assert.rejects(
     () => placesgh.regions(),
-    (err: unknown) =>
-      err instanceof PlacesGHError && err.status === 400 && err.code === 'bad_request',
+    (err: unknown) => err instanceof PlacesGHError && err.status === 400 && err.code === 'bad_request',
   );
 });

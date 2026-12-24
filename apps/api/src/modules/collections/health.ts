@@ -33,8 +33,7 @@ const ownershipParam = {
     }),
 };
 
-const ownershipFilter = (ownership?: string) =>
-  ownership ? { attributeIn: { ownership: splitList(ownership) } } : {};
+const ownershipFilter = (ownership?: string) => (ownership ? { attributeIn: { ownership: splitList(ownership) } } : {});
 
 function hospitalFilters(ownership?: string, emergency?: 'yes'): PlaceFilters {
   const filters = ownershipFilter(ownership);
@@ -98,10 +97,7 @@ export const pharmacies = defineCollection({
   base: { categories: Object.values(PHARMACY_TYPES) },
   example: EXAMPLES.pharmacies,
   query: {
-    type: z
-      .enum(['pharmacy', 'chemical_seller'])
-      .optional()
-      .openapi({ description: 'Only one kind.', example: 'pharmacy' }),
+    type: z.enum(['pharmacy', 'chemical_seller']).optional().openapi({ description: 'Only one kind.', example: 'pharmacy' }),
   },
   filters: (query) => (query.type ? { categories: [PHARMACY_TYPES[query.type]] } : {}),
 });

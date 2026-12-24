@@ -26,10 +26,7 @@ export type CommonQuery = {
 const GHANA_BOUNDS = { minLat: 4.5, maxLat: 11.5, minLng: -3.5, maxLng: 1.5 };
 
 const isInsideGhana = (lat: number, lng: number) =>
-  lat >= GHANA_BOUNDS.minLat &&
-  lat <= GHANA_BOUNDS.maxLat &&
-  lng >= GHANA_BOUNDS.minLng &&
-  lng <= GHANA_BOUNDS.maxLng;
+  lat >= GHANA_BOUNDS.minLat && lat <= GHANA_BOUNDS.maxLat && lng >= GHANA_BOUNDS.minLng && lng <= GHANA_BOUNDS.maxLng;
 
 function parseNear(near: string | undefined, radius: number): repo.Near | undefined {
   if (!near) return undefined;
@@ -37,19 +34,14 @@ function parseNear(near: string | undefined, radius: number): repo.Near | undefi
   const [lat, lng] = near.split(',').map((value) => Number(value.trim())) as [number, number];
 
   if (!isInsideGhana(lat, lng)) {
-    throw apiError(
-      400,
-      'bad_request',
-      `near=${near} is outside Ghana. Use "lat,lng" (latitude first), e.g. near=5.6037,-0.1870.`,
-    );
+    throw apiError(400, 'bad_request', `near=${near} is outside Ghana. Use "lat,lng" (latitude first), e.g. near=5.6037,-0.1870.`);
   }
 
   return { lat, lng, radius };
 }
 
 function assertKnownCategory(category: string | undefined) {
-  const isKnown =
-    !category || getCategory(category) || categories.some((known) => isInCategory(known.id, category));
+  const isKnown = !category || getCategory(category) || categories.some((known) => isInCategory(known.id, category));
 
   if (!isKnown) throw apiError(400, 'bad_request', `Unknown category "${category}". See GET /v1/categories.`);
 }

@@ -22,9 +22,7 @@ const DEFAULT_RADIUS_M = 150;
 
 export function matchRadius(category: string): number {
   return (
-    lookup(RADIUS_BY_CATEGORY, category) ??
-    RADIUS_BY_PATTERN.find(([pattern]) => pattern.test(category))?.[1] ??
-    DEFAULT_RADIUS_M
+    lookup(RADIUS_BY_CATEGORY, category) ?? RADIUS_BY_PATTERN.find(([pattern]) => pattern.test(category))?.[1] ?? DEFAULT_RADIUS_M
   );
 }
 
@@ -98,9 +96,7 @@ function isSameKindNearby(record: MatchInput, candidate: Candidate, radius: numb
 
 // "Ebenezer Methodist" and "Ebenezer Presbyterian" are two churches.
 function isOtherChurchBody(record: MatchInput, candidate: Candidate): boolean {
-  return Boolean(
-    record.denomination && candidate.denomination && record.denomination !== candidate.denomination,
-  );
+  return Boolean(record.denomination && candidate.denomination && record.denomination !== candidate.denomination);
 }
 
 // A pin named only after its church body is the named branch right beside it.
@@ -116,16 +112,13 @@ function isBranchOfGenericPin(record: MatchInput, candidate: Candidate): boolean
 // Names like "ATM" or "Methodist Church" are everywhere, so they only match
 // the same name practically on top of each other.
 function genericNamesAgree(record: MatchInput, otherName: string, candidate: Candidate): boolean {
-  return (
-    normalizeName(otherName) === normalizeName(record.name) && candidate.distance <= GENERIC_NAME_RADIUS_M
-  );
+  return normalizeName(otherName) === normalizeName(record.name) && candidate.distance <= GENERIC_NAME_RADIUS_M;
 }
 
 // One name's distinctive words all appear in the other's, or the names are very
 // similar overall. Sharing a single word is not enough.
 function distinctiveNamesAgree(words: string[], theirs: string[], candidate: Candidate): boolean {
-  const isSubset =
-    words.every((word) => theirs.includes(word)) || theirs.every((word) => words.includes(word));
+  const isSubset = words.every((word) => theirs.includes(word)) || theirs.every((word) => words.includes(word));
 
   return isSubset || candidate.similarity >= SIMILAR_NAMES;
 }
@@ -145,8 +138,7 @@ function namesAgree(record: MatchInput, words: string[], candidate: Candidate): 
   return agree;
 }
 
-const matchScore = (candidate: Candidate, radius: number) =>
-  candidate.similarity - candidate.distance / radius / 2;
+const matchScore = (candidate: Candidate, radius: number) => candidate.similarity - candidate.distance / radius / 2;
 
 export function decideMatch(record: MatchInput, candidates: Candidate[]): Candidate | null {
   const radius = matchRadius(record.category);
@@ -154,14 +146,10 @@ export function decideMatch(record: MatchInput, candidates: Candidate[]): Candid
 
   const matches = candidates.filter(
     (candidate) =>
-      isSameKindNearby(record, candidate, radius) &&
-      !isOtherChurchBody(record, candidate) &&
-      namesAgree(record, words, candidate),
+      isSameKindNearby(record, candidate, radius) && !isOtherChurchBody(record, candidate) && namesAgree(record, words, candidate),
   );
 
-  const ranked = matches
-    .map((candidate) => ({ candidate, score: matchScore(candidate, radius) }))
-    .sort((a, b) => b.score - a.score);
+  const ranked = matches.map((candidate) => ({ candidate, score: matchScore(candidate, radius) })).sort((a, b) => b.score - a.score);
 
   return ranked[0]?.candidate ?? null;
 }

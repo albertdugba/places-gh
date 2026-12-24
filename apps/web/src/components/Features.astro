@@ -30,8 +30,7 @@ const LABEL_BY_CATEGORY: Record<string, string> = {
 
 const isPublicService = (category: string) => /^(emergency|government|justice)\./.test(category);
 
-const denominationName = (denomination: string) =>
-  DENOMINATIONS[denomination as Denomination].name.replace(/ \(.*\)$/, '');
+const denominationName = (denomination: string) => DENOMINATIONS[denomination as Denomination].name.replace(/ \(.*\)$/, '');
 
 // What kind of place a sample row is: its denomination, type, owner or operator.
 function kindOf(row: Row) {
@@ -74,10 +73,7 @@ const blocks = [
     title: 'Places of worship',
     sub: 'Churches and mosques, by denomination.',
     points: [
-      [
-        '30 denominations',
-        'named the way Ghanaians name them: ICGC, Church of Pentecost, Lighthouse, Action Chapel.',
-      ],
+      ['30 denominations', 'named the way Ghanaians name them: ICGC, Church of Pentecost, Lighthouse, Action Chapel.'],
       ['Read from the name', 'when the map tag is missing, so “ICGC Christ Temple” is filed as ICGC.'],
       ['Mosques too', 'with Ahmadiyya, Tijaniyya, Sunni and Shia where known.'],
     ],
@@ -112,15 +108,9 @@ const blocks = [
     title: 'Health',
     sub: 'Hospitals, clinics and pharmacies.',
     points: [
-      [
-        'From teaching hospitals to CHPS',
-        'compounds, with polyclinics, maternity homes, dental and eye clinics, and labs.',
-      ],
+      ['From teaching hospitals to CHPS', 'compounds, with polyclinics, maternity homes, dental and eye clinics, and labs.'],
       ['Who runs it', 'government, mission (CHAG), quasi-government or private, where known.'],
-      [
-        'Pharmacies and chemical shops',
-        'kept apart, so you can find a pharmacist or just the nearest medicine.',
-      ],
+      ['Pharmacies and chemical shops', 'kept apart, so you can find a pharmacist or just the nearest medicine.'],
     ],
     chips: [
       ['/v1/hospitals', `${DOCS_URL}#tag/health`],
@@ -137,14 +127,8 @@ const blocks = [
     sub: 'Police, fire, courts and state offices.',
     points: [
       ['Emergency services', 'police, fire and ambulance stations, nearest first.'],
-      [
-        'State offices by agency',
-        'the nearest DVLA, passport, GRA, NIA or SSNIT office, and every district assembly.',
-      ],
-      [
-        'Courts by level',
-        'from District and Circuit courts to the High Court, Court of Appeal and Supreme Court.',
-      ],
+      ['State offices by agency', 'the nearest DVLA, passport, GRA, NIA or SSNIT office, and every district assembly.'],
+      ['Courts by level', 'from District and Circuit courts to the High Court, Court of Appeal and Supreme Court.'],
     ],
     chips: [
       ['/v1/emergency', `${DOCS_URL}#tag/emergency-services`],

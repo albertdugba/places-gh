@@ -75,10 +75,7 @@ export async function setSuggestionIssue(db: Db, id: string, issue: number) {
 }
 
 export async function suggestionIdForIssue(db: Db, issue: number) {
-  const [row] = await db
-    .select({ id: placeSuggestions.id })
-    .from(placeSuggestions)
-    .where(eq(placeSuggestions.githubIssue, issue));
+  const [row] = await db.select({ id: placeSuggestions.id }).from(placeSuggestions).where(eq(placeSuggestions.githubIssue, issue));
 
   return row?.id;
 }
@@ -125,10 +122,7 @@ export async function acceptSuggestion(db: Db, suggestionId: string) {
   await db.transaction(async (tx) => {
     await createPlace(tx, suggestion, placeId);
     await assignAreas(tx, placeId);
-    await tx
-      .update(placeSuggestions)
-      .set({ status: 'accepted', placeId })
-      .where(eq(placeSuggestions.id, suggestion.id));
+    await tx.update(placeSuggestions).set({ status: 'accepted', placeId }).where(eq(placeSuggestions.id, suggestion.id));
   });
 
   return `${suggestion.name} is now place ${placeId}`;
@@ -143,6 +137,5 @@ export async function rejectSuggestion(db: Db, suggestionId: string, reason: str
     .where(and(eq(placeSuggestions.id, suggestionId), eq(placeSuggestions.status, 'pending')))
     .returning({ id: placeSuggestions.id });
 
-  if (!rejected.length)
-    throw new ReviewError(`No pending suggestion ${suggestionId}: it may already be decided.`);
+  if (!rejected.length) throw new ReviewError(`No pending suggestion ${suggestionId}: it may already be decided.`);
 }

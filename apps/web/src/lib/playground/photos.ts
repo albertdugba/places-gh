@@ -24,17 +24,14 @@ function commonsFile(file: string): Photo {
 }
 
 async function wikidataClaims(id: string) {
-  const response = await fetch(
-    `https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${id}&props=claims&format=json&origin=*`,
-  );
+  const response = await fetch(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${id}&props=claims&format=json&origin=*`);
 
   return (await response.json()).entities?.[id]?.claims;
 }
 
 function metresBetween(point: WikidataPoint, location: Place['location']) {
   const north = (point.latitude - location.lat) * METRES_PER_DEGREE;
-  const east =
-    (point.longitude - location.lng) * METRES_PER_DEGREE * Math.cos((location.lat * Math.PI) / 180);
+  const east = (point.longitude - location.lng) * METRES_PER_DEGREE * Math.cos((location.lat * Math.PI) / 180);
 
   return Math.hypot(north, east);
 }

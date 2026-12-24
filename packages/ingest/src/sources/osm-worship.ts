@@ -13,8 +13,7 @@ const CATEGORY_BY_RELIGION: Record<string, string> = {
   muslim: 'religion.mosque',
 };
 
-const categoryOf = (religion: string | undefined) =>
-  lookup(CATEGORY_BY_RELIGION, religion) ?? 'religion.other';
+const categoryOf = (religion: string | undefined) => lookup(CATEGORY_BY_RELIGION, religion) ?? 'religion.other';
 
 // denomination is a standard key from @placesgh/categories; an OSM tag we
 // don't recognise is kept as denomination_osm.

@@ -21,9 +21,7 @@ function printSuggestion(row: PendingSuggestion) {
 
   console.log(`\n${row.id}  ${row.name}  [${row.category}]`);
   console.log(`  where   ${row.lat.toFixed(6)}, ${row.lng.toFixed(6)}  ${area}`);
-  console.log(
-    `  map     https://www.openstreetmap.org/?mlat=${row.lat}&mlon=${row.lng}#map=19/${row.lat}/${row.lng}`,
-  );
+  console.log(`  map     https://www.openstreetmap.org/?mlat=${row.lat}&mlon=${row.lng}#map=19/${row.lat}/${row.lng}`);
 
   if (row.digital_address) console.log(`  GPS     ${row.digital_address}`);
   console.log(`  sender  ${row.contributor_name ?? 'anonymous'}, ${BASIS_LABELS[row.basis]}`);

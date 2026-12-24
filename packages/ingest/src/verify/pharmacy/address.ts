@@ -5,18 +5,7 @@ import type { Licence, OurPharmacy } from './types';
 export type Fit = 'street' | 'district' | 'region-only' | 'no';
 
 // Naming one of these says little about which street a pharmacy is on.
-const BIG_CITIES = new Set([
-  'ACCRA',
-  'KUMASI',
-  'TEMA',
-  'TAKORADI',
-  'SEKONDI',
-  'TAMALE',
-  'CAPE COAST',
-  'KOFORIDUA',
-  'HO',
-  'SUNYANI',
-]);
+const BIG_CITIES = new Set(['ACCRA', 'KUMASI', 'TEMA', 'TAKORADI', 'SEKONDI', 'TAMALE', 'CAPE COAST', 'KOFORIDUA', 'HO', 'SUNYANI']);
 
 const ASSEMBLY_ABBREVIATIONS: Record<string, string> = {
   AMA: 'ACCRA',

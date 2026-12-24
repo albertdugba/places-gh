@@ -85,9 +85,7 @@ export function setUpReport(playground: Playground, restoreView: () => void) {
       element.hidden = element.dataset.when !== chosen;
     }
 
-    field<HTMLTextAreaElement>('note').placeholder = chosen
-      ? NOTE_PLACEHOLDERS[chosen]
-      : 'Anything that helps';
+    field<HTMLTextAreaElement>('note').placeholder = chosen ? NOTE_PLACEHOLDERS[chosen] : 'Anything that helps';
     error.hidden = true;
 
     if (chosen === 'wrong_location' && place) placePin(place);

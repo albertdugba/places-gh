@@ -37,21 +37,15 @@ export const toLocality = (row: LocalityRow) => ({
 });
 
 const nearestLocality = (locality: WhereRow['locality']) =>
-  locality
-    ? { id: locality.id, name: locality.name, type: locality.type, distance_m: Math.round(locality.distance) }
-    : null;
+  locality ? { id: locality.id, name: locality.name, type: locality.type, distance_m: Math.round(locality.distance) } : null;
 
 const nearestNeighbourhood = (neighbourhood: WhereRow['neighbourhood']) =>
-  neighbourhood
-    ? { id: neighbourhood.id, name: neighbourhood.name, distance_m: Math.round(neighbourhood.distance) }
-    : null;
+  neighbourhood ? { id: neighbourhood.id, name: neighbourhood.name, distance_m: Math.round(neighbourhood.distance) } : null;
 
 export const toWhere = (lat: number, lng: number, where: WhereRow) => ({
   location: { lat, lng },
   region: where.region,
-  district: where.district
-    ? { id: where.district.id, name: where.district.name, type: where.district.type }
-    : null,
+  district: where.district ? { id: where.district.id, name: where.district.name, type: where.district.type } : null,
   locality: nearestLocality(where.locality),
   neighbourhood: nearestNeighbourhood(where.neighbourhood),
 });

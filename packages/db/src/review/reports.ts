@@ -91,10 +91,7 @@ export async function setReportIssue(db: Db, id: string, issue: number) {
 }
 
 export async function reportIdForIssue(db: Db, issue: number) {
-  const [row] = await db
-    .select({ id: placeReports.id })
-    .from(placeReports)
-    .where(eq(placeReports.githubIssue, issue));
+  const [row] = await db.select({ id: placeReports.id }).from(placeReports).where(eq(placeReports.githubIssue, issue));
 
   return row?.id;
 }
@@ -174,10 +171,7 @@ async function nothingToApply(): Promise<Fix> {
   return { fields: [], describe: 'accepted; make the change by hand' };
 }
 
-const FIXES: Record<
-  Exclude<PlaceReport['issue'], 'duplicate'>,
-  (tx: Tx, report: PlaceReport) => Promise<Fix>
-> = {
+const FIXES: Record<Exclude<PlaceReport['issue'], 'duplicate'>, (tx: Tx, report: PlaceReport) => Promise<Fix>> = {
   wrong_name: rename,
   wrong_category: recategorize,
   wrong_location: move,

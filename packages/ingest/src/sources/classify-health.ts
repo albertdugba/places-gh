@@ -62,8 +62,7 @@ const SAINT = /\b(st\.?|saint)\s/i;
 const MISSION =
   /\b(catholic|methodist|presby(terian)?|anglican|sda|seventh[- ]day|adventist|baptist|pentecost|evangelical|lutheran|ahmadiyya|islamic|muslim|holy family|mission|christian (medical|health))\b/i;
 const QUASI = /\b(police|military|armed forces|37|university|ssnit|cocoa clinic|vra|ecg|gbc|ghana ports)\b/i;
-const GOVERNMENT =
-  /\b(government|municipal|metropolitan|district|regional|teaching|polyclinic|health cent(re|er)|chps|ghs)\b/i;
+const GOVERNMENT = /\b(government|municipal|metropolitan|district|regional|teaching|polyclinic|health cent(re|er)|chps|ghs)\b/i;
 
 type OwnershipGuess = { ownership: Ownership; from: 'tag' | 'name' };
 
@@ -100,10 +99,7 @@ export function inferOwnership(tags: Tags, name: string): OwnershipGuess | null 
 const EMERGENCY_BY_TYPE =
   /\b(teaching|regional|district|municipal|metropolitan|metro|general|government|gov'?t)\s+hospital\b|\bteaching hospital\b/i;
 
-export function hospitalEmergency(
-  tags: Tags,
-  name: string,
-): { emergency: 'yes' | 'no'; from: 'tag' | 'hospital_type' } | null {
+export function hospitalEmergency(tags: Tags, name: string): { emergency: 'yes' | 'no'; from: 'tag' | 'hospital_type' } | null {
   const tag = tags.emergency;
   if (tag === 'yes' || tag === 'no') return { emergency: tag, from: 'tag' };
   if (EMERGENCY_BY_TYPE.test(name)) return { emergency: 'yes', from: 'hospital_type' };

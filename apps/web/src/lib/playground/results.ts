@@ -60,8 +60,7 @@ function nameHtml(name: string, query: string) {
 }
 
 // Match the badges and accents to the map's dark palette.
-const iconHtml = (category: string) =>
-  `<span class="icon" aria-hidden="true">${svgOf(iconFor(category))}</span>`;
+const iconHtml = (category: string) => `<span class="icon" aria-hidden="true">${svgOf(iconFor(category))}</span>`;
 
 const listItemHtml = (
   place: Place,

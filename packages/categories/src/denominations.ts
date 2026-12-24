@@ -52,9 +52,7 @@ export const MUSLIM_DENOMINATIONS: Denomination[] = ['sunni', 'ahmadiyya', 'shia
 
 const isMuslim = new Set(MUSLIM_DENOMINATIONS);
 
-export const CHRISTIAN_DENOMINATIONS = DENOMINATION_KEYS.filter(
-  (denomination) => !isMuslim.has(denomination),
-);
+export const CHRISTIAN_DENOMINATIONS = DENOMINATION_KEYS.filter((denomination) => !isMuslim.has(denomination));
 
 const denominationBySpelling = new Map<string, Denomination>(
   Object.entries(DENOMINATIONS).flatMap(([key, denomination]) =>

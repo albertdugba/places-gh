@@ -25,7 +25,4 @@ const collections = [
   markets,
 ];
 
-export const collectionsRoutes = collections.reduce(
-  (router, collection) => router.route('/', collection),
-  createRouter(),
-);
+export const collectionsRoutes = collections.reduce((router, collection) => router.route('/', collection), createRouter());

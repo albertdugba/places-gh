@@ -13,11 +13,7 @@ import { addPlace, refreshSource } from './upsert/write-place';
 
 export type UpsertResult = 'added' | 'matched' | 'updated' | 'unchanged' | 'held_back';
 
-async function findOwnRecord(
-  tx: Tx,
-  source: Source,
-  record: SourceRecord,
-): Promise<ExistingRecord | undefined> {
+async function findOwnRecord(tx: Tx, source: Source, record: SourceRecord): Promise<ExistingRecord | undefined> {
   const [existing] = await tx
     .select({
       placeId: placeSources.placeId,
@@ -43,19 +39,13 @@ const matchInput = (record: SourceRecord) => ({
   denomination: (record.attributes?.denomination as string | undefined) ?? null,
 });
 
-function shouldHoldBack(
-  source: Source,
-  record: SourceRecord,
-  candidates: { distance: number; category: string }[],
-) {
+function shouldHoldBack(source: Source, record: SourceRecord, candidates: { distance: number; category: string }[]) {
   const within = source.holdBackWithin;
   const group = categoryGroup(record.category);
 
   if (!within) return false;
 
-  return candidates.some(
-    (candidate) => candidate.distance <= within && categoryGroup(candidate.category) === group,
-  );
+  return candidates.some((candidate) => candidate.distance <= within && categoryGroup(candidate.category) === group);
 }
 
 async function insertOrMatch(tx: Tx, source: Source, record: SourceRecord): Promise<UpsertResult> {
@@ -73,12 +63,7 @@ async function insertOrMatch(tx: Tx, source: Source, record: SourceRecord): Prom
   return 'added';
 }
 
-async function updateOwn(
-  tx: Tx,
-  source: Source,
-  record: SourceRecord,
-  existing: ExistingRecord,
-): Promise<UpsertResult> {
+async function updateOwn(tx: Tx, source: Source, record: SourceRecord, existing: ExistingRecord): Promise<UpsertResult> {
   const shared = await isShared(tx, existing.placeId);
   const reopened = existing.status === 'possibly_closed' && !existing.lockedFields.includes('status');
 

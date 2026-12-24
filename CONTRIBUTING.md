@@ -16,7 +16,7 @@ Add places to any `.geojson` file in [`data/community/`](data/community), or mak
 ```json
 {
   "type": "Feature",
-  "geometry": { "type": "Point", "coordinates": [-0.1753, 5.5560] },
+  "geometry": { "type": "Point", "coordinates": [-0.1753, 5.556] },
   "properties": {
     "name": "Osu Presbyterian Church",
     "category": "religion.church",

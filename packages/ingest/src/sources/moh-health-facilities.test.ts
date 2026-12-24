@@ -1,13 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import {
-  categoryOf,
-  type Facility,
-  kmFromTown,
-  placeholderPoints,
-  setAside,
-  townName,
-} from './moh-health-facilities';
+import { categoryOf, type Facility, kmFromTown, placeholderPoints, setAside, townName } from './moh-health-facilities';
 
 const facility = (town: string, lat: string, lng: string, type = 'Clinic'): Facility => ({
   row: {
@@ -66,10 +59,7 @@ describe('placeholderPoints', () => {
   });
 
   test('two facilities in one town may share a point', () => {
-    const points = placeholderPoints([
-      facility('Agbozume', '5.9', '1.0'),
-      facility('Agbozume', '5.9', '1.0'),
-    ]);
+    const points = placeholderPoints([facility('Agbozume', '5.9', '1.0'), facility('Agbozume', '5.9', '1.0')]);
 
     assert.equal(points.size, 0);
   });

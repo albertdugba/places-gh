@@ -1,5 +1,5 @@
-import { areaLine, detailLine, escapeHtml } from './format';
 import { colorFor, iconFor, svgOf } from '../map-icons';
+import { areaLine, detailLine, escapeHtml } from './format';
 import { satelliteImage, wikiPhoto } from './photos';
 import { osmEditLink } from './report';
 import { syncSelectedResult } from './results';
@@ -108,7 +108,13 @@ export function showPlace(playground: Playground, place: Place) {
   playground.sheet?.show('peek');
   playground.popup
     .setLngLat([lng, lat])
-    .setHTML('<button type="button" class="bubble-close" data-bubble-close aria-label="Close place details">×</button>' + imageHtml(place) + textHtml(place) + codesHtml(place) + moreHtml())
+    .setHTML(
+      '<button type="button" class="bubble-close" data-bubble-close aria-label="Close place details">×</button>' +
+        imageHtml(place) +
+        textHtml(place) +
+        codesHtml(place) +
+        moreHtml(),
+    )
     .addTo(playground.map);
   const card = playground.popup.getElement();
   if (card) {

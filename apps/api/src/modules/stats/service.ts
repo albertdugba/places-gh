@@ -5,8 +5,7 @@ type CategoryCount = { category: string; count: number };
 
 const total = (counts: CategoryCount[]) => counts.reduce((sum, row) => sum + row.count, 0);
 
-const totalIn = (counts: CategoryCount[], prefix: string) =>
-  total(counts.filter((row) => isInCategory(row.category, prefix)));
+const totalIn = (counts: CategoryCount[], prefix: string) => total(counts.filter((row) => isInCategory(row.category, prefix)));
 
 function highlights(counts: CategoryCount[]) {
   return {
@@ -21,11 +20,7 @@ function highlights(counts: CategoryCount[]) {
 }
 
 export async function stats() {
-  const [byCategory, areas, byRegion] = await Promise.all([
-    repo.countByCategory(),
-    repo.countAreas(),
-    repo.countByRegion(),
-  ]);
+  const [byCategory, areas, byRegion] = await Promise.all([repo.countByCategory(), repo.countAreas(), repo.countByRegion()]);
 
   return {
     places: total(byCategory),

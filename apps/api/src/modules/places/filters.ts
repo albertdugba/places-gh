@@ -28,9 +28,7 @@ function categoryConditions(filters: PlaceFilters): SQL[] {
   const conditions: SQL[] = [];
 
   if (filters.category) {
-    conditions.push(
-      or(eq(places.category, filters.category), like(places.category, `${escapeLike(filters.category)}.%`))!,
-    );
+    conditions.push(or(eq(places.category, filters.category), like(places.category, `${escapeLike(filters.category)}.%`))!);
   }
 
   if (filters.categories?.length) conditions.push(inArray(places.category, [...filters.categories]));

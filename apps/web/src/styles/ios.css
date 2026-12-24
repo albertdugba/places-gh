@@ -20,8 +20,7 @@
   --glass-edge: rgb(255 255 255 / 0.9);
   --seg-on: #fff;
   --tint: #007aff;
-  font-family:
-    -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Inter", system-ui, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Inter", system-ui, sans-serif;
   font-size: 17px;
   line-height: 1.29;
   letter-spacing: -0.41px;
@@ -359,14 +358,7 @@ button.ios-row:active {
   display: none;
 }
 /* Maps: keep attribution visible above whatever covers the bottom. */
-.app
-  .map
-  :is(
-    .mapboxgl-ctrl-bottom-left,
-    .mapboxgl-ctrl-bottom-right,
-    .maplibregl-ctrl-bottom-left,
-    .maplibregl-ctrl-bottom-right
-  ) {
+.app .map :is(.mapboxgl-ctrl-bottom-left, .mapboxgl-ctrl-bottom-right, .maplibregl-ctrl-bottom-left, .maplibregl-ctrl-bottom-right) {
   bottom: var(--map-bottom, 0px);
 }
 /* Without the frame (on phones) there is no status bar to clear. */
