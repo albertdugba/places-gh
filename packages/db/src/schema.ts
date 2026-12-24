@@ -110,6 +110,19 @@ export const localities = pgTable(
   ],
 );
 
+// A single representative photo for a place, stored as a reference (URL + licence
+// + attribution), never the bytes. Only open-licensed sources: Wikimedia Commons,
+// Wikidata (P18), the OSM `image` tag, and Mapillary (CC-BY-SA).
+export type PlaceImage = {
+  url: string;
+  source: 'wikimedia' | 'wikidata' | 'osm' | 'mapillary';
+  license: string | null;
+  attribution: string | null;
+  // Where it came from, so a correction can trace or clear it: a Commons file
+  // title, a Wikidata QID, or a Mapillary image id.
+  ref?: string;
+};
+
 export const places = pgTable(
   'places',
   {
@@ -124,6 +137,7 @@ export const places = pgTable(
     neighbourhoodId: text('neighbourhood_id').references(() => localities.id),
     digitalAddress: text('digital_address'),
     attributes: jsonb('attributes').$type<Record<string, unknown>>().notNull().default({}),
+    image: jsonb('image').$type<PlaceImage>(),
     status: placeStatus('status').notNull().default('active'),
     verification: verificationLevel('verification').notNull().default('unverified'),
     confidence: real('confidence').notNull().default(0.5),

@@ -16,6 +16,7 @@ export type CommonQuery = {
   neighbourhood?: string;
   digital_address?: string;
   min_confidence?: number;
+  has_image?: boolean;
   include_unverified: boolean;
   updated_since?: string;
   limit: number;
@@ -78,6 +79,7 @@ async function buildFilters(query: CommonQuery, extra: repo.PlaceFilters): Promi
     ...(await resolveAreaFilters(query)),
     updatedSince: query.updated_since ? new Date(query.updated_since) : undefined,
     minConfidence: query.min_confidence,
+    hasImage: query.has_image || undefined,
     includeUnverified: query.include_unverified,
     digitalAddress: normalizeDigitalAddress(query.digital_address),
   };

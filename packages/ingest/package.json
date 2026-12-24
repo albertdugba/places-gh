@@ -13,7 +13,8 @@
     "merge-duplicates": "tsx --env-file=../../.env src/merge-duplicates.ts",
     "dry-run": "tsx --env-file=../../.env src/dry-run.ts",
     "capitals": "tsx --env-file=../../.env src/areas/apply-capitals.ts",
-    "check:community": "tsx src/check-community.ts"
+    "check:community": "tsx src/check-community.ts",
+    "images": "tsx --env-file=../../.env src/images.ts"
   },
   "dependencies": {
     "@duckdb/node-api": "2.0.1-r.2",

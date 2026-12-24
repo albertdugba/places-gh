@@ -34,6 +34,14 @@ export function toPlace(row: PlaceRow) {
     area: toArea(row),
     digital_address: row.digitalAddress,
     attributes: row.attributes,
+    image: row.image
+      ? {
+          url: row.image.url,
+          source: row.image.source,
+          license: row.image.license,
+          attribution: row.image.attribution,
+        }
+      : null,
     status: row.status,
     verification: row.verification,
     confidence: roundTo2(row.confidence),

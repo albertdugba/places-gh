@@ -15,6 +15,7 @@ export type PlaceFilters = {
   brand?: string;
   digitalAddress?: string;
   attributeIn?: Record<string, readonly string[]>;
+  hasImage?: boolean;
   // Overture is useful as a discovery source, but a single, unreviewed
   // Overture record is not safe enough to navigate to by default.
   includeUnverified?: boolean;
@@ -53,6 +54,7 @@ function qualityConditions(filters: PlaceFilters): SQL[] {
 
   if (filters.updatedSince) conditions.push(gte(places.updatedAt, filters.updatedSince));
   if (filters.minConfidence !== undefined) conditions.push(gte(places.confidence, filters.minConfidence));
+  if (filters.hasImage) conditions.push(sql`${places.image} IS NOT NULL`);
   if (!filters.includeUnverified) conditions.push(publishedLocationCondition());
 
   return conditions;
