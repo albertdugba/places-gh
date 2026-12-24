@@ -2,7 +2,7 @@ import { defineSource } from '../define-source';
 import { type OsmPlace, type Tags, toOsmRecords } from './osm-records';
 import { overpassGhana, pickTags } from './overpass';
 
-const KEPT_TAGS = ['operator', 'brand', 'network', 'opening_hours', 'cash_in'] as const;
+const KEPT_TAGS = ['operator', 'brand', 'network', 'cash_in'] as const;
 
 const CATEGORY_BY_AMENITY: Record<string, string> = {
   bank: 'finance.bank',
@@ -25,14 +25,28 @@ function nameOf(tags: Tags, category: string): string | undefined {
   return brand;
 }
 
-function describeFinance(tags: Tags): OsmPlace | null {
+// Bank-specific facts derived from tags we already hold, only set when true.
+// Contact details (phone/email/website) are added for every OSM place upstream.
+function bankFlags(tags: Tags, name: string): Record<string, boolean> {
+  const flags: Record<string, boolean> = {};
+
+  if (/\bhead\s?(?:office|quarters)\b|\bhq\b/i.test(name)) flags.is_head_office = true;
+  if (tags.atm === 'yes') flags.has_atm = true;
+
+  return flags;
+}
+
+export function describeFinance(tags: Tags): OsmPlace | null {
   const category = CATEGORY_BY_AMENITY[tags.amenity ?? ''];
   if (!category) return null;
 
   const name = nameOf(tags, category);
   if (!name) return null;
 
-  return { name, category, attributes: pickTags(tags, KEPT_TAGS) };
+  const flags = category === 'finance.bank' ? bankFlags(tags, name) : {};
+  const attributes = { ...pickTags(tags, KEPT_TAGS), ...flags };
+
+  return { name, category, attributes };
 }
 
 export default defineSource({
