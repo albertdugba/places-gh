@@ -6,7 +6,6 @@ const COMMONS_API = 'commons.wikimedia.org/w/api.php';
 const WIKIDATA_API = 'www.wikidata.org/w/api.php';
 const MAPILLARY_API = 'graph.mapillary.com/images';
 
-// A fake fetchJson that answers from a URL->payload table and records calls.
 function stub(routes: { match: string; reply: unknown }[]) {
   const calls: string[] = [];
   const fetchJson: FetchJson = async (url) => {
@@ -91,7 +90,6 @@ describe('resolveImage', () => {
       { fetchJson },
     );
     assert.equal(image, null);
-    // No Commons lookup for a category.
     assert.equal(
       calls.some((c) => c.includes(COMMONS_API)),
       false,

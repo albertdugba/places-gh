@@ -66,8 +66,6 @@ async function showOsmLink({ popup }: Playground, place: Place) {
 
 type LabelledPhoto = { src: string; href: string; label: string };
 
-// A photo the API already resolved (Wikimedia, Wikidata, OSM or Mapillary),
-// carrying its own attribution. Preferred over the client-side Wikidata lookup.
 function serverPhoto(place: Place): LabelledPhoto | null {
   if (!place.image) return null;
   const { url, source, attribution, license } = place.image;

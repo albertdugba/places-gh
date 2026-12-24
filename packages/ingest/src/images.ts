@@ -1,14 +1,3 @@
-// Fills in a representative photo for places from open-licensed sources.
-//
-//   pnpm images                 dry run: show what would be set, change nothing
-//   pnpm images --apply         write the images
-//   pnpm images --limit=200     cap how many places are looked at
-//
-// Candidates are places with no image yet that either carry a `wikidata` /
-// `wikimedia_commons` tag (resolved from Wikimedia, any category) or are tourist
-// sites (category `tourism.*`, which also get a nearby Mapillary photo as a
-// fallback). Wiki-tagged places are resolved first. It runs serially with a
-// short pause between lookups to stay polite to Wikimedia and Mapillary.
 import { setTimeout as sleep } from 'node:timers/promises';
 import { createDb, type PlaceImage, places } from '@placesgh/db';
 import { eq, sql } from 'drizzle-orm';
@@ -17,14 +6,11 @@ import { defaultFetchJson, resolveImage } from './sources/images';
 const apply = process.argv.includes('--apply');
 const limitArg = process.argv.find((a) => a.startsWith('--limit='));
 const limit = limitArg ? Math.max(1, Number(limitArg.split('=')[1])) : 5000;
-// --category=tourism.heritage narrows the pass to one category or group.
 const categoryArg = process.argv.find((a) => a.startsWith('--category='))?.split('=')[1];
 const PAUSE_MS = Number(process.env.IMAGE_PAUSE_MS ?? 400);
 
 const mapillaryToken = process.env.MAPILLARY_TOKEN;
 
-// Sights worth a nearby street photo. Lodging (hotels, guest houses) is left to
-// wiki images only — a random Mapillary shot near a hotel is usually just road.
 const MAPILLARY_CATEGORIES = new Set([
   'tourism.heritage',
   'tourism.attraction',
@@ -95,13 +81,9 @@ async function main() {
         lng: row.lng,
         lat: row.lat,
       },
-      // Only sights fall back to Mapillary; everything else stays wiki-only.
       { fetchJson: defaultFetchJson, mapillaryToken: sight ? mapillaryToken : undefined },
     );
 
-    // Pace every candidate, not just the hits: each one made at least one call,
-    // and a swallowed rate-limit otherwise looks like "no image". A later re-run
-    // retries anything still null, so stragglers are picked up.
     await sleep(PAUSE_MS);
 
     if (!image) continue;
