@@ -4,7 +4,8 @@ import { PUBLIC_API_URL } from '../env';
 
 export const API_DESCRIPTION = `
 Open data on **places in Ghana**: schools from crèche to university, churches and
-mosques, banks, ATMs and forex bureaus, hospitals, clinics and pharmacies, police and
+mosques, banks, savings & loans and microfinance companies, ATMs and forex bureaus,
+hospitals, clinics and pharmacies, police and
 fire stations, government offices and courts, hotels and tourist sites, network service
 centres, markets and malls, across all **16 regions**, **261 districts**
 and **9,000+ towns and neighbourhoods**.
@@ -95,7 +96,7 @@ export const API_TAGS = [
     description: 'Crèche, kindergarten, primary, JHS, SHS, TVET, colleges and universities.',
   },
   { name: 'Places of worship', description: 'Churches (by denomination) and mosques.' },
-  { name: 'Banking', description: 'Bank branches, ATMs and forex bureaus.' },
+  { name: 'Banking', description: 'Banks, savings & loans, microfinance, ATMs and forex bureaus.' },
   {
     name: 'Health',
     description:

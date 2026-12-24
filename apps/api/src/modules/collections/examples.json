@@ -164,7 +164,15 @@
     "attributes": {
       "brand": "Ecobank",
       "operator": "Ecobank Ghana PLC",
-      "opening_hours": "Mo-Fr 08:30-16:00; Sa 09:00-14:00; PH off"
+      "opening_hours": "Mo-Fr 08:30-16:00; Sa 09:00-14:00; PH off",
+      "institution": {
+        "name": "Ecobank Ghana",
+        "slug": "ecobank-ghana",
+        "type": "bank",
+        "logo": "/logos/ecobank-ghana.png",
+        "ussd": "*770#",
+        "swift": "ECOCGHAC"
+      }
     },
     "status": "active",
     "verification": "unverified",

@@ -7,7 +7,7 @@
 
 **An open dataset and API for places in Ghana.**
 
-It lists schools, churches, mosques, banks, ATMs, hospitals, clinics, pharmacies, police stations, courts, government offices, markets, hotels and more. Each place sits in its region, district and town or neighbourhood.
+It lists schools, churches, mosques, banks, savings & loans, microfinance companies, ATMs, hospitals, clinics, pharmacies, police stations, courts, government offices, markets, hotels and more. Each place sits in its region, district and town or neighbourhood.
 
 PlacesGH is an independent open-source project, not affiliated with or endorsed by the Government of Ghana.
 

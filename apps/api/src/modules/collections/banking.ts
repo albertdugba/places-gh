@@ -13,8 +13,10 @@ const bankParam = {
 export const banks = defineCollection({
   path: '/banks',
   tag: 'Banking',
-  summary: 'Bank branches',
-  description: describe('Bank branches. Filter by bank with `bank=gcb`.'),
+  summary: 'Bank, savings & loans and microfinance branches',
+  description: describe(
+    'Branches of banks, savings & loans and microfinance companies. Filter by institution with `bank=gcb`.',
+  ),
   base: { category: 'finance.bank' },
   example: EXAMPLES.banks,
   query: bankParam,
