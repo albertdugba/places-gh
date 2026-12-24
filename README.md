@@ -49,7 +49,7 @@ curl "localhost:3000/v1/schools?q=prempeh"
 curl "localhost:3000/v1/where?lat=5.6505&lng=-0.1862"
 ```
 
-The full reference is at `/docs` while the API runs.
+The full reference is at `/docs` while the API runs. For a walkthrough — getting started, core concepts, filtering, the SDK and self-hosting — see the **[guide](docs/guide)**.
 
 ## TypeScript SDK
 
