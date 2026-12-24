@@ -4,18 +4,18 @@
   name: Bank
   description: Bank, savings & loans or microfinance branch (universal and rural/community banks, savings & loans and microfinance companies)
   osm: { amenity: bank }
-  attributes: [operator, brand, opening_hours]
+  attributes: [operator, brand, is_head_office, has_atm]
 
 - id: finance.atm
   name: ATM
   osm: { amenity: atm }
-  attributes: [operator, brand, network, cash_in, opening_hours]
+  attributes: [operator, brand, network, cash_in]
 
 - id: finance.mobile_money
   name: Mobile money agent
   description: MTN MoMo, Telecel Cash, AT Money agents
   osm: { amenity: mobile_money_agent }
-  attributes: [providers, operator, brand, network, opening_hours]
+  attributes: [providers, operator, brand, network]
 
 - id: finance.forex_bureau
   name: Forex bureau

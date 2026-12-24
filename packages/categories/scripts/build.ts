@@ -35,8 +35,17 @@ const files = readdirSync(sourceDir)
   .filter((file) => file.endsWith('.yaml'))
   .sort();
 
+// Contact and accessibility attributes any place can carry; the OSM ingest adds
+// them for every category, so each category documents them without repeating the
+// list in every YAML file.
+const COMMON_ATTRIBUTES = ['phone', 'email', 'website', 'opening_hours', 'wheelchair'];
+
 const categories = files.flatMap(readCategoryFile);
 assertUniqueIds(categories);
+
+for (const category of categories) {
+  category.attributes = [...new Set([...category.attributes, ...COMMON_ATTRIBUTES])];
+}
 
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, 'categories.json'), `${JSON.stringify(categories, null, 2)}\n`);
