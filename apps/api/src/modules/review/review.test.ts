@@ -56,7 +56,7 @@ test('a report becomes a labelled issue with the fix', () => {
   const draft = reportIssue(report);
 
   assert.equal(draft.title, 'Wrong location: Ridge @\u200bHospital');
-  assert.deepEqual(draft.labels, ['report', 'wrong location']);
+  assert.deepEqual(draft.labels, ['community', 'report', 'wrong location']);
   assert.match(draft.body, /Move 157 m to 5\.561000, -0\.201000/);
   assert.match(draft.body, /> The pin is on the road/);
   assert.match(draft.body, /1 more pending report/);
@@ -80,7 +80,7 @@ test("a suggestion's issue never names the sender", () => {
   };
   const draft = suggestionIssue(suggestion);
 
-  assert.deepEqual(draft.labels, ['new place', 'health.clinic']);
+  assert.deepEqual(draft.labels, ['community', 'new place', 'health.clinic']);
   assert.match(draft.body, /someone who works there/);
   assert.doesNotMatch(draft.body, /Ama/);
 });

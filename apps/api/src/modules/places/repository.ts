@@ -37,6 +37,7 @@ const columns = {
   neighbourhoodName: neighbourhood.name,
   digitalAddress: places.digitalAddress,
   attributes: places.attributes,
+  image: places.image,
   status: places.status,
   verification: places.verification,
   confidence: places.confidence,

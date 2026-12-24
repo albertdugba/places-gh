@@ -44,6 +44,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Only places that have a photo (`has_image=true`). */
+                    has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
                     include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
@@ -181,6 +183,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Only places that have a photo (`has_image=true`). */
+                    has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
                     include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
@@ -311,6 +315,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Only places that have a photo (`has_image=true`). */
+                    has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
                     include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
@@ -441,6 +447,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Only places that have a photo (`has_image=true`). */
+                    has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
                     include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
@@ -570,6 +578,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Only places that have a photo (`has_image=true`). */
+                    has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
                     include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
@@ -697,6 +707,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Only places that have a photo (`has_image=true`). */
+                    has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
                     include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
@@ -776,6 +788,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Only places that have a photo (`has_image=true`). */
+                    has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
                     include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
@@ -862,6 +876,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Only places that have a photo (`has_image=true`). */
+                    has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
                     include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
@@ -998,6 +1014,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Only places that have a photo (`has_image=true`). */
+                    has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
                     include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
@@ -1124,6 +1142,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Only places that have a photo (`has_image=true`). */
+                    has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
                     include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
@@ -1252,6 +1272,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Only places that have a photo (`has_image=true`). */
+                    has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
                     include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
@@ -1382,6 +1404,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Only places that have a photo (`has_image=true`). */
+                    has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
                     include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
@@ -1511,6 +1535,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Only places that have a photo (`has_image=true`). */
+                    has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
                     include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
@@ -1643,6 +1669,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Only places that have a photo (`has_image=true`). */
+                    has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
                     include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
@@ -1773,6 +1801,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Only places that have a photo (`has_image=true`). */
+                    has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
                     include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
@@ -1906,6 +1936,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Only places that have a photo (`has_image=true`). */
+                    has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
                     include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
@@ -2036,6 +2068,8 @@ export interface paths {
                     digital_address?: string;
                     /** @description Only places with at least this confidence (0–1). */
                     min_confidence?: number | null;
+                    /** @description Only places that have a photo (`has_image=true`). */
+                    has_image?: boolean | null;
                     /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
                     include_unverified?: boolean | null;
                     /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
@@ -3006,6 +3040,7 @@ export interface components {
          *         "brand": "Fidelity Bank",
          *         "operator": "Fidelity Bank"
          *       },
+         *       "image": null,
          *       "status": "active",
          *       "verification": "unverified",
          *       "confidence": 0.6,
@@ -3035,6 +3070,17 @@ export interface components {
             attributes: {
                 [key: string]: unknown;
             };
+            /** @description A representative photo from an open-licensed source, or null. Always show the attribution and respect the licence. */
+            image: {
+                /** @description Link to the photo. */
+                url: string;
+                /** @enum {string} */
+                source: "wikimedia" | "wikidata" | "osm" | "mapillary";
+                /** @description e.g. "CC BY-SA 4.0". Null if unknown. */
+                license: string | null;
+                /** @description Credit to show next to the photo. */
+                attribution: string | null;
+            } | null;
             /** @enum {string} */
             status: "active" | "possibly_closed" | "closed";
             /**
@@ -3126,6 +3172,7 @@ export interface components {
          *         "brand": "Fidelity Bank",
          *         "operator": "Fidelity Bank"
          *       },
+         *       "image": null,
          *       "status": "active",
          *       "verification": "unverified",
          *       "confidence": 0.6,

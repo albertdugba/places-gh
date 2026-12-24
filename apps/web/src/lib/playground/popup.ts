@@ -66,8 +66,27 @@ async function showOsmLink({ popup }: Playground, place: Place) {
   link.hidden = false;
 }
 
+type LabelledPhoto = { src: string; href: string; label: string };
+
+// A photo the API already resolved (Wikimedia, Wikidata, OSM or Mapillary),
+// carrying its own attribution. Preferred over the client-side Wikidata lookup.
+function serverPhoto(place: Place): LabelledPhoto | null {
+  if (!place.image) return null;
+  const { url, source, attribution, license } = place.image;
+  const credit = attribution ?? source;
+  return { src: url, href: url, label: license ? `${credit} · ${license}` : credit };
+}
+
+async function photoFor(place: Place): Promise<LabelledPhoto | null> {
+  const resolved = serverPhoto(place);
+  if (resolved) return resolved;
+
+  const wiki = await wikiPhoto(place);
+  return wiki ? { src: wiki.src, href: wiki.page, label: 'Wikimedia Commons' } : null;
+}
+
 async function showPhoto({ popup }: Playground, place: Place, card: HTMLElement, figure: HTMLElement) {
-  const photo = await wikiPhoto(place);
+  const photo = await photoFor(place);
   if (!photo || !popup.isOpen() || popup.getElement() !== card || card.dataset.placeId !== place.id) return;
 
   const image = new Image();
@@ -76,10 +95,10 @@ async function showPhoto({ popup }: Playground, place: Place, card: HTMLElement,
     if (!popup.isOpen() || popup.getElement() !== card || card.dataset.placeId !== place.id || !figure.isConnected) return;
     const caption = document.createElement('figcaption');
     const link = document.createElement('a');
-    link.href = photo.page;
+    link.href = photo.href;
     link.target = '_blank';
     link.rel = 'noopener';
-    link.textContent = 'Photo · Wikimedia Commons';
+    link.textContent = `Photo · ${photo.label}`;
     caption.append(link);
     figure.replaceChildren(image, caption);
     figure.hidden = false;

@@ -75,6 +75,10 @@ export const commonQuery = {
     .max(1)
     .optional()
     .openapi({ description: 'Only places with at least this confidence (0–1).' }),
+  has_image: z.coerce
+    .boolean()
+    .optional()
+    .openapi({ description: 'Only places that have a photo (`has_image=true`).' }),
   include_unverified: IncludeUnverified,
   updated_since: z.iso
     .datetime()
@@ -119,6 +123,7 @@ const examplePlace = {
   },
   digital_address: null,
   attributes: { brand: 'Fidelity Bank', operator: 'Fidelity Bank' },
+  image: null,
   status: 'active',
   verification: 'unverified',
   confidence: 0.6,
@@ -159,6 +164,18 @@ export const PlaceSchema = z
     attributes: z.record(z.string(), z.unknown()).openapi({
       description: 'Category-specific details: `denomination`, `brand`, `operator`, `opening_hours`…',
     }),
+    image: z
+      .object({
+        url: z.string().openapi({ description: 'Link to the photo.' }),
+        source: z.enum(['wikimedia', 'wikidata', 'osm', 'mapillary']),
+        license: z.string().nullable().openapi({ description: 'e.g. "CC BY-SA 4.0". Null if unknown.' }),
+        attribution: z.string().nullable().openapi({ description: 'Credit to show next to the photo.' }),
+      })
+      .nullable()
+      .openapi({
+        description:
+          'A representative photo from an open-licensed source, or null. Always show the attribution and respect the licence.',
+      }),
     status: z.enum(['active', 'possibly_closed', 'closed']),
     verification: z.enum(['unverified', 'corroborated', 'field_verified', 'official']).openapi({
       description:

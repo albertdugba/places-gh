@@ -13,9 +13,17 @@ const NOT_ATTRACTION =
 
 const LODGING_TAGS = new Set(['hotel', 'guest_house', 'motel']);
 
-const HERITAGE_TAGS = new Set(['castle', 'fort', 'fortress', 'monument', 'archaeological_site', 'ruins']);
+const HERITAGE_TAGS = new Set([
+  'castle',
+  'fort',
+  'fortress',
+  'monument',
+  'memorial',
+  'archaeological_site',
+  'ruins',
+]);
 
-const ATTRACTION_TAGS = new Set(['attraction', 'viewpoint', 'zoo', 'theme_park', 'aquarium']);
+const ATTRACTION_TAGS = new Set(['attraction', 'viewpoint', 'zoo', 'theme_park', 'aquarium', 'artwork']);
 
 // Tagged as lodging: the name says whether it is a resort, a hotel or a guest house.
 function classifyLodging(tags: Tags, name: string) {
@@ -32,7 +40,7 @@ export function classifyTourism(tags: Tags, name: string): string | null {
   if (tourism === 'hostel' || /\bhostel\b/i.test(name)) return null;
   if (LODGING_TAGS.has(tourism ?? '')) return classifyLodging(tags, name);
   if (tags.leisure === 'resort') return 'tourism.resort';
-  if (tourism === 'museum' || /\bmuseum\b/i.test(name)) return 'tourism.museum';
+  if (tourism === 'museum' || tourism === 'gallery' || /\bmuseum\b/i.test(name)) return 'tourism.museum';
   if (HERITAGE_TAGS.has(tags.historic ?? '')) return 'tourism.heritage';
   if (HERITAGE.test(name) && (tourism || tags.historic)) return 'tourism.heritage';
   if (tags.boundary === 'national_park' || tags.leisure === 'nature_reserve') return 'tourism.park';

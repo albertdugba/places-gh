@@ -20,10 +20,10 @@ const OWNED_ELSEWHERE =
   /^(school|college|university|kindergarten|hospital|clinic|pharmacy|bank|atm|place_of_worship|police|townhall|courthouse)$/;
 
 const QUERY = `
-      nwr["tourism"~"^(hotel|guest_house|motel|museum|attraction|viewpoint|zoo|theme_park|aquarium)$"](area.gh);
+      nwr["tourism"~"^(hotel|guest_house|motel|museum|gallery|attraction|artwork|viewpoint|zoo|theme_park|aquarium)$"](area.gh);
       nwr["leisure"~"^(resort|nature_reserve)$"](area.gh);
       nwr["boundary"~"^(national_park|protected_area)$"]["name"](area.gh);
-      nwr["historic"~"^(castle|fort|fortress|monument|archaeological_site|ruins)$"]["name"](area.gh);
+      nwr["historic"~"^(castle|fort|fortress|monument|memorial|archaeological_site|ruins)$"]["name"](area.gh);
       nwr["natural"="beach"]["name"](area.gh);
       nwr["waterway"="waterfall"]["name"](area.gh);
       nwr["shop"~"^(mobile_phone|telecommunication)$"](area.gh);
