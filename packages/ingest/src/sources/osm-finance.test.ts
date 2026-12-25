@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { test } from 'vitest';
 import { describeFinance } from './osm-finance';
 
 test('flags a head office and a co-located ATM for a bank', () => {

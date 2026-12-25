@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { describe, test } from 'node:test';
+import { describe, test } from 'vitest';
 import { type FetchJson, resolveImage } from './images';
 
 const COMMONS_API = 'commons.wikimedia.org/w/api.php';

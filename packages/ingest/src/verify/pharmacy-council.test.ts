@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { describe, test } from 'node:test';
+import { describe, test } from 'vitest';
 import { samePlace } from './pharmacy/address';
 import { decide } from './pharmacy/decide';
 import { coreName, legalName, sameName } from './pharmacy/names';

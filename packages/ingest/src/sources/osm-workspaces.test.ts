@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import assert from 'node:assert/strict';
+import { describe, test } from 'vitest';
 import type { Tags } from './osm-records';
 import { describeWorkspace } from './osm-workspaces';
 
@@ -24,11 +25,11 @@ const rejected: Tags[] = [
 ];
 
 describe('describeWorkspace', () => {
-  it.each(classified)('classifies %o as %s', (tags, category) => {
-    expect(describeWorkspace(tags)?.category).toBe(category);
+  test.each(classified)('classifies %o as %s', (tags, category) => {
+    assert.equal(describeWorkspace(tags)?.category, category);
   });
 
-  it.each(rejected)('rejects %o', (tags) => {
-    expect(describeWorkspace(tags)).toBeNull();
+  test.each(rejected)('rejects %o', (tags) => {
+    assert.equal(describeWorkspace(tags), null);
   });
 });

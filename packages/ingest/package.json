@@ -6,7 +6,7 @@
   "scripts": {
     "ingest": "tsx --env-file=../../.env src/run.ts",
     "typecheck": "tsc",
-    "test": "tsx --test src/**/*.test.ts src/*.test.ts && vitest run",
+    "test": "vitest run",
     "verify:pharmacies": "tsx --env-file=../../.env src/verify/pharmacy-council.ts",
     "suggestions": "tsx --env-file=../../.env src/suggestions.ts",
     "reports": "tsx --env-file=../../.env src/reports.ts",

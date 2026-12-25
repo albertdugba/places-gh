@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
 import { and } from 'drizzle-orm';
 import { PgDialect } from 'drizzle-orm/pg-core';
+import { test } from 'vitest';
 import { filterConditions, publishedLocationCondition } from './filters';
 
 const dialect = new PgDialect();

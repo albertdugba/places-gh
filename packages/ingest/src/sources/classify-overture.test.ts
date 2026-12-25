@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import assert from 'node:assert/strict';
+import { describe, test } from 'vitest';
 import { classifyOverture } from './classify-overture';
 
 const coworking: [string, string][] = [
@@ -16,11 +17,11 @@ const ignored: [string, string][] = [
 ];
 
 describe('classifyOverture business rules', () => {
-  it.each(coworking)('reads %s named %s as coworking', (path, name) => {
-    expect(classifyOverture(path, name)).toBe('business.coworking');
+  test.each(coworking)('reads %s named %s as coworking', (path, name) => {
+    assert.equal(classifyOverture(path, name), 'business.coworking');
   });
 
-  it.each(ignored)('does not treat %s named %s as a workspace', (path, name) => {
-    expect(classifyOverture(path, name)).toBeNull();
+  test.each(ignored)('does not treat %s named %s as a workspace', (path, name) => {
+    assert.equal(classifyOverture(path, name), null);
   });
 });

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { test } from 'vitest';
 import { commonAttributes } from './osm-records';
 
 test('splits ;-joined phone and email into arrays', () => {
