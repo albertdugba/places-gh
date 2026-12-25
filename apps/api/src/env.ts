@@ -12,6 +12,7 @@ const schema = z.object({
   REDIS_URL: z.url().optional(),
   RATE_LIMIT_PER_MINUTE: z.coerce.number().int().positive().default(60),
   RATE_LIMIT_PER_DAY: z.coerce.number().int().positive().default(5000),
+  RATE_LIMIT_WRITES_PER_MINUTE: z.coerce.number().int().positive().default(10),
   REQUIRE_API_KEY: z
     .enum(['true', 'false'])
     .default('false')

@@ -8,6 +8,8 @@ import type { Tier } from './require-api-key';
 
 const MINUTE_S = 60;
 const DAY_S = 86_400;
+const WRITE_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
+const WRITES_PER_MINUTE = env.RATE_LIMIT_WRITES_PER_MINUTE;
 
 const PER_MINUTE: Record<Tier | 'keyless', number> = {
   keyless: env.RATE_LIMIT_PER_MINUTE,
@@ -44,6 +46,7 @@ const perDay: Record<Tiers, ReturnType<typeof makeLimiter>> = {
   demo: makeLimiter('d:demo', PER_DAY.demo, DAY_S),
   free: makeLimiter('d:free', PER_DAY.free, DAY_S),
 };
+const perMinuteWrites = makeLimiter('w', WRITES_PER_MINUTE, MINUTE_S);
 
 const seconds = (ms: number) => String(Math.ceil(ms / 1000));
 
@@ -64,6 +67,22 @@ export const rateLimit = () =>
     const apiKey = c.get('apiKey');
     const tier: Tiers = apiKey?.tier ?? 'keyless';
     const identity = apiKey ? `key:${apiKey.id}` : `ip:${clientIp(c)}`;
+
+    if (WRITE_METHODS.has(c.req.method)) {
+      try {
+        await perMinuteWrites.consume(identity);
+      } catch (error) {
+        if (!tooMany(error)) throw error;
+        c.header('Retry-After', seconds(error.msBeforeNext));
+        for (const [name, value] of Object.entries(minuteHeaders(WRITES_PER_MINUTE, error))) c.header(name, value);
+        return errorBody(
+          c,
+          429,
+          'rate_limited',
+          `Too many submissions: at most ${WRITES_PER_MINUTE} a minute. Every submission is reviewed by hand, so there is no need to resend.`,
+        );
+      }
+    }
 
     let minute: RateLimiterRes;
     try {
