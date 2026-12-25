@@ -6,7 +6,7 @@ import { HTTPException } from 'hono/http-exception';
 import { logger } from 'hono/logger';
 import { requestId } from 'hono/request-id';
 import { secureHeaders } from 'hono/secure-headers';
-import { PUBLIC_API_URL } from './env';
+import { env, PUBLIC_API_URL } from './env';
 import { auth } from './lib/auth';
 import { API_DESCRIPTION, API_TAG_GROUPS, API_TAGS } from './lib/docs';
 import { docsPage } from './lib/docs-route';
@@ -37,14 +37,25 @@ const MEMORY_CACHED_PATHS = [
   '/v1/districts/*',
 ];
 
+// Auth routes echo the website origin and allow credentials so the session cookie
+// rides cross-origin; public reads keep wildcard CORS so CDNs can cache them.
+const WEB_ORIGINS = [env.WEB_ORIGIN, 'http://localhost:4321'].filter(Boolean) as string[];
+const publicCors = cors();
+const authCors = cors({ origin: WEB_ORIGINS, credentials: true });
+
 // Order matters: the request id comes first so every log line and error carries it.
 function useMiddleware(app: Router) {
   app.use(requestId());
   app.use(logger());
   app.use(secureHeaders());
-  app.use('/v1/*', cors());
+  app.use('/v1/*', (c, next) => (c.req.path.startsWith('/v1/auth') ? authCors(c, next) : publicCors(c, next)));
   app.use('/v1/*', rateLimit());
-  app.use('/v1/*', etag());
+  // Auth responses carry per-user session and key data: never cached, never conditional.
+  app.use('/v1/auth/*', async (c, next) => {
+    await next();
+    c.header('Cache-Control', 'no-store');
+  });
+  app.use('/v1/*', (c, next) => (c.req.path.startsWith('/v1/auth') ? next() : etag()(c, next)));
   app.use('/v1/*', publicCache());
 
   for (const path of MEMORY_CACHED_PATHS) app.use(path, memoryCache());
