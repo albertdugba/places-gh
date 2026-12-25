@@ -1,8 +1,3 @@
-// The read gate. A key arrives in Authorization (Bearer) or x-api-key; it's
-// validated against Redis first (short TTL) and better-auth on a miss, then
-// attached so the rate limiter can tier by it. During the grace window a
-// missing or invalid key still passes with a warning header; once
-// REQUIRE_API_KEY is on it's a 401. Never a Postgres round-trip per read.
 import { createHash } from 'node:crypto';
 import type { Context } from 'hono';
 import { createMiddleware } from 'hono/factory';
@@ -52,11 +47,7 @@ async function readCache(digest: string): Promise<ApiKeyContext | typeof INVALID
 
 async function writeCache(digest: string, value: ApiKeyContext | typeof INVALID): Promise<void> {
   if (!redis) return;
-  try {
-    await redis.set(CACHE_PREFIX + digest, value === INVALID ? INVALID : JSON.stringify(value), 'EX', CACHE_TTL_S);
-  } catch {
-    // A cache miss just costs one validation next time, never a failed read.
-  }
+  await redis.set(CACHE_PREFIX + digest, value === INVALID ? INVALID : JSON.stringify(value), 'EX', CACHE_TTL_S).catch(() => {});
 }
 
 async function validate(key: string): Promise<ApiKeyContext | null> {

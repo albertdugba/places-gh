@@ -38,25 +38,19 @@ const MEMORY_CACHED_PATHS = [
   '/v1/districts/*',
 ];
 
-// Auth routes echo the website origin and allow credentials so the session cookie
-// rides cross-origin; public reads keep wildcard CORS so CDNs can cache them.
 const WEB_ORIGINS = [env.WEB_ORIGIN, 'http://localhost:4321'].filter(Boolean) as string[];
-// Browser clients should be able to read their budget and the key-deprecation notice.
 const publicCors = cors({
   exposeHeaders: ['RateLimit-Limit', 'RateLimit-Remaining', 'RateLimit-Reset', 'Retry-After', 'X-Api-Key-Warning'],
 });
 const authCors = cors({ origin: WEB_ORIGINS, credentials: true });
 
-// Order matters: the request id comes first so every log line and error carries it.
 function useMiddleware(app: Router) {
   app.use(requestId());
   app.use(logger());
   app.use(secureHeaders());
   app.use('/v1/*', (c, next) => (c.req.path.startsWith('/v1/auth') ? authCors(c, next) : publicCors(c, next)));
-  // The key gate runs before the limiter so it can tier by key; auth routes are exempt.
   app.use('/v1/*', (c, next) => (c.req.path.startsWith('/v1/auth') ? next() : requireApiKey()(c, next)));
   app.use('/v1/*', rateLimit());
-  // Auth responses carry per-user session and key data: never cached, never conditional.
   app.use('/v1/auth/*', async (c, next) => {
     await next();
     c.header('Cache-Control', 'no-store');
@@ -68,7 +62,6 @@ function useMiddleware(app: Router) {
 }
 
 function useRoutes(app: Router) {
-  // better-auth owns everything under /v1/auth (GitHub OAuth, sessions, API keys).
   app.on(['GET', 'POST'], '/v1/auth/*', (c) => auth.handler(c.req.raw));
 
   app.route('/health', healthRoutes);

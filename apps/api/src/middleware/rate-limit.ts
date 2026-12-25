@@ -1,9 +1,3 @@
-// Counters live in Redis so every instance shares them. If Redis is down,
-// rate-limiter-flexible falls back to the in-memory insurance limiter instead
-// of failing requests. Two ceilings apply: a per-minute burst and a per-day
-// total. A valid API key is counted per key at its tier's budget; keyless
-// traffic falls back to per-IP at the lower keyless budget, so holding a key is
-// a tangible uplift even during the grace window.
 import { createMiddleware } from 'hono/factory';
 import { Redis } from 'ioredis';
 import { RateLimiterMemory, RateLimiterRedis, RateLimiterRes } from 'rate-limiter-flexible';
@@ -15,9 +9,6 @@ import type { Tier } from './require-api-key';
 const MINUTE_S = 60;
 const DAY_S = 86_400;
 
-// Budgets. Keyless (no key) uses the existing knobs so it stays configurable; a
-// key lifts you to the free budget. demo is the website's own origin-locked key.
-// No paid tier — this is an open project.
 const PER_MINUTE: Record<Tier | 'keyless', number> = {
   keyless: env.RATE_LIMIT_PER_MINUTE,
   demo: 30,
@@ -33,7 +24,6 @@ export const redis = env.REDIS_URL
   ? new Redis(env.REDIS_URL, { enableOfflineQueue: false, maxRetriesPerRequest: 1, lazyConnect: false })
   : null;
 
-// ioredis reconnects on its own and the insurance limiter covers the gap.
 redis?.on('error', () => {});
 
 function makeLimiter(name: string, points: number, duration: number) {
@@ -75,7 +65,6 @@ export const rateLimit = () =>
     const tier: Tiers = apiKey?.tier ?? 'keyless';
     const identity = apiKey ? `key:${apiKey.id}` : `ip:${clientIp(c)}`;
 
-    // The per-minute burst is the common limit, so set its headers on every response.
     let minute: RateLimiterRes;
     try {
       minute = await perMinute[tier].consume(identity);
@@ -86,7 +75,6 @@ export const rateLimit = () =>
       return errorBody(c, 429, 'rate_limited', `Too many requests: at most ${PER_MINUTE[tier]} a minute. Try again shortly.`);
     }
 
-    // The daily total is the hard ceiling: past it, point to the downloadable dataset.
     try {
       await perDay[tier].consume(identity);
     } catch (error) {

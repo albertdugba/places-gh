@@ -1,5 +1,3 @@
-// The /keys account page. One key per account: generated automatically on first
-// sign-in, revealed once, and replaceable with Regenerate (revoke + re-issue).
 import { Dialog } from '@base-ui/react/dialog';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { authClient } from '../lib/auth-client';

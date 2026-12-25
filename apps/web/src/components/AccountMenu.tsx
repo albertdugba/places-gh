@@ -1,5 +1,3 @@
-// Nav account control: signed out, a "Get API keys" button that starts GitHub
-// sign-in; signed in, an avatar menu with the keys page and sign-out.
 import { Menu } from '@base-ui/react/menu';
 import { useEffect, useState } from 'react';
 import { authClient } from '../lib/auth-client';

@@ -1,5 +1,3 @@
-/* ------- Key-reveal modal (shared Base UI dialog) ------- */
-
 .key-backdrop {
   position: fixed;
   inset: 0;
@@ -123,8 +121,6 @@
 .key-done {
   cursor: pointer;
 }
-
-/* ------- Keys page ------- */
 
 .keys,
 .keys-state {
