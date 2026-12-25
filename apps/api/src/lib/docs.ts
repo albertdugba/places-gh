@@ -10,6 +10,12 @@ fire stations, government offices and courts, hotels and tourist sites, network 
 centres, markets and malls, across all **16 regions**, **261 districts**
 and **9,000+ towns and neighbourhoods**.
 
+## Authentication
+
+The playground here is pre-filled with a **shared demo key** so you can try every endpoint
+right now. It is rate-limited and works only from these docs — [create your own key](https://placesgh.dev/keys)
+for higher limits and to call the API from your own app. Send it as \`Authorization: Bearer <key>\`.
+
 ## Try it
 
 \`\`\`bash
