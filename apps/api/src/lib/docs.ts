@@ -7,7 +7,8 @@ Open data on **places in Ghana**: schools from crèche to university, churches a
 mosques, banks, savings & loans and microfinance companies, ATMs and forex bureaus,
 hospitals, clinics and pharmacies, police and
 fire stations, government offices and courts, hotels and tourist sites, network service
-centres, markets and malls, across all **16 regions**, **261 districts**
+centres, markets and malls, coworking spaces, innovation hubs and event venues, fuel
+stations, across all **16 regions**, **261 districts**
 and **9,000+ towns and neighbourhoods**.
 
 ## Try it
@@ -33,6 +34,12 @@ curl "${PUBLIC_API_URL}/v1/tourism?type=heritage,museum&near=5.1053,-1.2466"
 
 # Nearest MTN service centre
 curl "${PUBLIC_API_URL}/v1/telecom?network=mtn&near=5.6037,-0.1870"
+
+# Coworking spaces and startup hubs in Accra
+curl "${PUBLIC_API_URL}/v1/coworking?region=greater-accra"
+
+# Fuel stations closest to a point, by brand
+curl "${PUBLIC_API_URL}/v1/fuel-stations?brand=goil&near=5.6037,-0.1870"
 
 # Where is this point? (region, district, town, neighbourhood)
 curl "${PUBLIC_API_URL}/v1/where?lat=5.6505&lng=-0.1862"
@@ -118,6 +125,11 @@ export const API_TAGS = [
   { name: 'Telecom', description: 'MTN, Telecel, AT and Glo service centres.' },
   { name: 'Markets and shopping', description: 'Markets, shopping malls and supermarkets.' },
   {
+    name: 'Workspaces and venues',
+    description: 'Coworking spaces, innovation and startup hubs, and meeting and event spaces.',
+  },
+  { name: 'Fuel', description: 'Petrol and diesel filling stations, by brand.' },
+  {
     name: 'Search every place',
     description:
       'One endpoint across every type: search by name, filter by category or area, or find what is nearby. Plus a single place with all its sources.',
@@ -154,6 +166,8 @@ export const API_TAG_GROUPS = [
       'Tourism',
       'Telecom',
       'Markets and shopping',
+      'Workspaces and venues',
+      'Fuel',
     ],
   },
   { name: 'Search', tags: ['Search every place'] },
