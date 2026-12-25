@@ -11,6 +11,7 @@ const schema = z.object({
   SUGGESTION_SALT: z.string().min(16).optional(),
   REDIS_URL: z.url().optional(),
   RATE_LIMIT_PER_MINUTE: z.coerce.number().int().positive().default(60),
+  RATE_LIMIT_PER_DAY: z.coerce.number().int().positive().default(5000),
   // When false (the grace default), reads work without a key but a warning header
   // is sent and keyless traffic gets the lower tier. Flip to true to require a key.
   REQUIRE_API_KEY: z
