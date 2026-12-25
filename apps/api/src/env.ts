@@ -1,11 +1,8 @@
-// Every variable is described in .env.example.
 import { z } from 'zod';
 
 const schema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().default(3000),
-  // Public base URL shown in the docs and OpenAPI servers list. Defaults to the
-  // local port; set it to the deployed origin (e.g. https://api.placesgh.dev).
   PUBLIC_API_URL: z.url().optional(),
   DATABASE_URL: z.url(),
   SUGGESTION_SALT: z.string().min(16).optional(),
@@ -20,7 +17,6 @@ const schema = z.object({
   DEMO_API_KEY: z.string().min(1).optional(),
   DEMO_ORIGINS: z.string().optional(),
   TRUST_PROXY: z.string().optional(),
-  // Reports and suggestions become issues here; maintainers decide by comment.
   GITHUB_REPO: z
     .string()
     .regex(/^[\w.-]+\/[\w.-]+$/, 'owner/name')
@@ -28,8 +24,6 @@ const schema = z.object({
   GITHUB_TOKEN: z.string().min(1).optional(),
   GITHUB_WEBHOOK_SECRET: z.string().min(16).optional(),
   GITHUB_API_URL: z.url().default('https://api.github.com'),
-  // Auth (better-auth). The OAuth App is a separate credential from GITHUB_TOKEN;
-  // GitHub sign-in is off until both client id and secret are set.
   BETTER_AUTH_SECRET: z.string().min(1).optional(),
   BETTER_AUTH_URL: z.url().optional(),
   GITHUB_CLIENT_ID: z.string().min(1).optional(),
@@ -46,10 +40,8 @@ if (!parsed.success) {
 
 export const env = parsed.data;
 
-// Base URL for docs examples and the OpenAPI servers list.
 export const PUBLIC_API_URL = env.PUBLIC_API_URL ?? `http://localhost:${env.PORT}`;
 
-// better-auth's base URL: its own var if set, otherwise the public API URL.
 export const BETTER_AUTH_URL = env.BETTER_AUTH_URL ?? PUBLIC_API_URL;
 
 function toOrigin(value: string): string | null {

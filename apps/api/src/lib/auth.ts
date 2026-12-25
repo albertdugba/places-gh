@@ -5,7 +5,6 @@ import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { BETTER_AUTH_URL, env } from '../env';
 import { db } from './db';
 
-// Auth rows follow the same id shape as the rest of the DB (see @placesgh/db ids).
 const AUTH_ID_PREFIX: Record<string, string> = {
   user: 'gh_usr',
   session: 'gh_ses',
@@ -16,8 +15,6 @@ const AUTH_ID_PREFIX: Record<string, string> = {
 
 const githubEnabled = Boolean(env.GITHUB_CLIENT_ID && env.GITHUB_CLIENT_SECRET);
 
-// A shared parent domain lets one session cookie cover api. and the website.
-// Only in production; localhost has no shared registrable domain.
 const apiHost = new URL(BETTER_AUTH_URL).hostname;
 const cookieDomain = apiHost.endsWith('placesgh.dev') ? '.placesgh.dev' : undefined;
 

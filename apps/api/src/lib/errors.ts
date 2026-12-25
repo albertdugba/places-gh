@@ -4,7 +4,6 @@ import type { ContentfulStatusCode } from 'hono/utils/http-status';
 
 export type ErrorCode = 'bad_request' | 'not_found' | 'rate_limited' | 'internal_error' | 'missing_key' | 'invalid_key';
 
-// The one shape every error response has.
 const errorJson = (code: ErrorCode, message: string) => ({ error: { code, message } });
 
 export function apiError(status: ContentfulStatusCode, code: ErrorCode, message: string) {

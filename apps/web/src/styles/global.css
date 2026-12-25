@@ -173,7 +173,6 @@ body {
     color 0.3s ease;
 }
 
-/* Sticky footer: short pages still push the footer to the bottom. */
 main {
   flex: 1 0 auto;
 }

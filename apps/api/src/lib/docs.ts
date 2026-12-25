@@ -1,5 +1,3 @@
-// Text for the API docs at /docs. Written for developers seeing PlacesGH
-// for the first time: what it is, a few copy-paste examples, the conventions.
 import { PUBLIC_API_URL } from '../env';
 
 export const API_DESCRIPTION = `
@@ -95,7 +93,6 @@ Institution logos are the trademarks of their respective owners, shown only to i
 branch, and are not part of the open dataset or its licence.
 `.trim();
 
-// Sections in the docs sidebar, in this order.
 export const API_TAGS = [
   {
     name: 'Schools',
@@ -145,7 +142,6 @@ export const API_TAGS = [
   },
 ];
 
-// Sidebar headings (Scalar reads x-tagGroups). Every tag must be listed.
 export const API_TAG_GROUPS = [
   {
     name: 'Places by type',

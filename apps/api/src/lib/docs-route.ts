@@ -3,9 +3,6 @@ import type { Context } from 'hono';
 import { env } from '../env';
 import { DOCS_CSS } from './docs-theme';
 
-// Scalar can only open every tag (defaultOpenAllTags) or none — there's no option
-// to open just the top-level groups. So open those once on load, client-side,
-// and leave the tags and endpoints under them collapsed.
 const OPEN_TOP_GROUPS = `<script>
 (() => {
   let tries = 0;
