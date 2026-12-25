@@ -16,6 +16,8 @@ const schema = z.object({
     .enum(['true', 'false'])
     .default('false')
     .transform((value) => value === 'true'),
+  DEMO_API_KEY: z.string().min(1).optional(),
+  DEMO_ORIGINS: z.string().optional(),
   TRUST_PROXY: z.string().optional(),
   // Reports and suggestions become issues here; maintainers decide by comment.
   GITHUB_REPO: z
@@ -48,3 +50,19 @@ export const PUBLIC_API_URL = env.PUBLIC_API_URL ?? `http://localhost:${env.PORT
 
 // better-auth's base URL: its own var if set, otherwise the public API URL.
 export const BETTER_AUTH_URL = env.BETTER_AUTH_URL ?? PUBLIC_API_URL;
+
+function toOrigin(value: string): string | null {
+  try {
+    return new URL(value.trim()).origin;
+  } catch {
+    return null;
+  }
+}
+
+function resolveDemoOrigins(): string[] {
+  const sources = env.DEMO_ORIGINS ? env.DEMO_ORIGINS.split(',') : [PUBLIC_API_URL, env.WEB_ORIGIN, 'http://localhost:4321'];
+  const origins = sources.map((value) => (value ? toOrigin(value) : null)).filter((value): value is string => value !== null);
+  return [...new Set(origins)];
+}
+
+export const DEMO_ORIGINS = resolveDemoOrigins();

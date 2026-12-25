@@ -1,5 +1,6 @@
 import { Scalar } from '@scalar/hono-api-reference';
 import type { Context } from 'hono';
+import { env } from '../env';
 import { DOCS_CSS } from './docs-theme';
 
 // Scalar can only open every tag (defaultOpenAllTags) or none — there's no option
@@ -36,6 +37,9 @@ const render = Scalar({
   darkMode: true,
   withDefaultFonts: false,
   customCss: DOCS_CSS,
+  authentication: env.DEMO_API_KEY
+    ? { preferredSecurityScheme: 'ApiKey', securitySchemes: { ApiKey: { token: env.DEMO_API_KEY } } }
+    : undefined,
 });
 
 export const docsPage = () => async (c: Context) => {

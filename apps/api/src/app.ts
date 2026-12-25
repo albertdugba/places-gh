@@ -76,6 +76,13 @@ function useRoutes(app: Router) {
 }
 
 function useDocs(app: Router) {
+  app.openAPIRegistry.registerComponent('securitySchemes', 'ApiKey', {
+    type: 'http',
+    scheme: 'bearer',
+    description:
+      'Send your key as `Authorization: Bearer <key>`. These docs are pre-filled with a shared, rate-limited demo key that works only from this page — create your own at https://placesgh.dev/keys.',
+  });
+
   app.doc31('/openapi.json', {
     openapi: '3.1.0',
     info: {
@@ -85,6 +92,7 @@ function useDocs(app: Router) {
       license: { name: 'MIT (code), ODbL (OpenStreetMap-derived data)' },
     },
     servers: [{ url: PUBLIC_API_URL }],
+    security: [{ ApiKey: [] }],
     tags: API_TAGS,
     'x-tagGroups': API_TAG_GROUPS,
   });
