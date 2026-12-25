@@ -8,8 +8,6 @@ const BASE_CONFIDENCE = 0.6;
 
 const QUERY = `nwr["amenity"="fuel"](area.gh);`;
 
-// Many filling stations carry only a brand (Goil, Shell, Total, Star Oil), so
-// fall back to the brand or operator and finally a generic label.
 function nameOf(tags: Tags): string {
   const brand = tags.brand ?? tags.operator;
 

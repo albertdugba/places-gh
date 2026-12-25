@@ -41,17 +41,8 @@ const WORSHIP: PathRule[] = [
   { any: ['muslim_place_of_worship'], category: 'religion.mosque' },
 ];
 
-// Overture's own `coworking_space` path and `event_venue` path are not used: in
-// Ghana the first holds mis-tagged companies and the second is dominated by
-// church auditoriums and university lecture halls. Coworking is read from the
-// name instead (below); event spaces come from OSM, where the tagging is clean.
-
-// Serviced-office and coworking brands, recognised wherever they appear.
 const COWORKING_BRANDS = ['regus', 'africaworks', 'workshed', 'servcorp', 'impact hub', 'hapaspace', 'ispace'];
 
-// Unambiguous coworking words in a name. Overture often files these under a
-// generic business path (real estate, rental, office, cafe), so the name is the
-// only reliable signal.
 const COWORKING_WORDS = [
   'coworking',
   'co-working',

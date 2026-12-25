@@ -8,8 +8,6 @@ const MIN_NAME_LENGTH = 2;
 
 const BASE_CONFIDENCE = 0.5;
 
-// Two workspaces of the same kind this close are far more often one place
-// tagged twice than two neighbours, so hold the second back for review.
 const HOLD_BACK_WITHIN_M = 60;
 
 const QUERY = `
@@ -21,17 +19,10 @@ const QUERY = `
       nwr["name"~"incubator|incubation|accelerator|makerspace|maker space|hackerspace|hacker space|innovation hub|tech hub|fab lab|fablab",i](area.gh);
     `;
 
-// Innovation hubs have no single OSM tag, so a coworking-tagged place is read as
-// a hub when its name carries one of these words (MEST, Impact Hub, Kumasi Hive,
-// a tech lab…). Plain substrings, matched case-insensitively.
 const HUB_WORDS = ['hub', 'innovation', 'incubat', 'accelerat', 'makerspace', 'hackerspace', 'hive', 'fab lab', 'tech lab'];
 
 const EVENT_AMENITIES = ['events_venue', 'conference_centre', 'exhibition_centre'];
 
-// Unambiguous hub words, strong enough to read an otherwise plainly-tagged place
-// (office=company, office=it, building=…) as a hub without a coworking tag.
-// Deliberately excludes the bare word "innovation", which also names NGOs,
-// government units and software companies that are not hubs.
 const STRONG_HUB_WORDS = [
   'incubator',
   'incubation',
@@ -46,8 +37,6 @@ const STRONG_HUB_WORDS = [
   'fablab',
 ];
 
-// Another importer owns these, so a school, church or shop whose name happens to
-// match a hub word is left to it.
 const OWNED_ELSEWHERE_AMENITY = new Set([
   'school',
   'college',
