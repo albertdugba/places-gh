@@ -84,6 +84,11 @@ export function createClient({ baseUrl = DEFAULT_BASE_URL, apiKey }: ClientOptio
     telecom: list('/v1/telecom'),
     markets: list('/v1/markets'),
 
+    coworking: list('/v1/coworking'),
+    hubs: list('/v1/hubs'),
+    eventSpaces: list('/v1/event-spaces'),
+    fuelStations: list('/v1/fuel-stations'),
+
     where: (lat: number, lng: number) => unwrap(api.GET('/v1/where', { params: { query: { lat, lng } } })),
     regions: () => unwrap(api.GET('/v1/regions')),
     districts: (query: QueryOf<'/v1/districts'> = {}) => unwrap(api.GET('/v1/districts', { params: { query } })),

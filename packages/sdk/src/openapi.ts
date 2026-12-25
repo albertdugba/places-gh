@@ -419,8 +419,8 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Bank branches
-         * @description Bank branches. Filter by bank with `bank=gcb`.
+         * Bank, savings & loans and microfinance branches
+         * @description Branches of banks, savings & loans and microfinance companies. Filter by institution with `bank=gcb`.
          *
          *     Combine with `near=lat,lng` (closest first), `q` (name search), and area filters (`region`, `district`, `locality`, `neighbourhood`).
          */
@@ -507,7 +507,20 @@ export interface paths {
                          *           "attributes": {
                          *             "brand": "Ecobank",
                          *             "operator": "Ecobank Ghana PLC",
-                         *             "opening_hours": "Mo-Fr 08:30-16:00; Sa 09:00-14:00; PH off"
+                         *             "opening_hours": "Mo-Fr 08:30-16:00; Sa 09:00-14:00; PH off",
+                         *             "phone": [
+                         *               "+233302681146"
+                         *             ],
+                         *             "website": "https://ecobank.com/gh",
+                         *             "has_atm": true,
+                         *             "institution": {
+                         *               "name": "Ecobank Ghana",
+                         *               "slug": "ecobank-ghana",
+                         *               "type": "bank",
+                         *               "logo": "/logos/ecobank-ghana.png",
+                         *               "ussd": "*770#",
+                         *               "swift": "ECOCGHAC"
+                         *             }
                          *           },
                          *           "status": "active",
                          *           "verification": "unverified",
@@ -2027,6 +2040,330 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/coworking": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Coworking spaces
+         * @description Shared and serviced offices with hot desks, private desks and meeting rooms to rent.
+         *
+         *     Combine with `near=lat,lng` (closest first), `q` (name search), and area filters (`region`, `district`, `locality`, `neighbourhood`).
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description Operator or brand name, matched loosely: `impact hub`, `regus`. */
+                    brand?: string;
+                    /** @description Search by name. Tolerates typos: `achimota`, `prempe`. */
+                    q?: string;
+                    /** @description Only places near this point, closest first: `lat,lng`. */
+                    near?: string;
+                    /** @description Search radius in metres when `near` is set (max 50 km). */
+                    radius?: number;
+                    /** @description Region id or slug */
+                    region?: string;
+                    /** @description District id or slug */
+                    district?: string;
+                    /** @description City, town or village id. Find it with `GET /v1/localities?q=kumasi`. */
+                    locality?: string;
+                    /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
+                    neighbourhood?: string;
+                    /** @description GhanaPostGPS address, with or without dashes: the place recorded at it. */
+                    digital_address?: string;
+                    /** @description Only places with at least this confidence (0–1). */
+                    min_confidence?: number | null;
+                    /** @description Only places that have a photo (`has_image=true`). */
+                    has_image?: boolean | null;
+                    /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
+                    include_unverified?: boolean | null;
+                    /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
+                    updated_since?: string;
+                    /** @description Results per page (max 100). */
+                    limit?: number;
+                    /** @description The `next_cursor` from the previous page. Not used with `near` or `q`. */
+                    cursor?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Matching places */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PlaceList"];
+                    };
+                };
+                /** @description Invalid parameters */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/hubs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Innovation and startup hubs
+         * @description Technology hubs, incubators, accelerators and maker spaces for startups and entrepreneurs.
+         *
+         *     Combine with `near=lat,lng` (closest first), `q` (name search), and area filters (`region`, `district`, `locality`, `neighbourhood`).
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description Operator or brand name, matched loosely: `impact hub`, `regus`. */
+                    brand?: string;
+                    /** @description Search by name. Tolerates typos: `achimota`, `prempe`. */
+                    q?: string;
+                    /** @description Only places near this point, closest first: `lat,lng`. */
+                    near?: string;
+                    /** @description Search radius in metres when `near` is set (max 50 km). */
+                    radius?: number;
+                    /** @description Region id or slug */
+                    region?: string;
+                    /** @description District id or slug */
+                    district?: string;
+                    /** @description City, town or village id. Find it with `GET /v1/localities?q=kumasi`. */
+                    locality?: string;
+                    /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
+                    neighbourhood?: string;
+                    /** @description GhanaPostGPS address, with or without dashes: the place recorded at it. */
+                    digital_address?: string;
+                    /** @description Only places with at least this confidence (0–1). */
+                    min_confidence?: number | null;
+                    /** @description Only places that have a photo (`has_image=true`). */
+                    has_image?: boolean | null;
+                    /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
+                    include_unverified?: boolean | null;
+                    /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
+                    updated_since?: string;
+                    /** @description Results per page (max 100). */
+                    limit?: number;
+                    /** @description The `next_cursor` from the previous page. Not used with `near` or `q`. */
+                    cursor?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Matching places */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PlaceList"];
+                    };
+                };
+                /** @description Invalid parameters */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/event-spaces": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Meeting and event spaces
+         * @description Conference and convention centres, event venues and banquet halls for meetings and functions.
+         *
+         *     Combine with `near=lat,lng` (closest first), `q` (name search), and area filters (`region`, `district`, `locality`, `neighbourhood`).
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description Operator or brand name, matched loosely: `impact hub`, `regus`. */
+                    brand?: string;
+                    /** @description Search by name. Tolerates typos: `achimota`, `prempe`. */
+                    q?: string;
+                    /** @description Only places near this point, closest first: `lat,lng`. */
+                    near?: string;
+                    /** @description Search radius in metres when `near` is set (max 50 km). */
+                    radius?: number;
+                    /** @description Region id or slug */
+                    region?: string;
+                    /** @description District id or slug */
+                    district?: string;
+                    /** @description City, town or village id. Find it with `GET /v1/localities?q=kumasi`. */
+                    locality?: string;
+                    /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
+                    neighbourhood?: string;
+                    /** @description GhanaPostGPS address, with or without dashes: the place recorded at it. */
+                    digital_address?: string;
+                    /** @description Only places with at least this confidence (0–1). */
+                    min_confidence?: number | null;
+                    /** @description Only places that have a photo (`has_image=true`). */
+                    has_image?: boolean | null;
+                    /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
+                    include_unverified?: boolean | null;
+                    /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
+                    updated_since?: string;
+                    /** @description Results per page (max 100). */
+                    limit?: number;
+                    /** @description The `next_cursor` from the previous page. Not used with `near` or `q`. */
+                    cursor?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Matching places */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PlaceList"];
+                    };
+                };
+                /** @description Invalid parameters */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/fuel-stations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Fuel and petrol stations
+         * @description Petrol and diesel filling stations. Filter by brand with `brand=goil`.
+         *
+         *     Combine with `near=lat,lng` (closest first), `q` (name search), and area filters (`region`, `district`, `locality`, `neighbourhood`).
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description Fuel brand or operator, matched loosely: `goil`, `shell`, `total`, `star oil`. */
+                    brand?: string;
+                    /** @description Search by name. Tolerates typos: `achimota`, `prempe`. */
+                    q?: string;
+                    /** @description Only places near this point, closest first: `lat,lng`. */
+                    near?: string;
+                    /** @description Search radius in metres when `near` is set (max 50 km). */
+                    radius?: number;
+                    /** @description Region id or slug */
+                    region?: string;
+                    /** @description District id or slug */
+                    district?: string;
+                    /** @description City, town or village id. Find it with `GET /v1/localities?q=kumasi`. */
+                    locality?: string;
+                    /** @description Neighbourhood id, e.g. East Legon. Find it with `GET /v1/localities?q=`. */
+                    neighbourhood?: string;
+                    /** @description GhanaPostGPS address, with or without dashes: the place recorded at it. */
+                    digital_address?: string;
+                    /** @description Only places with at least this confidence (0–1). */
+                    min_confidence?: number | null;
+                    /** @description Only places that have a photo (`has_image=true`). */
+                    has_image?: boolean | null;
+                    /** @description Include single-source Overture leads whose coordinates have not been independently checked. Defaults to false so map pins are safe to navigate to. */
+                    include_unverified?: boolean | null;
+                    /** @description Only places changed since this time (ISO 8601). For keeping a copy in sync. */
+                    updated_since?: string;
+                    /** @description Results per page (max 100). */
+                    limit?: number;
+                    /** @description The `next_cursor` from the previous page. Not used with `near` or `q`. */
+                    cursor?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Matching places */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PlaceList"];
+                    };
+                };
+                /** @description Invalid parameters */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/places": {
         parameters: {
             query?: never;
@@ -2049,7 +2386,7 @@ export interface paths {
             parameters: {
                 query?: {
                     /** @description A category or a group: `education` matches every school; `finance.atm` only ATMs. */
-                    category?: "education" | "education.childcare" | "education.college" | "education.college.education" | "education.college.nursing" | "education.school" | "education.school.basic" | "education.school.jhs" | "education.school.kindergarten" | "education.school.primary" | "education.school.shs" | "education.tvet" | "education.university" | "education.university.technical" | "emergency" | "emergency.ambulance" | "emergency.fire_station" | "emergency.police" | "finance" | "finance.atm" | "finance.bank" | "finance.forex_bureau" | "finance.mobile_money" | "government" | "government.assembly" | "government.ministry" | "government.office" | "government.post_office" | "government.prison" | "health" | "health.chemical_seller" | "health.chps" | "health.clinic" | "health.dentist" | "health.eye_clinic" | "health.hospital" | "health.laboratory" | "health.maternity" | "health.pharmacy" | "health.polyclinic" | "justice" | "justice.court" | "religion" | "religion.church" | "religion.mosque" | "religion.other" | "shopping" | "shopping.mall" | "shopping.market" | "shopping.supermarket" | "telecom" | "telecom.service_centre" | "tourism" | "tourism.attraction" | "tourism.beach" | "tourism.guest_house" | "tourism.heritage" | "tourism.hotel" | "tourism.museum" | "tourism.park" | "tourism.resort" | "transport" | "transport.fuel_station" | "transport.lorry_station";
+                    category?: "business" | "business.coworking" | "business.event_space" | "business.hub" | "education" | "education.childcare" | "education.college" | "education.college.education" | "education.college.nursing" | "education.school" | "education.school.basic" | "education.school.jhs" | "education.school.kindergarten" | "education.school.primary" | "education.school.shs" | "education.tvet" | "education.university" | "education.university.technical" | "emergency" | "emergency.ambulance" | "emergency.fire_station" | "emergency.police" | "finance" | "finance.atm" | "finance.bank" | "finance.forex_bureau" | "finance.mobile_money" | "government" | "government.assembly" | "government.ministry" | "government.office" | "government.post_office" | "government.prison" | "health" | "health.chemical_seller" | "health.chps" | "health.clinic" | "health.dentist" | "health.eye_clinic" | "health.hospital" | "health.laboratory" | "health.maternity" | "health.pharmacy" | "health.polyclinic" | "justice" | "justice.court" | "religion" | "religion.church" | "religion.mosque" | "religion.other" | "shopping" | "shopping.mall" | "shopping.market" | "shopping.supermarket" | "telecom" | "telecom.service_centre" | "tourism" | "tourism.attraction" | "tourism.beach" | "tourism.guest_house" | "tourism.heritage" | "tourism.hotel" | "tourism.museum" | "tourism.park" | "tourism.resort" | "transport" | "transport.fuel_station" | "transport.lorry_station";
                     /** @description Search by name. Tolerates typos: `achimota`, `prempe`. */
                     q?: string;
                     /** @description Only places near this point, closest first: `lat,lng`. */

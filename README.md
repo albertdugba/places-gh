@@ -39,6 +39,8 @@ Every list endpoint takes `near=lat,lng` (sort by distance), `q=` (typo-tolerant
 | `/v1/courts`                                                     | `level`                                  |
 | `/v1/tourism`, `/v1/markets`                                     | `type`                                   |
 | `/v1/telecom`                                                    | `network`                                |
+| `/v1/coworking`, `/v1/hubs`, `/v1/event-spaces`                  | `brand`                                  |
+| `/v1/fuel-stations`                                              | `brand`                                  |
 | `/v1/places`, `/v1/places/{id}`                                  | `category`                               |
 | `/v1/regions`, `/v1/districts`, `/v1/localities`                 | `region`, `type`                         |
 | `/v1/where?lat=&lng=`                                            | The region, district and town at a point |
