@@ -15,6 +15,7 @@ import { createRouter } from './lib/router';
 import { memoryCache } from './middleware/memory-cache';
 import { publicCache } from './middleware/public-cache';
 import { rateLimit } from './middleware/rate-limit';
+import { requireApiKey } from './middleware/require-api-key';
 import { areasRoutes } from './modules/areas/routes';
 import { categoriesRoutes } from './modules/categories/routes';
 import { collectionsRoutes } from './modules/collections/routes';
@@ -40,7 +41,10 @@ const MEMORY_CACHED_PATHS = [
 // Auth routes echo the website origin and allow credentials so the session cookie
 // rides cross-origin; public reads keep wildcard CORS so CDNs can cache them.
 const WEB_ORIGINS = [env.WEB_ORIGIN, 'http://localhost:4321'].filter(Boolean) as string[];
-const publicCors = cors();
+// Browser clients should be able to read their budget and the key-deprecation notice.
+const publicCors = cors({
+  exposeHeaders: ['RateLimit-Limit', 'RateLimit-Remaining', 'RateLimit-Reset', 'Retry-After', 'X-Api-Key-Warning'],
+});
 const authCors = cors({ origin: WEB_ORIGINS, credentials: true });
 
 // Order matters: the request id comes first so every log line and error carries it.
@@ -49,6 +53,8 @@ function useMiddleware(app: Router) {
   app.use(logger());
   app.use(secureHeaders());
   app.use('/v1/*', (c, next) => (c.req.path.startsWith('/v1/auth') ? authCors(c, next) : publicCors(c, next)));
+  // The key gate runs before the limiter so it can tier by key; auth routes are exempt.
+  app.use('/v1/*', (c, next) => (c.req.path.startsWith('/v1/auth') ? next() : requireApiKey()(c, next)));
   app.use('/v1/*', rateLimit());
   // Auth responses carry per-user session and key data: never cached, never conditional.
   app.use('/v1/auth/*', async (c, next) => {

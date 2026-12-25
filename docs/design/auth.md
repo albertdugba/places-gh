@@ -178,12 +178,17 @@ Keyed by `apiKey.id`; `points`/quota from `apikey.tier`. Weight expensive endpoi
 (geo/search) heavier via variable `consume`. Writes (suggestions/reports) limited
 separately and more strictly.
 
-| tier   | per-minute | daily | notes                                |
-| ------ | ---------- | ----- | ------------------------------------ |
-| `demo` | 30         | 5k    | origin-locked; the website's own key |
-| `free` | 120        | 20k   | default on signup                    |
-| `pro`  | 1,200      | 500k  | manual/approved uplift               |
-| writes | 10 / min   | —     | suggestions, reports (any tier)      |
+No paid tier — this is an open project. A key gives you the `free` budget,
+counted per key; `demo` is the website's own origin-locked key; keyless traffic
+is throttled per IP and (once required) blocked, with the ODbL dumps as the open
+path.
+
+| tier    | per-minute | daily | notes                                |
+| ------- | ---------- | ----- | ------------------------------------ |
+| keyless | 60         | —     | per IP; blocked once key-required    |
+| `demo`  | 30         | 5k    | origin-locked; the website's own key |
+| `free`  | 120        | 20k   | every signed-in key                  |
+| writes  | 10 / min   | —     | suggestions, reports                 |
 
 Standard headers already emitted (`RateLimit-*`, `Retry-After`) — keep them.
 

@@ -35,7 +35,9 @@ export const auth = betterAuth({
         },
       }
     : undefined,
-  plugins: [apiKey()],
+  // Metadata carries the rate tier; the gate does its own limiting, so the
+  // plugin's per-key verify limiter stays off (see require-api-key + rate-limit).
+  plugins: [apiKey({ enableMetadata: true, rateLimit: { enabled: false } })],
   advanced: {
     database: {
       generateId: ({ model }) => `${AUTH_ID_PREFIX[model.toLowerCase()] ?? 'gh'}_${randomId(12)}`,

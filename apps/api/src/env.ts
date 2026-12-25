@@ -11,6 +11,12 @@ const schema = z.object({
   SUGGESTION_SALT: z.string().min(16).optional(),
   REDIS_URL: z.url().optional(),
   RATE_LIMIT_PER_MINUTE: z.coerce.number().int().positive().default(60),
+  // When false (the grace default), reads work without a key but a warning header
+  // is sent and keyless traffic gets the lower tier. Flip to true to require a key.
+  REQUIRE_API_KEY: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((value) => value === 'true'),
   TRUST_PROXY: z.string().optional(),
   // Reports and suggestions become issues here; maintainers decide by comment.
   GITHUB_REPO: z
