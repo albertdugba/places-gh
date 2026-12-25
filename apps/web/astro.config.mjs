@@ -13,6 +13,13 @@ export default defineConfig({
   output: 'static',
   build: { inlineStylesheets: 'always' }, // one request for first paint
   compressHTML: true,
-  // MapLibre's worker is an ES module.
-  vite: { worker: { format: 'es' } },
+  vite: {
+    // MapLibre's worker is an ES module.
+    worker: { format: 'es' },
+    // Pre-bundle these up front so Vite doesn't re-optimize mid-session (which
+    // 504s the in-flight module request for a lazily-discovered dependency).
+    optimizeDeps: {
+      include: ['better-auth/client', '@better-auth/api-key/client', '@base-ui/react/dialog', '@base-ui/react/menu'],
+    },
+  },
 });

@@ -1,0 +1,92 @@
+.account-trigger {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--card-line-strong);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+.account-trigger:hover {
+  border-color: color-mix(in srgb, var(--text) 30%, transparent);
+}
+.account-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.account-initial {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--hi);
+}
+
+.account-positioner {
+  z-index: 40;
+  outline: none;
+}
+.account-popup {
+  min-width: 220px;
+  padding: 6px;
+  border: 1px solid var(--card-line-strong);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--hi) 7%, transparent),
+    0 18px 50px -16px rgb(0 0 0 / 0.6);
+  outline: none;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s cubic-bezier(0.2, 1, 0.3, 1);
+  transform-origin: top right;
+}
+.account-popup[data-starting-style],
+.account-popup[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.account-who {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px 10px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--card-line);
+}
+.account-name {
+  font-size: 0.88rem;
+  color: var(--text);
+}
+.account-email {
+  font-size: 0.76rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.account-item {
+  padding: 9px 10px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  color: var(--text);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+}
+.account-item[data-highlighted] {
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+}
+.account-signout {
+  color: var(--muted);
+}
+.account-signout[data-highlighted] {
+  color: #ff6b6b;
+  background: color-mix(in srgb, #ff6b6b 10%, transparent);
+}

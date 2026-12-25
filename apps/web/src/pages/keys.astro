@@ -1,0 +1,14 @@
+---
+import Footer from '../components/Footer.astro';
+import KeysManager from '../components/KeysManager';
+import Nav from '../components/Nav.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="API keys — PlacesGH" description="Create and manage your PlacesGH API keys.">
+  <Nav />
+  <main id="main">
+    <KeysManager client:only="react" />
+  </main>
+  <Footer />
+</Base>
