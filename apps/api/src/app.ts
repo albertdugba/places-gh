@@ -47,7 +47,7 @@ const authCors = cors({ origin: WEB_ORIGINS, credentials: true });
 function useMiddleware(app: Router) {
   app.use(requestId());
   app.use(logger());
-  app.use(secureHeaders());
+  app.use(secureHeaders({ referrerPolicy: 'strict-origin-when-cross-origin' }));
   app.use('/v1/*', (c, next) => (c.req.path.startsWith('/v1/auth') ? authCors(c, next) : publicCors(c, next)));
   app.use('/v1/*', (c, next) => (c.req.path.startsWith('/v1/auth') ? next() : requireApiKey()(c, next)));
   app.use('/v1/*', rateLimit());
