@@ -84,7 +84,7 @@ function useDocs(app: Router) {
     type: 'http',
     scheme: 'bearer',
     description:
-      'Send your key as `Authorization: Bearer <key>`. These docs are pre-filled with a shared, rate-limited demo key that works only from this page — create your own at https://placesgh.dev/keys.',
+      'Send your key as `Authorization: Bearer <key>`. Requests without a key work too, with lower limits. Get a free key at https://placesgh.dev/keys.',
   });
 
   app.doc31('/openapi.json', {

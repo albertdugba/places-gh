@@ -1,6 +1,9 @@
 # One image for the API and the data loader (see docker-compose.yml).
 FROM node:26-slim
 
+# Change this value to rebuild every step below without the build cache.
+ARG BUILD_CACHE_VERSION=1
+
 # psql 17 to match the database, so it can read snapshots made by pg_dump 17.
 RUN apt-get update \
   && apt-get install -y --no-install-recommends ca-certificates curl postgresql-common \
