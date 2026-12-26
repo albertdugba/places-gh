@@ -1,13 +1,5 @@
-import { migrate } from 'drizzle-orm/postgres-js/migrator';
-import { createDb } from './client';
+import { fileURLToPath } from 'node:url';
+import { runMigrations } from './run-migrations';
 
-const migrationsFolder = new URL('../migrations', import.meta.url).pathname;
-
-// No statement timeout: a migration (e.g. building an index on a large table)
-// can run far longer than the app's per-query limit, and must not be cut off.
-const { db, close } = createDb(process.env.DATABASE_URL!, { max: 1, statementTimeoutMs: 0 });
-
-await migrate(db, { migrationsFolder });
+await runMigrations(process.env.DATABASE_URL!, fileURLToPath(new URL('../migrations', import.meta.url)));
 console.log('migrations applied');
-
-await close();
