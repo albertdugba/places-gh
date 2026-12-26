@@ -1,0 +1,199 @@
+---
+import { DOCS_URL } from '../config';
+import government from '../illustrations/government.svg?url';
+import libraries from '../illustrations/libraries.svg?url';
+import schools from '../illustrations/schools.svg?url';
+import tourism from '../illustrations/tourism.svg?url';
+import worship from '../illustrations/worship.svg?url';
+
+type Card = { title: string; paths: string[]; tag: string; art: string; wide?: boolean };
+
+const docsSection = (tag: string) => `${DOCS_URL}#tag/${tag}`;
+
+const cards: Card[] = [
+  { title: 'Schools', paths: ['/v1/schools'], tag: 'schools', art: schools, wide: true },
+  { title: 'Tourist sites', paths: ['/v1/tourism'], tag: 'tourism', art: tourism, wide: true },
+  { title: 'Libraries', paths: ['/v1/libraries'], tag: 'libraries', art: libraries },
+  { title: 'Government and public offices', paths: ['/v1/government', '/v1/courts'], tag: 'government', art: government },
+  { title: 'Churches and mosques', paths: ['/v1/churches', '/v1/mosques'], tag: 'places-of-worship', art: worship, wide: true },
+];
+---
+
+<section id="places" class="covers" data-tone="white">
+  <div class="wrap">
+    <div class="head">
+      <h2>What you can look up.</h2>
+      <p>
+        <a href={docsSection('health')}>Hospitals</a>, <a href={docsSection('banking')}>banks</a>,
+        <a href={docsSection('markets-and-shopping')}>markets</a>, <a href={docsSection('workspaces-and-venues')}>coworking spaces</a>,
+        <a href={docsSection('government')}>local assemblies</a>, <a href={docsSection('regions-and-districts')}>all 261 districts</a>
+        and many more places. <a class="all" href={DOCS_URL}>See every endpoint in the docs</a>
+      </p>
+    </div>
+    <ul>
+      {
+        cards.map((card) => (
+          <li class:list={{ wide: card.wide }}>
+            <a href={docsSection(card.tag)}>
+              <b>{card.title}</b>
+              <span class="paths">{card.paths.map((path) => <code>{path}</code>)}</span>
+              <img src={card.art} alt="" width={card.wide ? 660 : 320} height="300" loading="lazy" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .covers {
+    background: #fff;
+  }
+  .head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 1.25rem 4rem;
+    align-items: end;
+    margin-bottom: clamp(2rem, 4vw, 3.25rem);
+  }
+  .head p {
+    max-width: 46ch;
+    margin: 0;
+    font-size: 1.125rem;
+  }
+  .head a {
+    color: var(--sun-ink);
+    text-decoration-color: var(--line-2);
+    text-underline-offset: 4px;
+  }
+  .head .all {
+    text-decoration-color: currentColor;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .head a:hover {
+      text-decoration-color: currentColor;
+  }
+  }
+  .head .all {
+    font-weight: 600;
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1px;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--line-2);
+    border-radius: 14px;
+    background: var(--line-2);
+    list-style: none;
+  }
+  li {
+    grid-column: span 2;
+    background: #fff;
+    transition: background-color 0.2s ease;
+  }
+  li:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    li:hover {
+      background: #fffcf2;
+  }
+  }
+  li a {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    height: 100%;
+    padding-top: 1.3rem;
+    color: var(--sun-ink);
+    text-decoration: none;
+  }
+  b,
+  .paths {
+    padding-inline: 1.35rem;
+  }
+  b {
+    font-size: 1.3125rem;
+    font-weight: 750;
+    font-stretch: 88%;
+    line-height: 1.15;
+  }
+  .paths {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.9rem;
+    margin-top: 0.25rem;
+  }
+  code {
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    li a:hover code {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+  }
+  }
+  img {
+    display: block;
+    align-self: end;
+    width: 100%;
+    height: auto;
+    max-height: 270px;
+    margin-block: 0.5rem 1rem;
+    object-fit: contain;
+  }
+  li a:focus-visible {
+    outline: 3px solid var(--sun-ink);
+    outline-offset: -5px;
+    border-radius: 12px;
+  }
+  @media (max-width: 1000px) {
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    li {
+      grid-column: span 1;
+    }
+    li.wide {
+      grid-column: span 2;
+    }
+  }
+  @media (max-width: 760px) {
+    .covers {
+      scroll-margin-top: 14px;
+    }
+    .head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    li a {
+      padding-top: 1rem;
+    }
+    b,
+    .paths {
+      padding-inline: 0.9rem;
+    }
+    b {
+      font-size: 1.0625rem;
+    }
+    code {
+      font-size: 0.8125rem;
+      overflow-wrap: anywhere;
+    }
+  }
+  li a:active {
+    opacity: 1;
+    background: #fff6da;
+  }
+  @media (pointer: coarse) {
+    .head p {
+      line-height: 2.2;
+    }
+    .head a {
+      padding-block: 0.6rem;
+    }
+  }
+</style>

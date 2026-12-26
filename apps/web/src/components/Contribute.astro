@@ -1,0 +1,59 @@
+---
+import { GITHUB_URL } from '../config';
+---
+
+<section class="contribute" data-tone="gold" aria-labelledby="contribute-heading">
+  <div class="wrap">
+    <h2 id="contribute-heading">Know a place we've missed?</h2>
+    <div>
+      <p>Drop a pin on the live map and tell us what's there. Someone reviews every suggestion before it goes in.</p>
+      <div class="actions">
+        <a class="btn primary" href="/#playground">Add a place</a>
+        <a class="btn" href={`${GITHUB_URL}/blob/main/CONTRIBUTING.md`}>Contribute code</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contribute {
+    padding-block: clamp(3.5rem, 8vw, 7rem);
+    background: var(--sun);
+    color: var(--sun-ink);
+  }
+  .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 1.75rem 4rem;
+    align-items: end;
+  }
+  h2 {
+    max-width: 10ch;
+    font-size: clamp(3rem, 7.6vw, 7.25rem);
+    line-height: 0.9;
+    color: inherit;
+  }
+  p {
+    max-width: 42ch;
+    margin: 0 0 1.5rem;
+    font-size: 1.1875rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .btn {
+    border-color: var(--sun-ink);
+    color: var(--sun-ink);
+  }
+  .btn.primary {
+    background: var(--sun-ink);
+    color: #fff;
+  }
+  @media (max-width: 760px) {
+    .wrap {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

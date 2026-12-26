@@ -29,21 +29,21 @@ const data = {
       <p class="req"><span class="method">GET</span><code data-path></code></p>
       <p class="res">
         <span class="city" data-city></span>
-        <span class="meta"><b data-count>0</b> results · <i data-ms></i></span>
+        <span class="meta"><b data-count>0</b> results</span>
       </p>
     </div>
     <div class="card card--extra" data-card-extra aria-hidden="true">
       <p class="req"><span class="method">GET</span><code data-path></code></p>
       <p class="res">
         <span class="city" data-city></span>
-        <span class="meta"><b data-count>0</b> results · <i data-ms></i></span>
+        <span class="meta"><b data-count>0</b> results</span>
       </p>
     </div>
     <div class="card card--third" data-card-third aria-hidden="true">
       <p class="req"><span class="method">GET</span><code data-path></code></p>
       <p class="res">
         <span class="city" data-city></span>
-        <span class="meta"><b data-count>0</b> results · <i data-ms></i></span>
+        <span class="meta"><b data-count>0</b> results</span>
       </p>
     </div>
   </div>
@@ -55,7 +55,7 @@ const data = {
 </div>
 
 <script>
-  type Query = { city: string; path: string; at: number[]; radius: number; total: number; points: number[][] };
+  type Query = { city: string; path: string; km: number; at: number[]; radius: number; total: number; points: number[][] };
 
   type Data = {
     width: number;
@@ -75,6 +75,8 @@ const data = {
   const GRID = 6.2; // map units between dots, about 6 km
   const INTRO_MS = 1700;
   const QUERY_MS = 4600;
+  const TRACKS = 3;
+  const STILL_MS = QUERY_MS * 0.6;
   const DOT_ARRIVAL_MS = 1100;
   const SETTLEMENT_WEIGHT = 0.35;
   const CURSOR_RADIUS = 46;
@@ -84,7 +86,6 @@ const data = {
   const FULL_CIRCLE = Math.PI * 2;
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // On phones and tablets the map is a still image: one finished frame, no loop.
   const mobileQuery = matchMedia('(max-width: 900px)');
   let staticMode = reducedMotion || mobileQuery.matches;
 
@@ -174,7 +175,7 @@ const data = {
 
   const dots = buildDots();
 
-  let colors = { dot: '#a0a0a0', hot: '#6dcf9f', line: '#a0a0a0' };
+  let colors = { dot: '#17120a', hot: '#c40d22', line: '#17120a', land: '#ffd65c' };
 
   // Pale dots vanish on the cream page, so the light theme starts them darker.
   let baseAlpha = 0.14;
@@ -186,6 +187,7 @@ const data = {
       dot: style.getPropertyValue('--map-dot').trim(),
       hot: style.getPropertyValue('--map-hot').trim(),
       line: style.getPropertyValue('--map-dot').trim(),
+      land: style.getPropertyValue('--map-land').trim(),
     };
     baseAlpha = document.documentElement.dataset.theme === 'light' ? 0.3 : 0.14;
   }
@@ -215,14 +217,13 @@ const data = {
 
   // Dots near the cursor lift, and the whole map tilts a little.
   function onPointerMove(event: PointerEvent) {
+    if (staticMode) return;
+
     const bounds = canvas.getBoundingClientRect();
     const across = (event.clientX - bounds.left) / bounds.width;
     const down = (event.clientY - bounds.top) / bounds.height;
 
     cursor = { x: across * WIDTH - PAD, y: down * HEIGHT - PAD };
-
-    if (staticMode) return;
-
     setTilt(`${(-(down - 0.5) * 7).toFixed(2)}deg`, `${((across - 0.5) * 9).toFixed(2)}deg`);
   }
 
@@ -234,36 +235,10 @@ const data = {
   root.addEventListener('pointermove', onPointerMove);
   root.addEventListener('pointerleave', onPointerLeave);
 
-  const fakeTimings = data.queries.map(() => 18 + Math.round(Math.random() * 40));
-
   const cardExtra = root.querySelector<HTMLElement>('[data-card-extra]')!;
   const cardThird = root.querySelector<HTMLElement>('[data-card-third]')!;
-  const desktopCards = [card, cardExtra, cardThird];
-
-  const queryIndex = (needle: string, fallback: number) => {
-    const found = data.queries.findIndex((query) => query.path.includes(needle));
-    return found === -1 ? fallback : found;
-  };
-  const churchesIndex = queryIndex('/churches', 0);
-  const banksIndex = queryIndex('/atms', 1);
-
-  // On a phone the map is still, with two calm tooltips scattered on it.
-  function fillCard(el: HTMLElement, index: number) {
-    const query = data.queries[index]!;
-    el.querySelector('[data-path]')!.textContent = query.path.split('?')[0]!;
-    el.querySelector('[data-city]')!.textContent = `near ${query.city}`;
-    el.querySelector('[data-count]')!.textContent = String(query.total);
-    el.querySelector('[data-ms]')!.textContent = `${fakeTimings[index]} ms`;
-    el.style.left = '';
-    el.style.top = '';
-    el.style.opacity = '1';
-    el.classList.remove('left');
-  }
-
-  function showPhoneCard() {
-    fillCard(card, churchesIndex);
-    fillCard(cardExtra, banksIndex);
-  }
+  const cards = [card, cardExtra, cardThird];
+  const shownCards = () => (mobileQuery.matches ? cards.slice(0, 2) : cards);
 
   function circle(x: number, y: number, radius: number) {
     ctx.beginPath();
@@ -279,12 +254,16 @@ const data = {
   function drawBorders(t: number) {
     const intro = ease((t - 300) / INTRO_MS);
 
+    ctx.globalAlpha = intro;
+    ctx.fillStyle = colors.land;
+    ctx.fill(country);
+
     ctx.globalAlpha = 0.16 * intro;
     ctx.strokeStyle = colors.line;
     ctx.lineWidth = 0.6;
     ctx.stroke(regions);
 
-    ctx.globalAlpha = 0.35 * intro;
+    ctx.globalAlpha = 0.8 * intro;
     ctx.stroke(country);
   }
 
@@ -414,29 +393,36 @@ const data = {
     ctx.stroke();
   }
 
+  const CARD_GAP = 18;
+
+  function leftInside(el: HTMLElement, share: number) {
+    const furthest = root.clientWidth - el.offsetWidth - CARD_GAP;
+
+    return Math.round(Math.min(share * root.clientWidth, furthest));
+  }
+
   // One live query in a card: pulses spread from its city, its nearest places
   // light up, and the card shows the endpoint, count and latency.
-  function drawTrack(el: HTMLElement, offset: number, t: number) {
+  function drawTrack(el: HTMLElement, track: number, t: number) {
     const base = t - INTRO_MS;
     if (base <= 0) {
       el.style.opacity = '0';
       return;
     }
 
-    // `offset` is a phase, so all three tracks run at once on different cities.
-    const phase = base + offset;
-    const index = Math.floor(phase / QUERY_MS) % data.queries.length;
+    const phase = staticMode ? STILL_MS : base + (track * QUERY_MS) / TRACKS;
+    const perTrack = data.queries.length / TRACKS;
+    const index = track * perTrack + (Math.floor(phase / QUERY_MS) % perTrack);
     const elapsed = phase % QUERY_MS;
     const query = data.queries[index]!;
     const left = (query.at[0]! + PAD) / WIDTH;
     const top = (query.at[1]! + PAD) / HEIGHT;
 
     el.querySelector('[data-path]')!.textContent = query.path;
-    el.querySelector('[data-city]')!.textContent = `near ${query.city}`;
-    el.querySelector('[data-ms]')!.textContent = `${fakeTimings[index]} ms`;
-    el.style.left = `${(left * 100).toFixed(2)}%`;
+    el.querySelector('[data-city]')!.textContent = `within ${query.km} km of ${query.city}`;
+    el.style.left = mobileQuery.matches ? `${leftInside(el, left)}px` : `${(left * 100).toFixed(2)}%`;
     el.style.top = `${(top * 100).toFixed(2)}%`;
-    el.classList.toggle('left', left > 0.55);
+    el.classList.toggle('left', !mobileQuery.matches && left > 0.55);
 
     const fade = cardFade(elapsed);
     el.style.opacity = String(fade);
@@ -449,24 +435,19 @@ const data = {
     drawQueryPoint(query, fade);
   }
 
-  // Three queries fire at once, staggered, so several cities are mid-request —
-  // the map looks like it is querying itself.
-  const TRACK_OFFSETS = [0, (QUERY_MS * data.queries.length) / 3, (QUERY_MS * data.queries.length * 2) / 3];
-
   function drawTracks(t: number) {
-    desktopCards.forEach((el, index) => drawTrack(el, TRACK_OFFSETS[index]!, t));
+    shownCards().forEach((el, track) => drawTrack(el, track, t));
   }
 
   let start = performance.now();
 
   function draw(now: number) {
-    const t = staticMode ? INTRO_MS + QUERY_MS * 0.6 : now - start;
+    const t = staticMode ? INTRO_MS + STILL_MS : now - start;
 
     clear();
     drawBorders(t);
     drawField(t);
-    if (mobileQuery.matches) showPhoneCard();
-    else drawTracks(t);
+    drawTracks(t);
     ctx.globalAlpha = 1;
   }
 
@@ -498,10 +479,11 @@ const data = {
 
   document.addEventListener('visibilitychange', updateRunning);
 
-  mobileQuery.addEventListener('change', (event) => {
-    staticMode = reducedMotion || event.matches;
+  mobileQuery.addEventListener('change', () => {
+    staticMode = reducedMotion || mobileQuery.matches;
+    onPointerLeave();
     updateRunning();
-    if (staticMode) draw(performance.now());
+    draw(performance.now());
   });
 
   new ResizeObserver(resize).observe(canvas);
@@ -519,15 +501,12 @@ const data = {
 
 <style>
   .live {
-    --map-dot: #a0a0a0;
-    --map-hot: #6dcf9f;
+    --map-dot: var(--sun-ink);
+    --map-hot: var(--query);
+    --map-land: var(--sun-pale);
     position: relative;
     width: 100%;
     perspective: 1400px;
-  }
-  :global([data-theme="light"]) .live {
-    --map-dot: #555555;
-    --map-hot: #087a4a;
   }
   .tilt {
     position: absolute;
@@ -547,14 +526,11 @@ const data = {
     transform: translate(14px, calc(-100% - 10px)) translateZ(40px);
     display: grid;
     gap: 0;
-    min-width: 15rem;
-    padding: 0.6rem 0.75rem;
-    border: 1px solid var(--card-line-strong);
-    border-radius: 11px;
-    background: color-mix(in srgb, var(--panel) 90%, transparent);
-    backdrop-filter: blur(10px);
-    font-family: var(--mono);
-    font-size: 0.68rem;
+    padding: 0.65rem 0.8rem;
+    border-radius: 10px;
+    background: var(--sun-ink);
+    color: #fff;
+    font-size: 0.8125rem;
     line-height: 1.35;
     white-space: nowrap;
     opacity: 0;
@@ -574,35 +550,22 @@ const data = {
     align-items: center;
     gap: 0.5rem;
   }
-  /* The HTTP verb as a small gold pill. */
   .method {
-    padding: 0.1rem 0.4rem;
-    border-radius: 5px;
-    background: color-mix(in srgb, var(--map-hot) 13%, transparent);
-    color: var(--map-hot);
-    font-size: 0.82em;
+    font-family: var(--mono);
     font-weight: 600;
-    letter-spacing: 0.06em;
+    color: #fff;
   }
   .req code {
-    color: var(--hi);
-    font: inherit;
+    color: var(--sun);
+    font-size: 0.8125rem;
   }
-  /* A hairline splits the request from the response. */
   .res {
     display: flex;
     justify-content: space-between;
     gap: 1rem;
-    margin-top: 0.5rem;
-    padding-top: 0.5rem;
-    border-top: 1px solid var(--card-line);
-    color: var(--muted);
+    margin-top: 0.3rem;
+    color: #d8d2c4;
   }
-  .city::before {
-    content: "↳ ";
-    color: color-mix(in srgb, var(--muted) 70%, transparent);
-  }
-  /* A green status dot leads the result count, like a 200 OK. */
   .meta {
     display: inline-flex;
     align-items: center;
@@ -613,38 +576,16 @@ const data = {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--green);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 22%, transparent);
+    background: #ff5468;
   }
   .res b {
-    color: var(--hi);
-    font-weight: 600;
+    color: #fff;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
   }
-  .res i {
-    font-style: normal;
-    color: var(--accent);
-  }
-  /* On phones: two compact tooltips scattered on the still map, third hidden. */
   @media (max-width: 900px) {
     .card {
-      min-width: 0;
-      max-width: 72%;
-      font-size: 0.62rem;
-      transform: none !important;
-    }
-    [data-card] {
-      left: 12% !important;
-      right: auto !important;
-      top: 1.25rem !important;
-    }
-    .card.left {
-      transform: none !important;
-    }
-    .card--extra {
-      left: auto !important;
-      right: 13% !important;
-      top: 30% !important;
+      transition: none;
     }
     .card--third {
       display: none;
