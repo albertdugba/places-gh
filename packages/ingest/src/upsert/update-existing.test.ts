@@ -9,6 +9,7 @@ const existing = (over: Partial<ExistingRecord> = {}): ExistingRecord => ({
   placeId: 'gh_pl_test',
   raw,
   name: 'Medipoint Pharmacy',
+  altNames: [],
   category: 'health.pharmacy',
   location: { lat: 5.6, lng: -0.2 },
   attributes: {},
@@ -48,6 +49,13 @@ describe('isUnchanged', () => {
     const corrected = existing({ name: 'The Medipoint Pharmacy', lockedFields: ['name'] });
 
     assert.equal(isUnchanged(corrected, record(), false), true);
+  });
+
+  test('an alternative name we do not have yet is a change, and a known one is not', () => {
+    const named = record({ altNames: ['Medipoint Chemists'] });
+
+    assert.equal(isUnchanged(existing(), named, true), false);
+    assert.equal(isUnchanged(existing({ altNames: ['medipoint chemists'] }), named, true), true);
   });
 
   test('an unlocked name that differs is a change', () => {

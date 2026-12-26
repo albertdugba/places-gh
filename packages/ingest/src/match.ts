@@ -99,6 +99,25 @@ function isOtherChurchBody(record: MatchInput, candidate: Candidate): boolean {
   return Boolean(record.denomination && candidate.denomination && record.denomination !== candidate.denomination);
 }
 
+const SENIOR = /\b(shs|senior high)\b/;
+const BELOW_SENIOR = /\b(basic|primary|nursery|kindergarten|jhs|junior high)\b/;
+
+function namedLevel(name: string): 'senior' | 'below' | null {
+  const text = normalizeName(name);
+  const senior = SENIOR.test(text);
+
+  if (senior === BELOW_SENIOR.test(text)) return null;
+
+  return senior ? 'senior' : 'below';
+}
+
+function isOtherSchoolLevel(record: MatchInput, candidate: Candidate): boolean {
+  const level = namedLevel(record.name);
+  const otherLevel = namedLevel(candidate.name);
+
+  return Boolean(level && otherLevel && level !== otherLevel);
+}
+
 // A pin named only after its church body is the named branch right beside it.
 function isBranchOfGenericPin(record: MatchInput, candidate: Candidate): boolean {
   const bothKnown = record.denomination && candidate.denomination;
@@ -146,7 +165,10 @@ export function decideMatch(record: MatchInput, candidates: Candidate[]): Candid
 
   const matches = candidates.filter(
     (candidate) =>
-      isSameKindNearby(record, candidate, radius) && !isOtherChurchBody(record, candidate) && namesAgree(record, words, candidate),
+      isSameKindNearby(record, candidate, radius) &&
+      !isOtherChurchBody(record, candidate) &&
+      !isOtherSchoolLevel(record, candidate) &&
+      namesAgree(record, words, candidate),
   );
 
   const ranked = matches.map((candidate) => ({ candidate, score: matchScore(candidate, radius) })).sort((a, b) => b.score - a.score);

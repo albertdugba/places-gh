@@ -5,6 +5,7 @@
 import { CORRECTION_SOURCE, type LngLat, type LockableField, placeSources, places } from '@placesgh/db';
 import { and, count, eq, ne } from 'drizzle-orm';
 import type { SourceRecord } from '../define-source';
+import { missingAltNames, withAltNames } from './alt-names';
 import { stableJson } from './stable-json';
 import type { Tx } from './tx';
 
@@ -12,6 +13,7 @@ export type ExistingRecord = {
   placeId: string;
   raw: unknown;
   name: string;
+  altNames: string[];
   category: string;
   location: LngLat;
   attributes: Record<string, unknown>;
@@ -34,7 +36,7 @@ export async function isShared(tx: Tx, placeId: string): Promise<boolean> {
 export function isUnchanged(existing: ExistingRecord, record: SourceRecord, shared: boolean): boolean {
   const sameRaw = stableJson(existing.raw) === stableJson(record.raw ?? null);
 
-  if (!sameRaw) return false;
+  if (!sameRaw || missingAltNames(existing, record.altNames).length) return false;
 
   if (shared) {
     return (
@@ -81,12 +83,14 @@ export function coreChange(existing: ExistingRecord, record: SourceRecord, share
 }
 
 export async function updatePlace(tx: Tx, existing: ExistingRecord, record: SourceRecord, shared: boolean) {
+  const core = coreChange(existing, record, shared);
   const reopened = existing.status === 'possibly_closed' && !existing.lockedFields.includes('status');
 
   await tx
     .update(places)
     .set({
-      ...coreChange(existing, record, shared),
+      ...core,
+      altNames: withAltNames({ name: core.name ?? existing.name, altNames: existing.altNames }, record.altNames),
       ...(reopened ? { status: 'active' as const } : {}),
       attributes: attributeChange(existing, record, shared),
       ...addressChange(existing, record, shared),

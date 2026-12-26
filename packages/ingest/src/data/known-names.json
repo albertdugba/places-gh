@@ -1,0 +1,2321 @@
+[
+  {
+    "kind": "hospital",
+    "names": ["Accra Psychiatric Hospital"],
+    "altNames": ["APH"],
+    "wikidata": ["Q138839902"],
+    "region": "Greater Accra"
+  },
+  {
+    "kind": "hospital",
+    "names": ["Achimota Hospital"],
+    "altNames": ["Achimota Municipal Hospital", "Achimota Government Hospital", "Achimota District Hospital"],
+    "wikidata": ["Q110826994"],
+    "region": "Greater Accra"
+  },
+  {
+    "kind": "hospital",
+    "names": ["Apinto Government Hospital"],
+    "altNames": ["Old Tarkwa Government Hospital"],
+    "wikidata": ["Q133852291"],
+    "region": "Western"
+  },
+  {
+    "kind": "hospital",
+    "names": ["Atua Government Hospital"],
+    "altNames": ["Atua Hospital"],
+    "wikidata": ["Q125464154"],
+    "region": "Eastern"
+  },
+  {
+    "kind": "hospital",
+    "names": ["Central Regional Hospital"],
+    "altNames": ["Cape Coast Teaching Hospital", "CCTH"],
+    "wikidata": ["Q5061762"],
+    "region": "Central"
+  },
+  {
+    "kind": "hospital",
+    "names": ["Eastern Regional Hospital"],
+    "altNames": ["Koforidua Regional Hospital", "ERHK"],
+    "wikidata": ["Q5330410"],
+    "region": "Eastern"
+  },
+  {
+    "kind": "hospital",
+    "names": ["Greater Accra Regional Hospital"],
+    "altNames": ["Ridge Hospital"],
+    "wikidata": ["Q20088939"],
+    "region": "Greater Accra"
+  },
+  {
+    "kind": "hospital",
+    "names": ["Ho Teaching Hospital"],
+    "altNames": ["Ho Trafalga hospital"],
+    "wikidata": ["Q7309069"],
+    "region": "Volta"
+  },
+  {
+    "kind": "hospital",
+    "names": ["Komfo Anokye Teaching Hospital"],
+    "altNames": ["KATH"],
+    "wikidata": ["Q6428308"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "hospital",
+    "names": ["Mampong Government Hospital"],
+    "altNames": ["Mampong District Hospital"],
+    "wikidata": ["Q140345057"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "hospital",
+    "names": ["St. Dominic Catholic Hospital"],
+    "altNames": ["SDCH"],
+    "wikidata": ["Q124334647"],
+    "region": "Eastern"
+  },
+  {
+    "kind": "hospital",
+    "names": ["Tamale Central Hospital"],
+    "altNames": ["Northern regional hospital"],
+    "wikidata": ["Q113122586"],
+    "region": "Northern"
+  },
+  {
+    "kind": "hospital",
+    "names": ["Tamale Teaching Hospital"],
+    "altNames": ["TTH"],
+    "wikidata": ["Q7680590"]
+  },
+  {
+    "kind": "hospital",
+    "names": ["Tamale Technical University Hospital"],
+    "altNames": ["T-poly Hospital"],
+    "wikidata": ["Q134379330"],
+    "region": "Northern"
+  },
+  {
+    "kind": "hospital",
+    "names": ["Tamale West Hospital"],
+    "altNames": ["TWH"],
+    "wikidata": ["Q113107324"],
+    "region": "Northern"
+  },
+  {
+    "kind": "hospital",
+    "names": ["Tema General Hospital"],
+    "altNames": ["T.G.H"],
+    "wikidata": ["Q98275651"],
+    "region": "Greater Accra"
+  },
+  {
+    "kind": "shs",
+    "names": ["Abakrampa Senior High/Technical School"],
+    "altNames": ["ABASS"],
+    "wikidata": ["Q114804640", "Q116334896"],
+    "region": "Central"
+  },
+  {
+    "kind": "shs",
+    "names": ["Abetifi Presbyterian Senior High School"],
+    "altNames": ["APSEC"],
+    "wikidata": ["Q98456444"],
+    "region": "Eastern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Abor Senior High School"],
+    "altNames": ["ABORSCO"],
+    "wikidata": ["Q65061148"],
+    "region": "Volta"
+  },
+  {
+    "kind": "shs",
+    "names": ["Abuakwa State College"],
+    "altNames": ["ABUSCO"],
+    "wikidata": ["Q39047038"],
+    "region": "Eastern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Aburaman Senior High School"],
+    "altNames": ["ABUSEC"],
+    "wikidata": ["Q114804943"],
+    "region": "Central"
+  },
+  {
+    "kind": "shs",
+    "names": ["Aburi Girls' Senior High School"],
+    "altNames": ["ABUGISS"],
+    "wikidata": ["Q16733315"],
+    "region": "Eastern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Accra Academy"],
+    "altNames": ["Bleoo", "Accra Academy Senior High School"],
+    "wikidata": ["Q4672815"],
+    "region": "Greater Accra"
+  },
+  {
+    "kind": "shs",
+    "names": ["Accra Girls Senior High School"],
+    "altNames": ["AGISS"],
+    "wikidata": ["Q28223411"],
+    "region": "Greater Accra"
+  },
+  {
+    "kind": "shs",
+    "names": ["Accra High School"],
+    "altNames": ["AHISCO", "Accra Senior High School"],
+    "wikidata": ["Q4672820"],
+    "region": "Greater Accra"
+  },
+  {
+    "kind": "shs",
+    "names": ["Acherensua Senior High School"],
+    "altNames": ["Achisco"],
+    "wikidata": ["Q114811559"],
+    "region": "Ahafo"
+  },
+  {
+    "kind": "shs",
+    "names": ["Achimota School"],
+    "altNames": ["Prince of Wales College and School at Achimota", "Achimota College", "Motown", "Achimota Senior High School"],
+    "wikidata": ["Q4673779"],
+    "region": "Greater Accra"
+  },
+  {
+    "kind": "shs",
+    "names": ["Adankwaman Senior High School"],
+    "altNames": ["ADANSEC"],
+    "wikidata": ["Q114806101"],
+    "region": "Central"
+  },
+  {
+    "kind": "shs",
+    "names": ["Adidome Senior High School"],
+    "altNames": ["Adisec"],
+    "wikidata": ["Q121359826"],
+    "region": "Volta"
+  },
+  {
+    "kind": "shs",
+    "names": ["Adiembra Senior High School"],
+    "altNames": ["ADISEC"],
+    "wikidata": ["Q114833807"],
+    "region": "Western"
+  },
+  {
+    "kind": "shs",
+    "names": ["Adisadel College"],
+    "altNames": ["ADISCO"],
+    "wikidata": ["Q4683004"],
+    "region": "Central"
+  },
+  {
+    "kind": "shs",
+    "names": ["Adjen Kotoku Senior High School"],
+    "altNames": ["A-KOSEC"],
+    "wikidata": ["Q133254708"],
+    "region": "Greater Accra"
+  },
+  {
+    "kind": "shs",
+    "names": ["Adugyama Community Senior High School"],
+    "altNames": ["ADHISS"],
+    "wikidata": ["Q116334634"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Adventist Girls' Senior High School"],
+    "altNames": ["ADGISS"],
+    "wikidata": ["Q19978118"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Afua Kobi Ampem Girls' Senior High School"],
+    "altNames": ["AKAGISS"],
+    "wikidata": ["Q116334656", "Q20089005"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Aggrey Memorial A.M.E. Zion Senior High School"],
+    "altNames": ["AMOSA", "Aggreymo"],
+    "wikidata": ["Q4692294"],
+    "region": "Central"
+  },
+  {
+    "kind": "shs",
+    "names": ["Agona Senior High/Technical School"],
+    "altNames": ["Agona Secondary"],
+    "wikidata": ["Q115738686", "Q116334784", "Q25052439"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Ahamadiyya Senior High School Fomena"],
+    "altNames": ["T.I.AMASS", "Famous Amass"],
+    "wikidata": ["Q114804347"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Ahantaman Girls' Senior High School"],
+    "altNames": ["Ahans"],
+    "wikidata": ["Q20854854"],
+    "region": "Western"
+  },
+  {
+    "kind": "shs",
+    "names": ["Akim Swedru Senior High School"],
+    "altNames": ["AKISSS"],
+    "wikidata": ["Q25101860"],
+    "region": "Eastern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Akro Senior High/Technical School"],
+    "altNames": ["ASHTECH"],
+    "wikidata": ["Q110833768"],
+    "region": "Eastern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Akumadan Senior High School"],
+    "altNames": ["Akomadan Senior High School"],
+    "wikidata": ["Q19946100"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Al-Azariya Islamic Senior High School"],
+    "altNames": ["AZASS"],
+    "wikidata": ["Q115267249"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Amaniampong Senior High School"],
+    "altNames": ["AMASS"],
+    "wikidata": ["Q114804336"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Anfoega Senior High School"],
+    "altNames": ["Anfoesec"],
+    "wikidata": ["Q114811893", "Q140350705"],
+    "region": "Volta"
+  },
+  {
+    "kind": "shs",
+    "names": ["Anglican Senior High School, Kumasi"],
+    "altNames": ["Kumasi Anglican Secondary School", "Anglican Secondary School, Kumasi"],
+    "wikidata": ["Q23808157"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Anlo Senior High School"],
+    "altNames": ["ANSECO"],
+    "wikidata": ["Q19460218"],
+    "region": "Volta"
+  },
+  {
+    "kind": "shs",
+    "names": ["Antoa Senior High School"],
+    "altNames": ["Antoa secondary"],
+    "wikidata": ["Q115739110", "Q116334740"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Apam Senior High School"],
+    "altNames": ["APASS"],
+    "wikidata": ["Q20966006"],
+    "region": "Central"
+  },
+  {
+    "kind": "shs",
+    "names": ["Apeguso Senior High School"],
+    "altNames": ["GREAT APESEC", "Apeguso Senior High School"],
+    "wikidata": ["Q114825006"],
+    "region": "Eastern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Archbishop Porter Girls' Secondary School", "Archbishop Porter Girls' Senior High School"],
+    "altNames": ["Porter GISS", "APGSHS"],
+    "wikidata": ["Q4785634"],
+    "region": "Western"
+  },
+  {
+    "kind": "shs",
+    "names": ["Asankrangwa Senior High/Technical School"],
+    "altNames": ["ASECTECH"],
+    "wikidata": ["Q113427575"],
+    "region": "Western"
+  },
+  {
+    "kind": "shs",
+    "names": ["Asanteman Senior High School", "Asanteman Shs"],
+    "altNames": ["Asass"],
+    "wikidata": ["Q20089000"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Asare Bediako Senior High School"],
+    "altNames": ["ABSEC"],
+    "wikidata": ["Q112031466"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Asesewa Senior High School"],
+    "altNames": ["ASSEC"],
+    "wikidata": ["Q114816948", "Q114821552", "Q114825832"],
+    "region": "Eastern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Assin Manso Senior High School"],
+    "altNames": ["AMASS"],
+    "wikidata": ["Q114808075"],
+    "region": "Central"
+  },
+  {
+    "kind": "shs",
+    "names": ["Assin North Senior High/Technical School"],
+    "altNames": ["ANSTECH"],
+    "wikidata": ["Q114809172", "Q116334919"],
+    "region": "Central"
+  },
+  {
+    "kind": "shs",
+    "names": ["Assin Nsuta Senior High School"],
+    "altNames": ["ANASS"],
+    "wikidata": ["Q114809742"],
+    "region": "Central"
+  },
+  {
+    "kind": "shs",
+    "names": ["Asukawkaw Senior High School"],
+    "altNames": ["ASUSEC"],
+    "wikidata": ["Q114826206"],
+    "region": "Oti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Aveyime Battor Senior High/Technical School"],
+    "altNames": ["Aveyime-Bator Senior High/Tech School", "ABAST"],
+    "wikidata": ["Q114810653"],
+    "region": "Volta"
+  },
+  {
+    "kind": "shs",
+    "names": ["Awe Senior High/Technical School"],
+    "altNames": ["AWESCO"],
+    "wikidata": ["Q114831434"],
+    "region": "Upper East"
+  },
+  {
+    "kind": "shs",
+    "names": ["Awudome Senior High School"],
+    "altNames": ["AWUSCO"],
+    "wikidata": ["Q113350004"],
+    "region": "Volta"
+  },
+  {
+    "kind": "shs",
+    "names": ["Baglo Ridge Senior High/Technical School"],
+    "altNames": ["BRISHTECH"],
+    "wikidata": ["Q114825450"],
+    "region": "Oti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Baidoo Bonsoe Senior High Technical School"],
+    "altNames": ["Boscans", "BOSCAN", "BBSHTS"],
+    "wikidata": ["Q114835899", "Q115738671", "Q127418738"],
+    "region": "Western"
+  },
+  {
+    "kind": "shs",
+    "names": ["Bamboi Community Day Senior High School"],
+    "altNames": ["bamsco"],
+    "wikidata": ["Q115266670"],
+    "region": "Savannah"
+  },
+  {
+    "kind": "shs",
+    "names": ["Bankoman Senior High School"],
+    "altNames": ["BASHS"],
+    "wikidata": ["Q115738751"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Barekese Senior High School"],
+    "altNames": ["BASEC"],
+    "wikidata": ["Q116334667", "Q19811613"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Bechem Presbyterian Senior High School"],
+    "altNames": ["PRESEC-Bechem"],
+    "wikidata": ["Q114822301"],
+    "region": "Ahafo"
+  },
+  {
+    "kind": "shs",
+    "names": ["Beposo Senior High School"],
+    "altNames": ["BESEC"],
+    "wikidata": ["Q114807838", "Q115738848"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Bia Senior High/Technical School"],
+    "altNames": ["BIASTECH"],
+    "wikidata": ["Q114832501", "Q115266957"],
+    "region": "Western North"
+  },
+  {
+    "kind": "shs",
+    "names": ["Bimbilla Senior High School"],
+    "altNames": ["Bimbisec"],
+    "wikidata": ["Q109671954"]
+  },
+  {
+    "kind": "shs",
+    "names": ["Birifoh Senior High School"],
+    "altNames": ["BIRISEC"],
+    "wikidata": ["Q114834705"],
+    "region": "Upper West"
+  },
+  {
+    "kind": "shs",
+    "names": ["Boakye Tromo Senior High/Technical School"],
+    "altNames": ["BOSTECH"],
+    "wikidata": ["Q114814913"],
+    "region": "Ahafo"
+  },
+  {
+    "kind": "shs",
+    "names": ["Bole Senior High School"],
+    "altNames": ["BOSEC"],
+    "wikidata": ["Q112339338", "Q122364131"],
+    "region": "Savannah"
+  },
+  {
+    "kind": "shs",
+    "names": ["Bolgatanga Girls Senior High School"],
+    "altNames": ["BOGISS"],
+    "wikidata": ["Q28134813"],
+    "region": "Upper East"
+  },
+  {
+    "kind": "shs",
+    "names": ["Bolgatanga Senior High School"],
+    "altNames": ["BIGBOSS"],
+    "wikidata": ["Q82759998"],
+    "region": "Upper East"
+  },
+  {
+    "kind": "shs",
+    "names": ["Bomaa Community Senior High School"],
+    "altNames": ["BOSS"],
+    "wikidata": ["Q114863067", "Q116334617"],
+    "region": "Ahafo"
+  },
+  {
+    "kind": "shs",
+    "names": ["Bompata Presby Senior High School"],
+    "altNames": ["Presec-B"],
+    "wikidata": ["Q129653769"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Bonwire Senior High/Technical School"],
+    "altNames": ["Bonwire Secondary Technical School"],
+    "wikidata": ["Q114809624"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Bonzo Kaku Senior High School"],
+    "altNames": ["BOKASS"],
+    "wikidata": ["Q114836075"],
+    "region": "Western"
+  },
+  {
+    "kind": "shs",
+    "names": ["Bosome Senior High/Technical School"],
+    "altNames": ["BOSTECH"],
+    "wikidata": ["Q116334679"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Bosomtwe Oyoko Community Senior High School"],
+    "altNames": ["Oyoko SHS"],
+    "wikidata": ["Q115738773"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Buipe Senior High School"],
+    "altNames": ["BUSEC"],
+    "wikidata": ["Q114828007"],
+    "region": "Savannah"
+  },
+  {
+    "kind": "shs",
+    "names": ["Chiana Senior High School"],
+    "altNames": ["CHIANASCO"],
+    "wikidata": ["Q115266807"],
+    "region": "Upper East"
+  },
+  {
+    "kind": "shs",
+    "names": ["Christ The King Catholic Senior High School"],
+    "altNames": ["Ctk high school", "CKCSHS"],
+    "wikidata": ["Q114804372"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Christian Methodist Senior High School"],
+    "altNames": ["CMSHS", "CHRIMETO", "CHRIMESCO"],
+    "wikidata": ["Q18205504"],
+    "region": "Greater Accra"
+  },
+  {
+    "kind": "shs",
+    "names": ["Dadease Agric Senior High School"],
+    "altNames": ["DASHS"],
+    "wikidata": ["Q114805202"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Damongo Senior High School"],
+    "altNames": ["DASS"],
+    "wikidata": ["Q114816737"],
+    "region": "Savannah"
+  },
+  {
+    "kind": "shs",
+    "names": ["Dompoase Senior High School"],
+    "altNames": ["DOSS"],
+    "wikidata": ["Q112031520"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Dwamena Akenten Senior High School"],
+    "altNames": ["Dwamena Akenten Secondary School"],
+    "wikidata": ["Q115738692"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Edinaman Senior High School"],
+    "altNames": ["EDISEC"],
+    "wikidata": ["Q5338114"],
+    "region": "Central"
+  },
+  {
+    "kind": "shs",
+    "names": ["Effiduase senior High School"],
+    "altNames": ["EFFISCO"],
+    "wikidata": ["Q114805056"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Enyan Denkyira Senior High School"],
+    "altNames": ["Edenstech"],
+    "wikidata": ["Q114818610"],
+    "region": "Central"
+  },
+  {
+    "kind": "shs",
+    "names": ["Fodoa Community Senior High School"],
+    "altNames": ["Fosec"],
+    "wikidata": ["Q86752719"],
+    "region": "Eastern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Fomena T.I. Ahmadiyya Senior High School"],
+    "altNames": ["T.I.AMASS", "Famous Amass"],
+    "wikidata": ["Q114804347"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Gambaga Girls Senior High School"],
+    "altNames": ["GAGISH"],
+    "wikidata": ["Q28134795"],
+    "region": "North East"
+  },
+  {
+    "kind": "shs",
+    "names": ["Ghana Senior High School, Koforidua"],
+    "altNames": ["GHANASS"],
+    "wikidata": ["Q5555407"],
+    "region": "Eastern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Ghana Senior High/Technical School"],
+    "altNames": ["GSTS"],
+    "wikidata": ["Q5555406"],
+    "region": "Western"
+  },
+  {
+    "kind": "shs",
+    "names": ["Gushegu Senior High School"],
+    "altNames": ["GUSSEC"],
+    "wikidata": ["Q101248769"],
+    "region": "Northern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Gyamfi Kumanini Senior High/Technical School"],
+    "altNames": ["GYAKSTECH"],
+    "wikidata": ["Q116334613"],
+    "region": "Ahafo"
+  },
+  {
+    "kind": "shs",
+    "names": ["Holy Child School"],
+    "altNames": ["HOLICO", "HOLY CHILD SCHOOL, CAPE COAST"],
+    "wikidata": ["Q16733633"],
+    "region": "Central"
+  },
+  {
+    "kind": "shs",
+    "names": ["Holy Trinity Cathedral Senior High School"],
+    "altNames": ["HOTCASS"],
+    "wikidata": ["Q130467665"],
+    "region": "Greater Accra"
+  },
+  {
+    "kind": "shs",
+    "names": ["Hwidiem Senior High School"],
+    "altNames": ["Hwisec"],
+    "wikidata": ["Q114815553"],
+    "region": "Ahafo"
+  },
+  {
+    "kind": "shs",
+    "names": ["Islamic Senior High School, Wa"],
+    "altNames": ["WA ISSEC"],
+    "wikidata": ["Q114837720"],
+    "region": "Upper West"
+  },
+  {
+    "kind": "shs",
+    "names": ["Jachie Pramso Senior High School"],
+    "altNames": ["JAPASS"],
+    "wikidata": ["Q48797971"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Jacobu Senior High/Technical School"],
+    "altNames": ["Jastech", "Jacobu Secondary/Technical School"],
+    "wikidata": ["Q114807633"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Jirapa Senior High School"],
+    "altNames": ["JIRISEC"],
+    "wikidata": ["Q115751853"],
+    "region": "Upper West"
+  },
+  {
+    "kind": "shs",
+    "names": ["Juaso Senior High/Technical School"],
+    "altNames": ["JUASHTECH"],
+    "wikidata": ["Q115267259", "Q116334649"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Kade Secondary Technical", "Kade Senior High/Technical School"],
+    "altNames": ["Kasstech"],
+    "wikidata": ["Q124359270"],
+    "region": "Eastern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Kaleo Senior High/Technical School"],
+    "altNames": ["KASHTS"],
+    "wikidata": ["Q114834762"],
+    "region": "Upper West"
+  },
+  {
+    "kind": "shs",
+    "names": ["Kalpohin Senior High School"],
+    "altNames": ["KALISCO"],
+    "wikidata": ["Q101245741"],
+    "region": "Northern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Kaneshie Senior High/Technical School"],
+    "altNames": ["KATECO"],
+    "wikidata": ["Q114829954"],
+    "region": "Greater Accra"
+  },
+  {
+    "kind": "shs",
+    "names": ["Kanton Senior High", "Kanton Senior High School"],
+    "altNames": ["KANSEC"],
+    "wikidata": ["Q114836524"],
+    "region": "Upper West"
+  },
+  {
+    "kind": "shs",
+    "names": ["Karaga Senior High School"],
+    "altNames": ["KARSEC"],
+    "wikidata": ["Q101248843"],
+    "region": "Northern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Kasuliyili Senior High School"],
+    "altNames": ["KASEC"],
+    "wikidata": ["Q110251334"],
+    "region": "Northern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Keta Senior High/Technical School"],
+    "altNames": ["Ketasco", "Keta Secondary School"],
+    "wikidata": ["Q14813191"],
+    "region": "Volta"
+  },
+  {
+    "kind": "shs",
+    "names": ["Kete Krachi Senior High/Technical School"],
+    "altNames": ["KRASTEC"],
+    "wikidata": ["Q114826492"],
+    "region": "Oti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Kofi Adjei Senior High/Technical School"],
+    "altNames": ["Kofi Adjei Secondary"],
+    "wikidata": ["Q115739173", "Q116334736"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Konadu Yiadom Catholic Senior High School"],
+    "altNames": ["KOYISS"],
+    "wikidata": ["Q114806633"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Konongo Odumasi Senior High School"],
+    "altNames": ["KOSS"],
+    "wikidata": ["Q20088996"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Kpassa Senior High/Technical School"],
+    "altNames": ["KPASTECH"],
+    "wikidata": ["Q114826748"],
+    "region": "Oti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Krobo Girls Senior High School"],
+    "altNames": ["KROGISS"],
+    "wikidata": ["Q19975532"],
+    "region": "Eastern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Kumasi Academy"],
+    "altNames": ["KUMACA"],
+    "wikidata": ["Q6443644"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Kumasi Girls' Senior High School"],
+    "altNames": ["KUGISS"],
+    "wikidata": ["Q19975644"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Kumasi Senior High/Technical School"],
+    "altNames": ["KSHTS"],
+    "wikidata": ["Q115738836", "Q116334723"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Kumasi Wesley Girls' Senior High School"],
+    "altNames": ["KWGSHS", "KumasiWeyGeyHey"],
+    "wikidata": ["Q28223400"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Kumbungu Senior High School"],
+    "altNames": ["KUSS"],
+    "wikidata": ["Q101210603"],
+    "region": "Northern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Lassie-Tuolu Senior High School"],
+    "altNames": ["LASSEC"],
+    "wikidata": ["Q114837799"],
+    "region": "Upper West"
+  },
+  {
+    "kind": "shs",
+    "names": ["Lawra SHS", "Lawra Senior High School"],
+    "altNames": ["lawsec"],
+    "wikidata": ["Q68939843"],
+    "region": "Upper West"
+  },
+  {
+    "kind": "shs",
+    "names": ["Leklebi Senior High School"],
+    "altNames": ["LESEC"],
+    "wikidata": ["Q114815677"],
+    "region": "Volta"
+  },
+  {
+    "kind": "shs",
+    "names": ["Maabang Senior High/Technical School"],
+    "altNames": ["MASTECH"],
+    "wikidata": ["Q114806257", "Q116334630"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Mafi-Kumasi Senior High/Technical School"],
+    "altNames": ["MAKSTEC"],
+    "wikidata": ["Q114809931"],
+    "region": "Volta"
+  },
+  {
+    "kind": "shs",
+    "names": ["Mando Senior High/Technical School"],
+    "altNames": ["MANSEC"],
+    "wikidata": ["Q114805541", "Q116334911"],
+    "region": "Central"
+  },
+  {
+    "kind": "shs",
+    "names": ["Mankessim Senior High/Technical School"],
+    "altNames": ["MSHTS"],
+    "wikidata": ["Q114810692"],
+    "region": "Central"
+  },
+  {
+    "kind": "shs",
+    "names": ["Mankranso Senior High School"],
+    "altNames": ["MANSEC"],
+    "wikidata": ["Q114807617"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Manso-Adubia Senior High School"],
+    "altNames": ["Masec"],
+    "wikidata": ["Q115738731", "Q116334642"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Manya Krobo Senior High School"],
+    "altNames": ["MAKROSEC"],
+    "wikidata": ["Q114816895"],
+    "region": "Eastern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Mawuli School"],
+    "altNames": ["Mawuli Senior High School, Ho"],
+    "wikidata": ["Q20855100"],
+    "region": "Volta"
+  },
+  {
+    "kind": "shs",
+    "names": ["Methodist Girls' Senior High School, Mamfe"],
+    "altNames": ["Methodist Girls Senior High School", "MEGISS", "Methodist Girls' High School"],
+    "wikidata": ["Q25067612"],
+    "region": "Eastern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Mfantsipim School"],
+    "altNames": ["Kwa Botwe"],
+    "wikidata": ["Q6826781"],
+    "region": "Central"
+  },
+  {
+    "kind": "shs",
+    "names": ["Mim Senior High School"],
+    "altNames": ["MISEC"],
+    "wikidata": ["Q20855108"],
+    "region": "Ahafo"
+  },
+  {
+    "kind": "shs",
+    "names": ["Ming Daw Snr High School"],
+    "altNames": ["MINGDAWSCO"],
+    "wikidata": ["Q114836539"],
+    "region": "Western"
+  },
+  {
+    "kind": "shs",
+    "names": ["Mirigu Senior High School"],
+    "altNames": ["MISCO"],
+    "wikidata": ["Q112274153"],
+    "region": "Upper East"
+  },
+  {
+    "kind": "shs",
+    "names": ["Navrongo Senior High School"],
+    "altNames": ["NAVASCO"],
+    "wikidata": ["Q30589399"],
+    "region": "Upper East"
+  },
+  {
+    "kind": "shs",
+    "names": ["New Edubiase Senior High School"],
+    "altNames": ["NESS"],
+    "wikidata": ["Q114802469"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Ngleshie Amanfro Senior High School"],
+    "altNames": ["NASEC"],
+    "wikidata": ["Q124791651"],
+    "region": "Greater Accra"
+  },
+  {
+    "kind": "shs",
+    "names": ["Nkawie Senior High/Technical School"],
+    "altNames": ["NSHTS"],
+    "wikidata": ["Q114810058", "Q116334671"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Nkonya Senior High School"],
+    "altNames": ["NKOSEC"],
+    "wikidata": ["Q99975934"],
+    "region": "Oti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Nkroful Agricultural Senior High School"],
+    "altNames": ["NASS"],
+    "wikidata": ["Q114836046"],
+    "region": "Western"
+  },
+  {
+    "kind": "shs",
+    "names": ["Northern School of Business"],
+    "altNames": ["NOBISCO"],
+    "wikidata": ["Q114816029"],
+    "region": "Northern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Nsaba Presbyterian Senior High School"],
+    "altNames": ["PRESEC-Nsaba", "Presbyterian Senior High School, Nsaba"],
+    "wikidata": ["Q114805148", "Q116334900"],
+    "region": "Central"
+  },
+  {
+    "kind": "shs",
+    "names": ["Ntruboman Senior High School"],
+    "altNames": ["NTRUSH"],
+    "wikidata": ["Q114827895"],
+    "region": "Oti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Nungua Senior High School"],
+    "altNames": ["Nunsec"],
+    "wikidata": ["Q59886040"],
+    "region": "Greater Accra"
+  },
+  {
+    "kind": "shs",
+    "names": ["Nuru-Ameen Islamic Senior High School"],
+    "altNames": ["Nuru-Ameen SHS"],
+    "wikidata": ["Q115739356"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Nyakrom Senior High/Technical School"],
+    "altNames": ["NYASTECH"],
+    "wikidata": ["Q114805236", "Q116334903"],
+    "region": "Central"
+  },
+  {
+    "kind": "shs",
+    "names": ["Nyankumasi Ahenkro Senior High School"],
+    "altNames": ["NASS"],
+    "wikidata": ["Q114809758"],
+    "region": "Central"
+  },
+  {
+    "kind": "shs",
+    "names": ["Nyinahin Catholic Senior High School"],
+    "altNames": ["Nyinahin Secondary"],
+    "wikidata": ["Q115738713"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["O'Reilly Senior High School"],
+    "altNames": ["O'REISCO"],
+    "wikidata": ["Q7071941"],
+    "region": "Greater Accra"
+  },
+  {
+    "kind": "shs",
+    "names": ["OLA Girls' Senior High School"],
+    "altNames": ["OLAGISS"],
+    "wikidata": ["Q28223372", "Q28223404"],
+    "region": "Volta"
+  },
+  {
+    "kind": "shs",
+    "names": ["Obuasi Senior High/Technical School"],
+    "altNames": ["O.S.H.T.S"],
+    "wikidata": ["Q25052435"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Oda Senior High School"],
+    "altNames": ["ODASCO"],
+    "wikidata": ["Q85790262"],
+    "region": "Eastern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Odoben Senior High School"],
+    "altNames": ["ODOSCO"],
+    "wikidata": ["Q114805772"],
+    "region": "Central"
+  },
+  {
+    "kind": "shs",
+    "names": ["Ofoase Kokoben Senior High School"],
+    "altNames": ["OFKOSS"],
+    "wikidata": ["Q114810620"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Ofori Panin Senior High School"],
+    "altNames": ["OPASS"],
+    "wikidata": ["Q19975526"]
+  },
+  {
+    "kind": "shs",
+    "names": ["Okadjakrom Senior High/Technical School"],
+    "altNames": ["OKASHTECH"],
+    "wikidata": ["Q114825068"],
+    "region": "Oti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Okuapeman Senior High School"],
+    "altNames": ["OKUAS"],
+    "wikidata": ["Q19977773"],
+    "region": "Eastern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Opoku Ware School"],
+    "altNames": ["OWASS", "Opoku Ware Senior High School"],
+    "wikidata": ["Q7098402"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Osei Kyeretwie Senior High School"],
+    "altNames": ["OKESS"],
+    "wikidata": ["Q7106473"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Osei Tutu Senior High School"],
+    "altNames": ["OT"],
+    "wikidata": ["Q19975690"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Otumfuo Osei Tutu II College"],
+    "altNames": ["OSEC"],
+    "wikidata": ["Q114805867"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Our Lady of Mercy Senior High School"],
+    "altNames": ["OLAMS"],
+    "wikidata": ["Q114807256"],
+    "region": "Greater Accra"
+  },
+  {
+    "kind": "shs",
+    "names": ["Owerriman Senior High School"],
+    "altNames": ["OWESS", "owerriman secondary"],
+    "wikidata": ["Q115739193"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Oyoko Methodist SHS", "Oyoko Methodist Senior High School"],
+    "altNames": ["Oyoko Methodist Agricultural Secondary School", "OMESS"],
+    "wikidata": ["Q18359025"],
+    "region": "Eastern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Pank Senior High School"],
+    "altNames": ["Pank Senior High Business College"],
+    "wikidata": ["Q114821034"],
+    "region": "Greater Accra"
+  },
+  {
+    "kind": "shs",
+    "names": ["Peki Senior High/Technical School"],
+    "altNames": ["PESTECH"],
+    "wikidata": ["Q114810711"],
+    "region": "Volta"
+  },
+  {
+    "kind": "shs",
+    "names": ["Pong-Tamale Senior High School"],
+    "altNames": ["PONGTASS"],
+    "wikidata": ["Q101423103"],
+    "region": "Northern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Pope John's Senior High School & Minor Seminary"],
+    "altNames": ["St John's Seminary and College", "POJOSS"],
+    "wikidata": ["Q16259569"],
+    "region": "Eastern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Potsin T. I. Ahmadiyya Senior High School"],
+    "altNames": ["P - AMASS"],
+    "wikidata": ["Q114810734"],
+    "region": "Central"
+  },
+  {
+    "kind": "shs",
+    "names": ["Prempeh College"],
+    "altNames": ["Amanfuo", "PC"],
+    "wikidata": ["Q7240509"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Presbyterian Boys' Secondary School", "Presbyterian Boys' Senior High School"],
+    "altNames": ["PRESEC", "Presec-Legon", "Ɔdadeɛ"],
+    "wikidata": ["Q7240724"],
+    "region": "Greater Accra"
+  },
+  {
+    "kind": "shs",
+    "names": ["Presbyterian Senior High School, Osu"],
+    "altNames": ["PRESEC-Osu", "Presbyterian Secondary School, Osu", "Osu Presec"],
+    "wikidata": ["Q17110227"],
+    "region": "Greater Accra"
+  },
+  {
+    "kind": "shs",
+    "names": ["Presbyterian Senior High School, Tamale"],
+    "altNames": ["Presby SHS,Tamale", "Tamale Presby Senior High School", "PRESEC,Tamale", "Presby Senior High School, Tamale"],
+    "wikidata": ["Q101245806"],
+    "region": "Northern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Presbyterian Senior High School, Tema"],
+    "altNames": ["Presec-Tema"],
+    "wikidata": ["Q114807631"],
+    "region": "Greater Accra"
+  },
+  {
+    "kind": "shs",
+    "names": ["Presbyterian Senior High School, Teshie"],
+    "altNames": ["TPSS"],
+    "wikidata": ["Q60141309"],
+    "region": "Greater Accra"
+  },
+  {
+    "kind": "shs",
+    "names": ["Presbyterian Senior High/Technical School, Aburi"],
+    "altNames": ["PSHTS"],
+    "wikidata": ["Q114823213"],
+    "region": "Eastern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Prince of Peace Girls' Senior High School"],
+    "altNames": ["POPGISS"],
+    "wikidata": ["Q114805432"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Sakafia Islamic Senior High School"],
+    "altNames": ["SAKISCO", "Sakafiya Islamic SHS", "Sakafiya Islamic Senior High School"],
+    "wikidata": ["Q115738851"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Salaga Senior High School"],
+    "altNames": ["SASS"],
+    "wikidata": ["Q115977910", "Q97628191"],
+    "region": "Savannah"
+  },
+  {
+    "kind": "shs",
+    "names": ["Samuel Otu Presbyterian Senior High School"],
+    "altNames": ["SOPSHS"],
+    "wikidata": ["Q116334619"],
+    "region": "Ahafo"
+  },
+  {
+    "kind": "shs",
+    "names": ["Sandema Senior High School"],
+    "altNames": ["Sansec"],
+    "wikidata": ["Q68939043"],
+    "region": "Upper East"
+  },
+  {
+    "kind": "shs",
+    "names": ["Sankore Senior High School"],
+    "altNames": ["SAHIS"],
+    "wikidata": ["Q116334611"],
+    "region": "Ahafo"
+  },
+  {
+    "kind": "shs",
+    "names": ["Savelugu Senior High School"],
+    "altNames": ["SAVESS"],
+    "wikidata": ["Q101241294"],
+    "region": "Northern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Sefwi Bekwai Senior High School"],
+    "altNames": ["SEBES"],
+    "wikidata": ["Q114811584"],
+    "region": "Western North"
+  },
+  {
+    "kind": "shs",
+    "names": ["Sefwi Wiawso Senior High School"],
+    "altNames": ["SEWASS"],
+    "wikidata": ["Q48803045"],
+    "region": "Western North"
+  },
+  {
+    "kind": "shs",
+    "names": ["Sekondi College"],
+    "altNames": ["SEKCO"],
+    "wikidata": ["Q48800583"],
+    "region": "Western"
+  },
+  {
+    "kind": "shs",
+    "names": ["Serwaa Kesse Girls' Senior High School"],
+    "altNames": [
+      "SEKESS",
+      "Serwah Kesse Girls' Senior High School",
+      "Serwa Kesse Girls' SHS",
+      "Serwa Kesse Girls' Senior High School"
+    ],
+    "wikidata": ["Q114159975", "Q116334615"],
+    "region": "Ahafo"
+  },
+  {
+    "kind": "shs",
+    "names": ["Simms Senior High School"],
+    "altNames": ["SIMMSCO"],
+    "wikidata": ["Q114805394"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Sogakope Senior High School"],
+    "altNames": ["SOGASCO"],
+    "wikidata": ["Q114809849", "Q114809868"],
+    "region": "Volta"
+  },
+  {
+    "kind": "shs",
+    "names": ["Some Senior High School"],
+    "altNames": ["Sosec"],
+    "wikidata": ["Q114812035"],
+    "region": "Volta"
+  },
+  {
+    "kind": "shs",
+    "names": ["St. Augustine's College"],
+    "altNames": ["St Augustine’s College, Cape Coast", "Augusco"],
+    "wikidata": ["Q7587148", "Q7587150"],
+    "region": "Central"
+  },
+  {
+    "kind": "shs",
+    "names": ["St. Francis Girls' Senior High School"],
+    "altNames": ["St Francis Girls' Secondary Jirapa"],
+    "wikidata": ["Q110961432"],
+    "region": "Upper West"
+  },
+  {
+    "kind": "shs",
+    "names": ["St. Jerome Senior High School"],
+    "altNames": ["SAJESS"],
+    "wikidata": ["Q115267115", "Q115738807"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["St. Joseph Senior High/Technical School"],
+    "altNames": ["Saint Joseph Secondary"],
+    "wikidata": ["Q115739263"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["St. Louis Senior High School"],
+    "altNames": ["St. Louis Senior High School, Kumasi", "Slopsa"],
+    "wikidata": ["Q7589689"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["St. Mary's Boys' Senior High School"],
+    "altNames": ["Marisco"],
+    "wikidata": ["Q114832481", "Q115738707"],
+    "region": "Western"
+  },
+  {
+    "kind": "shs",
+    "names": ["St mary's seminary secondary school", "St. Mary's Seminary & Senior High School"],
+    "altNames": ["St. Mary's Seminary/Secondary School", "SMASCO"],
+    "wikidata": ["Q104844429"],
+    "region": "Oti"
+  },
+  {
+    "kind": "shs",
+    "names": ["St. Mary's Senior High School"],
+    "altNames": ["Merries"],
+    "wikidata": ["Q28223382"],
+    "region": "Greater Accra"
+  },
+  {
+    "kind": "shs",
+    "names": ["St. Monica's Senior High School"],
+    "altNames": ["ST. MONICA'S SENIOR HIGH SCHOOL, MAMPONG"],
+    "wikidata": ["Q19975525"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["St Peters Secondary School", "St. Peter's Senior High School"],
+    "altNames": ["PERSCO"],
+    "wikidata": ["Q7591300"],
+    "region": "Eastern"
+  },
+  {
+    "kind": "shs",
+    "names": ["St. Sebastian Catholic Senior High School"],
+    "altNames": ["St Sabastian Cath. SHS"],
+    "wikidata": ["Q115756036"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Suhum Senior High/Technical School"],
+    "altNames": ["sutesco"],
+    "wikidata": ["Q114816043"],
+    "region": "Eastern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Swedru School of Business"],
+    "altNames": ["Swesbus"],
+    "wikidata": ["Q114805448"],
+    "region": "Central"
+  },
+  {
+    "kind": "shs",
+    "names": ["Swedru Senior High School", "Swedru senior high"],
+    "altNames": ["SWESCO"],
+    "wikidata": ["Q114804697"],
+    "region": "Central"
+  },
+  {
+    "kind": "shs",
+    "names": ["T. I. Ahmadiyya Girls' Senior High School"],
+    "altNames": ["AMGISS", "AMASS Girls"],
+    "wikidata": ["Q24932863"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["T. I. Ahmadiyya Senior High School, Kumasi"],
+    "altNames": ["REAL AMASS", "T.I. AMASS"],
+    "wikidata": ["Q19975629"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Takoradi Senior High School"],
+    "altNames": ["TADISCO"],
+    "wikidata": ["Q19975723"],
+    "region": "Western"
+  },
+  {
+    "kind": "shs",
+    "names": ["Takpo Senior High School"],
+    "altNames": ["TASHS"],
+    "wikidata": ["Q114834741"],
+    "region": "Upper West"
+  },
+  {
+    "kind": "shs",
+    "names": ["Tamale Islamic Science Senior High School"],
+    "altNames": ["TISSEC"],
+    "wikidata": ["Q68937070"],
+    "region": "Northern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Tamale Senior High School"],
+    "altNames": ["TAMASCO", "Tamale Secondary School", "Government Secondary School, Tamale", "Gbewaa Secondary School"],
+    "wikidata": ["Q25889496"],
+    "region": "Northern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Tema Senior High School"],
+    "altNames": ["TEMASCHO"],
+    "wikidata": ["Q114805200"],
+    "region": "Greater Accra"
+  },
+  {
+    "kind": "shs",
+    "names": ["Three-Town Senior High School"],
+    "altNames": ["TTSHS", "THREESEC"],
+    "wikidata": ["Q15917510"],
+    "region": "Volta"
+  },
+  {
+    "kind": "shs",
+    "names": ["Tolon Senior High School"],
+    "altNames": ["TOSS"],
+    "wikidata": ["Q101242360"],
+    "region": "Northern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Tongor Senior High/Technical School"],
+    "altNames": ["TST"],
+    "wikidata": ["Q114811498"],
+    "region": "Volta"
+  },
+  {
+    "kind": "shs",
+    "names": ["Wa Senior High School"],
+    "altNames": ["WASEC"],
+    "wikidata": ["Q138574259"],
+    "region": "Upper West"
+  },
+  {
+    "kind": "shs",
+    "names": ["Wa Senior High/Technical School"],
+    "altNames": ["WaSecTech"],
+    "wikidata": ["Q25100339"],
+    "region": "Upper West"
+  },
+  {
+    "kind": "shs",
+    "names": ["Walewale Senior High/Technical School"],
+    "altNames": ["WALSECTECH"],
+    "wikidata": ["Q113331379"],
+    "region": "North East"
+  },
+  {
+    "kind": "shs",
+    "names": ["Wesley Girls' High School", "Wesley Girls Senior High School"],
+    "altNames": ["Wey Gey Hey", "WGHS"],
+    "wikidata": ["Q7983927"],
+    "region": "Central"
+  },
+  {
+    "kind": "shs",
+    "names": ["Wesley Grammar Senior High School"],
+    "altNames": ["Wes G"],
+    "wikidata": ["Q55637538"],
+    "region": "Greater Accra"
+  },
+  {
+    "kind": "shs",
+    "names": ["Wesley Senior High School, Konongo"],
+    "altNames": ["WHIS"],
+    "wikidata": ["Q114818032", "Q135258495"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["West Africa Senior High School"],
+    "altNames": ["WASS"],
+    "wikidata": ["Q19978897"],
+    "region": "Greater Accra"
+  },
+  {
+    "kind": "shs",
+    "names": ["Winneba Senior High", "Winneba Senior High School"],
+    "altNames": ["winnesec"],
+    "wikidata": ["Q114809916"],
+    "region": "Central"
+  },
+  {
+    "kind": "shs",
+    "names": ["Worawora Senior High School"],
+    "altNames": ["WORASEC"],
+    "wikidata": ["Q114822302"],
+    "region": "Oti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Yaa Asantewaa Girls' Senior High School"],
+    "altNames": ["YAGSHS"],
+    "wikidata": ["Q116334713", "Q19978754"],
+    "region": "Ashanti"
+  },
+  {
+    "kind": "shs",
+    "names": ["Yamfo Anglican Senior High School"],
+    "altNames": ["YASHS"],
+    "wikidata": ["Q114815315"],
+    "region": "Ahafo"
+  },
+  {
+    "kind": "shs",
+    "names": ["Yendi Senior High School"],
+    "altNames": ["YESS"],
+    "wikidata": ["Q107973851", "Q39047588"],
+    "region": "Northern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Zabzugu Senior High School"],
+    "altNames": ["Zabsec"],
+    "wikidata": ["Q112949098", "Q136416794"],
+    "region": "Northern"
+  },
+  {
+    "kind": "shs",
+    "names": ["Zebilla Senior High/Technical School"],
+    "altNames": ["ZEBSTECH"],
+    "wikidata": ["Q114809878", "Q115267108"],
+    "region": "Upper East"
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Academic City University"],
+    "altNames": ["ACity Ghana"],
+    "wikidata": ["Q105078705"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Accra College of Education"],
+    "altNames": ["ATTRACO", "Accra Teacher Training College", "AcCE"],
+    "wikidata": ["Q46996954"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Accra Institute of Technology"],
+    "altNames": ["AIT"],
+    "wikidata": ["Q16240676"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Accra Technical Training Centre"],
+    "altNames": ["ATTC"],
+    "wikidata": ["Q55603126"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Accra Technical University"],
+    "altNames": ["Accra Polytechnic", "Accra Poly", "ATU"],
+    "wikidata": ["Q4672825"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["African University College of Communications"],
+    "altNames": [
+      "AUCB",
+      "African University of Communication and Business",
+      "Africa Institute of Journalism & Communications",
+      "AUCC"
+    ],
+    "wikidata": ["Q4689946"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Akatsi College of Education"],
+    "altNames": ["AKATSICO"],
+    "wikidata": ["Q16733330"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Akenten Appiah-Menka University of Skills Training and Entrepreneurial Development"],
+    "altNames": ["AAMUSTED", "Akenten Appiah Menkah University of Skills Training and Entrepreneurial Development"],
+    "wikidata": ["Q140762087"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Akwatia Technical Institute"],
+    "altNames": ["Akwatech"],
+    "wikidata": ["Q125055802"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["All Nations University"],
+    "altNames": ["ANU"],
+    "wikidata": ["Q258200"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["All Nations University College"],
+    "altNames": ["ANU"],
+    "wikidata": ["Q258200"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Anlo Technical Institute"],
+    "altNames": ["ANTECH"],
+    "wikidata": ["Q114815260"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Ashesi University"],
+    "altNames": ["AU"],
+    "wikidata": ["Q725198"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Ashesi University College"],
+    "altNames": ["AU"],
+    "wikidata": ["Q725198"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Asuansi Technical Institute"],
+    "altNames": ["ASUTECH"],
+    "wikidata": ["Q114804803"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Bagabaga College of Education"],
+    "altNames": ["BATCO", "BACE"],
+    "wikidata": ["Q46996960"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Bolgatanga Technical Institute"],
+    "altNames": ["BOTECH"],
+    "wikidata": ["Q114810782"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Bolgatanga Technical University"],
+    "altNames": ["BTU", "Bolgatanga Polytechnic", "B-Poly"],
+    "wikidata": ["Q891337"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Cape Coast Technical University"],
+    "altNames": ["CCTU", "Cape Coast Polytechnic", "C Poly"],
+    "wikidata": ["Q1034369"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Catholic Institute of Business and Technology"],
+    "altNames": ["CIBT"],
+    "wikidata": ["Q105078699", "Q134957392"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Catholic University of Ghana -Fiapre"],
+    "altNames": ["Catholic University", "CUCG", "Catholic University College of Ghana"],
+    "wikidata": ["Q1051100"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Central University"],
+    "altNames": ["CUC", "CU", "Central University College"],
+    "wikidata": ["Q1054042", "Q134950490", "Q28223394"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Central University College"],
+    "altNames": ["CUC"],
+    "wikidata": ["Q1054042"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Christian Service University College"],
+    "altNames": ["CSU", "Christian Service College", "CSUC"],
+    "wikidata": ["Q1081899"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Damongo College of Agriculture and Allied Sciences"],
+    "altNames": ["Damongo Agricultural College", "DAGRICO"],
+    "wikidata": ["Q138638653"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Data Link University College"],
+    "altNames": ["DLUC"],
+    "wikidata": ["Q140762093"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["EP University College"],
+    "altNames": ["EPUC", "Evangelical Presbyterian University College"],
+    "wikidata": ["Q134958027", "Q5415743"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Enchi College of Education"],
+    "altNames": ["ENCHICOE"],
+    "wikidata": ["Q46996964"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Evangelical Presbyterian College of Education, Bimbilla"],
+    "altNames": ["Bimbico"],
+    "wikidata": ["Q46996966"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Evangelical Presbyterian University College"],
+    "altNames": ["EPUC"],
+    "wikidata": ["Q134958027", "Q5415743"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Fountainhead Christian College"],
+    "altNames": ["FCC"],
+    "wikidata": ["Q134952970"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Garden City University College"],
+    "altNames": ["GCUC"],
+    "wikidata": ["Q284673"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Ghana Baptist University College"],
+    "altNames": ["GBUC"],
+    "wikidata": ["Q1521340"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Ghana Christian University College"],
+    "altNames": ["GhanaCU", "Ghana Christian University College (GhanaCU)"],
+    "wikidata": ["Q1521341"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Ghana Communication Technology University"],
+    "altNames": ["Ghana Telecom University College", "Ghana Technology University College", "GCTU", "GTUC"],
+    "wikidata": ["Q1521371"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Ghana Institute of Languages"],
+    "altNames": ["GIL"],
+    "wikidata": ["Q5555360"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Ghana Institute of Management and Public Administration"],
+    "altNames": ["GIMPA"],
+    "wikidata": ["Q16733564"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Have Technical Institute"],
+    "altNames": ["Havetech"],
+    "wikidata": ["Q114861147", "Q114868447"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Heritage Christian University College"],
+    "altNames": ["HCU"],
+    "wikidata": ["Q140762094"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Ho Technical University"],
+    "altNames": ["Ho Polytechnic", "Ho Poly", "HTU"],
+    "wikidata": ["Q1325425"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Islamic University"],
+    "altNames": ["IUG", "Islamic University College, Ghana"],
+    "wikidata": ["Q1358701"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Jackson University College"],
+    "altNames": ["Jackson Educational Complex", "JEC", "JUC"],
+    "wikidata": ["Q126949646"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Jayee University College"],
+    "altNames": ["JUC"],
+    "wikidata": ["Q105078717"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Kikam Technical Institute"],
+    "altNames": ["KIMTECH"],
+    "wikidata": ["Q114836060"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Kings University College"],
+    "altNames": ["KUC"],
+    "wikidata": ["Q105078704"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Knutsford University College"],
+    "altNames": ["KUC"],
+    "wikidata": ["Q100942463", "Q140762095"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Koforidua Technical Institute"],
+    "altNames": ["KTI"],
+    "wikidata": ["Q114809449"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Koforidua Technical University"],
+    "altNames": ["KTU", "Koforidua Poly", "K Poly"],
+    "wikidata": ["Q1406935"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Kumasi Technical University"],
+    "altNames": ["KsTU", "K-Poly"],
+    "wikidata": ["Q1791968"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Kwame Nkrumah University of Science & Technology", "Kwame Nkrumah University of Science and Technology"],
+    "altNames": ["KNUST", "UST", "Nkrumah University of Science and Technology"],
+    "wikidata": ["Q1654025"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Kwame Nkrumah University of Science and Technology (KNUST)"],
+    "altNames": ["Nkrumah University of Science and Technology", "KNUST", "UST"],
+    "wikidata": ["Q1654025"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Kwame Nkrumah University of Science and Technology - Obuasi Campus"],
+    "altNames": ["Nkrumah University of Science and Technology", "KNUST", "UST"],
+    "wikidata": ["Q1654025"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Lakeside University College, Ghana"],
+    "altNames": ["LUC Ghana", "MIST Ghana", "Madina Institute of Science and Technology"],
+    "wikidata": ["Q55648280"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Lancaster University", "Lancaster University Ghana"],
+    "altNames": ["Lancaster University - Ghana Campus", "LUG"],
+    "wikidata": ["Q30266490"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Maranatha University College"],
+    "altNames": ["MUC"],
+    "wikidata": ["Q1892276"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Marshalls University College"],
+    "altNames": ["Marshalls College"],
+    "wikidata": ["Q105078718"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Meltwater Entrepreneurial School of Technology"],
+    "altNames": ["MEST"],
+    "wikidata": ["Q6813807"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Meridian University College"],
+    "altNames": ["MUC"],
+    "wikidata": ["Q1602891"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Methodist University College"],
+    "altNames": ["MUCG", "MUC"],
+    "wikidata": ["Q1925513"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["National Banking College"],
+    "altNames": ["NBC"],
+    "wikidata": ["Q110057126"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["New Life College"],
+    "altNames": ["NLC"],
+    "wikidata": ["Q132171089"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Open University of West Africa"],
+    "altNames": ["OUWA"],
+    "wikidata": ["Q7096265"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Pentecost University"],
+    "altNames": ["Pentecost University", "PUC", "Pentecost University College"],
+    "wikidata": ["Q2069397"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Perez University College"],
+    "altNames": ["PERUC"],
+    "wikidata": ["Q30688383"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Presbyterian University"],
+    "altNames": ["Presbyterian University College", "PUG", "PUC", "Presbyterian University"],
+    "wikidata": ["Q1566634"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Presbyterian University, Agogo"],
+    "altNames": ["Presbyterian University College", "Presbyterian University", "PUG", "PUC", "Presbyterian University, Ghana"],
+    "wikidata": ["Q1566634"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Radford University College", "Radford University College, Ghana"],
+    "altNames": ["RUC"],
+    "wikidata": ["Q18393060"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Regent University College of Science and Technology"],
+    "altNames": ["RUCST"],
+    "wikidata": ["Q2137488"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Reginal Maritime University"],
+    "altNames": ["RMU"],
+    "wikidata": ["Q7309095"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Regional Maritime University"],
+    "altNames": ["RMU"],
+    "wikidata": ["Q7309095"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Sacred Heart Technical Institute"],
+    "altNames": ["SAHTECH"],
+    "wikidata": ["Q141810407"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Spiritan University College"],
+    "altNames": ["SUC"],
+    "wikidata": ["Q100943463", "Q134958744"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["St. Ambrose College of Education"],
+    "altNames": ["SACE"],
+    "wikidata": ["Q46996983"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Sunyani Technical University"],
+    "altNames": ["STU"],
+    "wikidata": ["Q630686"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Takoradi Technical University"],
+    "altNames": ["Takoradi Polytechnic", "Takoradi Poly", "T Poly", "TTU"],
+    "wikidata": ["Q1233332"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Tamale College of Education(TACE)"],
+    "altNames": ["TATCO"],
+    "wikidata": ["Q46996989"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Tamale Technical Institute"],
+    "altNames": ["TAMTECH"],
+    "wikidata": ["Q136824674"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Tamale Technical University"],
+    "altNames": ["TaTU", "Tamale Polytechnic", "T Poly"],
+    "wikidata": ["Q68939243"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["University College of Management Studies"],
+    "altNames": ["UCOMS"],
+    "wikidata": ["Q2495782"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["University for Development Studies (Nyankpala)"],
+    "altNames": ["UDS"],
+    "wikidata": ["Q112054854"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["University for Development Studies - Tamale Campus"],
+    "altNames": ["UDS"],
+    "wikidata": ["Q1766573"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["University of Applied Management"],
+    "altNames": ["UAM"],
+    "wikidata": ["Q30294148"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["University of Business and Integrated Development Studies"],
+    "altNames": ["UBIDS", "SDD UBIDS", "Simon Diedong Dombo University of Business and Integrated Development Studies"],
+    "wikidata": ["Q116784677", "Q126280043"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["University of Business and Integrated Development Studies - Old Campus"],
+    "altNames": ["SDD UBIDS", "Simon Diedong Dombo University of Business and Integrated Development Studies"],
+    "wikidata": ["Q116784677"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["University of Business and Integrated Development Studies, Wa"],
+    "altNames": ["SDD UBIDS", "Simon Diedong Dombo University of Business and Integrated Development Studies"],
+    "wikidata": ["Q116784677"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["University of Cape Coast"],
+    "altNames": ["University of Cape Coast (UCC)", "Cape Varse"],
+    "wikidata": ["Q746079"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["University of Education Winneba"],
+    "altNames": ["University of Education (UEW)", "UEW"],
+    "wikidata": ["Q1557172"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["University of Energy and Natural Resources -Fiapre"],
+    "altNames": ["University of Energy and Natural Resources (UENR)", "UENR"],
+    "wikidata": ["Q7894844"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["University of Engineering and Agricultural Sciences"],
+    "altNames": ["UEAS"],
+    "wikidata": ["Q141718441"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["University of Ghana"],
+    "altNames": ["UG Legon", "UG", "University of Ghana (UG)", "University of Ghana, Legon"],
+    "wikidata": ["Q2303765"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["University of Ghana - City Campus"],
+    "altNames": ["University of Ghana, Legon", "UG Legon", "UG", "University of Ghana (UG)"],
+    "wikidata": ["Q2303765"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["University of Ghana Business School"],
+    "altNames": ["UGBS"],
+    "wikidata": ["Q56278142"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["University of Ghana Medical School"],
+    "altNames": ["UGMS"],
+    "wikidata": ["Q18357149"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["University of Health and Allied Sciences"],
+    "altNames": ["University of Health and Allied Science (UHAS)", "UHAS"],
+    "wikidata": ["Q16734216"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["University of Media, Arts and Communication"],
+    "altNames": [
+      "UniMAC-IJ",
+      "UniMAC",
+      "GIJ",
+      "University of Media, Arts and Communication (UniMAC)",
+      "Ghana Institute of Journalism"
+    ],
+    "wikidata": ["Q5555358"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["University of Mines and Technology"],
+    "altNames": ["University of Mines and Technology (UMAT)", "UMAT", "George Grant University of Mines and Technology"],
+    "wikidata": ["Q2495871"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["University of Professional Studies, Accra"],
+    "altNames": ["University of Professional Studies (UPSA)", "Institute of Professional Studies", "UPSA"],
+    "wikidata": ["Q16734218"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["University of Skills Training and Entrepreneurial Development"],
+    "altNames": ["AAMUSTED", "Akenten Appiah Menkah University of Skills Training and Entrepreneurial Development"],
+    "wikidata": ["Q140762087"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["University of Technology & Applied Sciences"],
+    "altNames": [
+      "CKT-UTAS",
+      "CK Tedam University of Technology and Applied Sciences",
+      "C.K. Tedam University of Technology and Applied Sciences"
+    ],
+    "wikidata": ["Q115768943"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Valley View University"],
+    "altNames": ["VVU"],
+    "wikidata": ["Q2509370"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Wa Technical Institute"],
+    "altNames": ["WATECH", "WTI"],
+    "wikidata": ["Q137075934"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Wa Technical University"],
+    "altNames": [
+      "Wa Polytechnic",
+      "Wa Poly",
+      "WTU",
+      "Dr Hila Liman Technical University",
+      "DHLTU",
+      "Dr. Hilla Limann Technical University"
+    ],
+    "wikidata": ["Q125019643", "Q2538163"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Wesley College of Education"],
+    "altNames": ["Wesley Teacher Training College"],
+    "wikidata": ["Q7983889"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["West End University"],
+    "altNames": ["WEUC", "West End University College"],
+    "wikidata": ["Q105078702"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Wisconsin International University College", "Wisconsin International University College, Ghana"],
+    "altNames": ["WIUC"],
+    "wikidata": ["Q126463"]
+  },
+  {
+    "kind": "tertiary",
+    "names": ["Zenith University College"],
+    "altNames": ["ZUC"],
+    "wikidata": ["Q8069126"]
+  }
+]
