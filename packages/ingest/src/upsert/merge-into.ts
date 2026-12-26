@@ -6,6 +6,7 @@ import { places } from '@placesgh/db';
 import { eq } from 'drizzle-orm';
 import type { Source, SourceRecord } from '../define-source';
 import { combinedConfidence } from '../match';
+import { withAltNames } from './alt-names';
 import type { Tx } from './tx';
 import { linkSource } from './write-place';
 
@@ -38,12 +39,6 @@ async function loadPlace(tx: Tx, placeId: string): Promise<MatchedPlace> {
   return place;
 }
 
-function withAltName(place: MatchedPlace, name: string): string[] {
-  const knownNames = [place.name, ...place.altNames].map((known) => known.toLowerCase());
-
-  return knownNames.includes(name.toLowerCase()) ? place.altNames : [...place.altNames, name];
-}
-
 // A church pinned only as "ICGC" takes the branch's own name, e.g. "ICGC Christ Temple".
 function shouldTakeName(place: MatchedPlace, name: string): boolean {
   const body = place.attributes.denomination as Denomination | undefined;
@@ -51,8 +46,9 @@ function shouldTakeName(place: MatchedPlace, name: string): boolean {
   return Boolean(!place.lockedFields.includes('name') && body && isGenericName(place.name, body) && !isGenericName(name, body));
 }
 
-function names(place: MatchedPlace, name: string) {
-  const altNames = withAltName(place, name);
+function names(place: MatchedPlace, record: SourceRecord) {
+  const name = record.name.trim();
+  const altNames = withAltNames(place, [name, ...(record.altNames ?? [])]);
 
   if (!shouldTakeName(place, name)) return { altNames };
 
@@ -61,12 +57,11 @@ function names(place: MatchedPlace, name: string) {
 
 export async function mergeInto(tx: Tx, source: Source, record: SourceRecord, placeId: string) {
   const place = await loadPlace(tx, placeId);
-  const name = record.name.trim();
 
   await tx
     .update(places)
     .set({
-      ...names(place, name),
+      ...names(place, record),
       attributes: { ...(record.attributes ?? {}), ...place.attributes },
       confidence: combinedConfidence(place.confidence, source.baseConfidence),
       verification: place.verification === 'unverified' ? 'corroborated' : place.verification,

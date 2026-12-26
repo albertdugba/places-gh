@@ -19,6 +19,7 @@ async function findOwnRecord(tx: Tx, source: Source, record: SourceRecord): Prom
       placeId: placeSources.placeId,
       raw: placeSources.raw,
       name: places.name,
+      altNames: places.altNames,
       category: places.category,
       location: places.location,
       attributes: places.attributes,

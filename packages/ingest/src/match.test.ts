@@ -42,6 +42,11 @@ describe('decideMatch', () => {
     assert.equal(decideMatch({ name: 'Prempe College', category: 'education.school.shs' }, [c]), c);
   });
 
+  test('a basic school named after the senior high next door stays separate', () => {
+    const c = candidate({ name: 'Keta Senior High School', altNames: ['Ketasco'], category: 'education.school.shs' });
+    assert.equal(decideMatch({ name: 'Ketasco Basic School', category: 'education.school.basic' }, [c]), null);
+  });
+
   test('matches an alternative name', () => {
     const c = candidate({ name: 'KATH', altNames: ['Komfo Anokye Teaching Hospital'] });
     assert.equal(decideMatch({ name: 'Komfo Anokye Teaching Hospital', category: 'health.hospital' }, [c]), c);

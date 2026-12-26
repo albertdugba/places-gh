@@ -6,6 +6,7 @@ import { adminAreas, localities, places } from '@placesgh/db';
 import { and, or, type SQL, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import { containsPattern } from '../../lib/like';
+import { spellOutSchool } from './school-search';
 
 export const district = alias(adminAreas, 'district');
 export const locality = alias(localities, 'locality');
@@ -40,6 +41,10 @@ function areaMatches(words: string): SQL {
 }
 
 export function nameSearch(query: string): NameSearch {
+  const school = spellOutSchool(query);
+
+  if (school) return { condition: or(nameMatches(query), nameMatches(school))! };
+
   const church = denominationSearch(query);
 
   if (!church) return { condition: nameMatches(query) };
@@ -56,6 +61,12 @@ export function nameSearch(query: string): NameSearch {
   return { condition, areaHit };
 }
 
-export const nameSimilarity = (query: string) =>
+const similarityTo = (query: string) =>
   sql`GREATEST(similarity(${places.name}, ${query}),
           COALESCE((SELECT max(similarity(a, ${query})) FROM unnest(${places.altNames}) a), 0))`;
+
+export function nameSimilarity(query: string): SQL {
+  const school = spellOutSchool(query);
+
+  return school ? sql`GREATEST(${similarityTo(query)}, ${similarityTo(school)})` : similarityTo(query);
+}

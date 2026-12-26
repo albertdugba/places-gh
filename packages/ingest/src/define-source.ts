@@ -3,6 +3,7 @@ import type { LngLat } from '@placesgh/db';
 export type SourceRecord = {
   sourceId: string;
   name: string;
+  altNames?: string[];
   category: string;
   location: LngLat;
   attributes?: Record<string, unknown>;

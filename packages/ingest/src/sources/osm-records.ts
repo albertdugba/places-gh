@@ -1,4 +1,5 @@
 import type { SourceRecord } from '../define-source';
+import { osmAltNames } from './osm-alt-names';
 import { coords, ghanaPostGps, type OverpassElement, osmUrl } from './overpass';
 
 export type Tags = Record<string, string>;
@@ -50,6 +51,7 @@ function toRecord(element: OverpassElement, describe: DescribePlace): SourceReco
   return {
     sourceId: `${element.type}/${element.id}`,
     name: place.name,
+    altNames: osmAltNames(tags, place),
     category: place.category,
     location,
     attributes: { ...place.attributes, ...commonAttributes(tags) },
