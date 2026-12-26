@@ -52,11 +52,21 @@ curl "localhost:3000/v1/schools?q=prempeh"
 curl "localhost:3000/v1/where?lat=5.6505&lng=-0.1862"
 ```
 
-The full reference is at `/docs` while the API runs. For a walkthrough — getting started, core concepts, filtering, the SDK and self-hosting — see the **[guide](docs/guide)**.
+The full reference is at [docs.placesgh.dev](https://docs.placesgh.dev), and at `/docs` while the API runs. For a walkthrough — getting started, core concepts, filtering, the SDK and self-hosting — see the **[guide](docs/guide)**.
+
+### API keys
+
+A key is optional. The public API at `https://api.placesgh.dev` works without one, and a free key gives you higher limits. [Get a key](https://placesgh.dev/keys) by signing in with GitHub, then send it with each request:
+
+```bash
+curl -H "Authorization: Bearer $PLACESGH_API_KEY" "https://api.placesgh.dev/v1/banks?near=5.6037,-0.1870"
+```
+
+Keep your key secret: anyone who has it can use your quota.
 
 ## TypeScript SDK
 
-[`@placesgh/sdk`](packages/sdk) is a fully typed client — its types come from the API's own OpenAPI document, so they can't drift from the server. It runs in Node, browsers and edge runtimes, and the public API needs no key.
+[`@placesgh/sdk`](packages/sdk) is a fully typed client — its types come from the API's own OpenAPI document, so they can't drift from the server. It runs in Node, browsers and edge runtimes, and an API key is optional.
 
 ```bash
 npm install @placesgh/sdk
@@ -65,7 +75,7 @@ npm install @placesgh/sdk
 ```ts
 import { createClient } from '@placesgh/sdk';
 
-const placesgh = createClient();
+const placesgh = createClient(); // or createClient({ apiKey }) for higher limits
 
 const banks = await placesgh.banks({ near: '5.5576,-0.1744', radius: 3000 }); // near Labone, Accra
 const place = await placesgh.places.get('gh_pl_wa2hqstwr429');

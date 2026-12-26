@@ -11,7 +11,7 @@ npm install @placesgh/sdk
 ```ts
 import { createClient } from '@placesgh/sdk';
 
-const placesgh = createClient(); // public API, no key needed
+const placesgh = createClient(); // a key is optional
 
 const banks = await placesgh.banks({ near: '5.5576,-0.1744', radius: 3000 });
 for (const bank of banks.data) {
@@ -24,10 +24,13 @@ const area = await placesgh.where(5.6505, -0.1862);
 
 ## Configuration
 
-The public API needs no key. `createClient` takes an optional `baseUrl` (point it at your own deployment) and an `apiKey` (sent as `Authorization: Bearer …`) for when you self-host behind your own auth — the hosted API ignores it.
+Both options are optional. For higher limits, [get a free key](https://placesgh.dev/keys) and pass it as `apiKey`; it is sent as `Authorization: Bearer …`. Use `baseUrl` to point at your own deployment.
 
 ```ts
-const placesgh = createClient({ baseUrl: 'https://api.placesgh.dev' });
+const placesgh = createClient({
+  apiKey: process.env.PLACESGH_API_KEY,
+  baseUrl: 'https://api.placesgh.dev', // default
+});
 ```
 
 ## Methods
@@ -37,7 +40,8 @@ const placesgh = createClient({ baseUrl: 'https://api.placesgh.dev' });
 - `banks`, `atms`, `forexBureaus`, `mobileMoney`
 - `hospitals`, `clinics`, `pharmacies`
 - `emergency`, `government`, `courts`
-- `tourism`, `telecom`, `markets`
+- `accommodation`, `tourism`, `telecom`, `markets`
+- `workspaces`, `fuelStations`, `libraries`, `toilets`
 - `where(lat, lng)`, `regions()`, `districts(query)`, `localities(query)`
 
 Every list method takes the [core parameters](filtering-and-search.md) plus its own.

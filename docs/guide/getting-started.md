@@ -1,6 +1,6 @@
 # Getting started
 
-PlacesGH is a read-only HTTP API over an open dataset of places in Ghana. The public API is at `https://api.placesgh.dev` and needs **no API key** — it's open and rate-limited per IP.
+PlacesGH is a read-only HTTP API over an open dataset of places in Ghana. The public API is at `https://api.placesgh.dev`. You can start **without an API key**; a free one gives you higher limits.
 
 ## Your first request
 
@@ -66,7 +66,8 @@ See the [SDK guide](sdk.md) for more.
 ## Good to know
 
 - **Ghana only.** `near` finds places _within Ghana_ close to the point you pass — a point outside the country returns nothing (see [Filtering & search](filtering-and-search.md)).
-- **No key, but rate-limited** per IP. Be reasonable; cache where you can (responses are cacheable).
+- **Requests are rate-limited**: per IP without a key, per key with one. Cache where you can (responses are cacheable).
+- **For higher limits**, [get a free key](https://placesgh.dev/keys) and send it as `Authorization: Bearer <key>`. Keep it secret.
 - The **full endpoint reference** with every parameter is at **[docs.placesgh.dev](https://docs.placesgh.dev)**.
 
 Next: **[Core concepts](concepts.md)**.
