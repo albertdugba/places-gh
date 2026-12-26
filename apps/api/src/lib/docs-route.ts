@@ -1,5 +1,6 @@
 import { Scalar } from '@scalar/hono-api-reference';
 import type { Context } from 'hono';
+import { env } from '../env';
 import { LOGO_ON_DARK, LOGO_ON_LIGHT } from './brand';
 
 const SIDEBAR_CSS = `
@@ -56,6 +57,9 @@ const render = Scalar({
   defaultHttpClient: { targetKey: 'shell', clientKey: 'curl' },
   theme: 'default',
   customCss: SIDEBAR_CSS,
+  authentication: env.DEMO_API_KEY
+    ? { preferredSecurityScheme: 'ApiKey', securitySchemes: { ApiKey: { token: env.DEMO_API_KEY } } }
+    : undefined,
 });
 
 export const docsPage = () => async (c: Context) => {

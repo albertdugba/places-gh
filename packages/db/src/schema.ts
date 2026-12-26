@@ -15,6 +15,8 @@ import {
 } from 'drizzle-orm/pg-core';
 import { geographyMultiPolygon, geographyPoint } from './types';
 
+export * from './auth-schema';
+
 const timestamps = {
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true })

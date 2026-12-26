@@ -1,5 +1,3 @@
-// Text for the API docs at /docs. Written for developers seeing PlacesGH
-// for the first time: what it is, a few copy-paste examples, the conventions.
 import { PUBLIC_API_URL } from '../env';
 
 export const API_DESCRIPTION = `
@@ -14,6 +12,12 @@ and **9,000+ towns and neighbourhoods**.
 PlacesGH maps **places and institutions**, not infrastructure. Roads, bridges, dams and
 utility works are out of scope, so landmarks like the Akosombo Dam or Adomi Bridge won't
 appear here — though the hotels, schools and offices around them do.
+
+## Authentication
+
+The playground here is pre-filled with a **shared demo key** so you can try every endpoint
+right now. It is rate-limited and works only from these docs — [create your own key](https://placesgh.dev/keys)
+for higher limits and to call the API from your own app. Send it as \`Authorization: Bearer <key>\`.
 
 ## Try it
 
@@ -109,7 +113,6 @@ Institution logos are the trademarks of their respective owners, shown only to i
 branch, and are not part of the open dataset or its licence.
 `.trim();
 
-// Sections in the docs sidebar, in this order.
 export const API_TAGS = [
   {
     name: 'Schools',
@@ -167,7 +170,6 @@ export const API_TAGS = [
   },
 ];
 
-// Sidebar headings (Scalar reads x-tagGroups). Every tag must be listed.
 export const API_TAG_GROUPS = [
   {
     name: 'Places by type',

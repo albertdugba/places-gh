@@ -6,7 +6,8 @@ import { HTTPException } from 'hono/http-exception';
 import { logger } from 'hono/logger';
 import { requestId } from 'hono/request-id';
 import { secureHeaders } from 'hono/secure-headers';
-import { PUBLIC_API_URL } from './env';
+import { env, PUBLIC_API_URL } from './env';
+import { auth } from './lib/auth';
 import { FAVICON_SVG } from './lib/brand';
 import { API_DESCRIPTION, API_TAG_GROUPS, API_TAGS } from './lib/docs';
 import { docsPage } from './lib/docs-route';
@@ -15,6 +16,7 @@ import { createRouter } from './lib/router';
 import { memoryCache } from './middleware/memory-cache';
 import { publicCache } from './middleware/public-cache';
 import { rateLimit } from './middleware/rate-limit';
+import { requireApiKey } from './middleware/require-api-key';
 import { areasRoutes } from './modules/areas/routes';
 import { categoriesRoutes } from './modules/categories/routes';
 import { collectionsRoutes } from './modules/collections/routes';
@@ -37,20 +39,32 @@ const MEMORY_CACHED_PATHS = [
   '/v1/districts/*',
 ];
 
-// Order matters: the request id comes first so every log line and error carries it.
+const WEB_ORIGINS = [env.WEB_ORIGIN, 'http://localhost:4321'].filter(Boolean) as string[];
+const publicCors = cors({
+  exposeHeaders: ['RateLimit-Limit', 'RateLimit-Remaining', 'RateLimit-Reset', 'Retry-After', 'X-Api-Key-Warning'],
+});
+const authCors = cors({ origin: WEB_ORIGINS, credentials: true });
+
 function useMiddleware(app: Router) {
   app.use(requestId());
   app.use(logger());
-  app.use(secureHeaders());
-  app.use('/v1/*', cors());
+  app.use(secureHeaders({ referrerPolicy: 'strict-origin-when-cross-origin' }));
+  app.use('/v1/*', (c, next) => (c.req.path.startsWith('/v1/auth') ? authCors(c, next) : publicCors(c, next)));
+  app.use('/v1/*', (c, next) => (c.req.path.startsWith('/v1/auth') ? next() : requireApiKey()(c, next)));
   app.use('/v1/*', rateLimit());
-  app.use('/v1/*', etag());
+  app.use('/v1/auth/*', async (c, next) => {
+    await next();
+    c.header('Cache-Control', 'no-store');
+  });
+  app.use('/v1/*', (c, next) => (c.req.path.startsWith('/v1/auth') ? next() : etag()(c, next)));
   app.use('/v1/*', publicCache());
 
   for (const path of MEMORY_CACHED_PATHS) app.use(path, memoryCache());
 }
 
 function useRoutes(app: Router) {
+  app.on(['GET', 'POST'], '/v1/auth/*', (c) => auth.handler(c.req.raw));
+
   app.route('/health', healthRoutes);
   app.route('/webhooks', webhookRoutes);
   app.route('/v1', collectionsRoutes);
@@ -63,6 +77,13 @@ function useRoutes(app: Router) {
 }
 
 function useDocs(app: Router) {
+  app.openAPIRegistry.registerComponent('securitySchemes', 'ApiKey', {
+    type: 'http',
+    scheme: 'bearer',
+    description:
+      'Send your key as `Authorization: Bearer <key>`. These docs are pre-filled with a shared, rate-limited demo key that works only from this page — create your own at https://placesgh.dev/keys.',
+  });
+
   app.doc31('/openapi.json', {
     openapi: '3.1.0',
     info: {
@@ -72,6 +93,7 @@ function useDocs(app: Router) {
       license: { name: 'MIT (code), ODbL (OpenStreetMap-derived data)' },
     },
     servers: [{ url: PUBLIC_API_URL }],
+    security: [{ ApiKey: [] }],
     tags: API_TAGS,
     'x-tagGroups': API_TAG_GROUPS,
   });
