@@ -1,9 +1,9 @@
 import { createMiddleware } from 'hono/factory';
-import { Redis } from 'ioredis';
 import { RateLimiterMemory, RateLimiterRedis, RateLimiterRes } from 'rate-limiter-flexible';
 import { env } from '../env';
 import { clientIp } from '../lib/client-ip';
 import { errorBody } from '../lib/errors';
+import { redis } from '../lib/redis';
 import type { Tier } from './require-api-key';
 
 const MINUTE_S = 60;
@@ -21,12 +21,6 @@ const PER_DAY: Record<Tier | 'keyless', number> = {
   demo: 5_000,
   free: 20_000,
 };
-
-export const redis = env.REDIS_URL
-  ? new Redis(env.REDIS_URL, { enableOfflineQueue: false, maxRetriesPerRequest: 1, lazyConnect: false })
-  : null;
-
-redis?.on('error', () => {});
 
 function makeLimiter(name: string, points: number, duration: number) {
   const prefix = `rl:${name}`;

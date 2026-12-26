@@ -3,7 +3,6 @@ import type { Context } from 'hono';
 import { cors } from 'hono/cors';
 import { etag } from 'hono/etag';
 import { HTTPException } from 'hono/http-exception';
-import { logger } from 'hono/logger';
 import { requestId } from 'hono/request-id';
 import { secureHeaders } from 'hono/secure-headers';
 import { env, PUBLIC_API_URL } from './env';
@@ -11,11 +10,14 @@ import { auth } from './lib/auth';
 import { FAVICON_SVG } from './lib/brand';
 import { API_DESCRIPTION, API_TAG_GROUPS, API_TAGS } from './lib/docs';
 import { docsPage } from './lib/docs-route';
-import { errorBody } from './lib/errors';
+import { errorBody, overloadedBody } from './lib/errors';
 import { createRouter } from './lib/router';
+import { isStatementTimeout } from './lib/statement-timeout';
+import { limitConcurrency } from './middleware/limit-concurrency';
 import { memoryCache } from './middleware/memory-cache';
 import { publicCache } from './middleware/public-cache';
 import { rateLimit } from './middleware/rate-limit';
+import { requestLog } from './middleware/request-log';
 import { requireApiKey } from './middleware/require-api-key';
 import { areasRoutes } from './modules/areas/routes';
 import { categoriesRoutes } from './modules/categories/routes';
@@ -47,7 +49,7 @@ const authCors = cors({ origin: WEB_ORIGINS, credentials: true });
 
 function useMiddleware(app: Router) {
   app.use(requestId());
-  app.use(logger());
+  app.use(requestLog());
   app.use(secureHeaders({ referrerPolicy: 'strict-origin-when-cross-origin' }));
   app.use('/v1/*', (c, next) => (c.req.path.startsWith('/v1/auth') ? authCors(c, next) : publicCors(c, next)));
   app.use('/v1/*', (c, next) => (c.req.path.startsWith('/v1/auth') ? next() : requireApiKey()(c, next)));
@@ -60,6 +62,7 @@ function useMiddleware(app: Router) {
   app.use('/v1/*', publicCache());
 
   for (const path of MEMORY_CACHED_PATHS) app.use(path, memoryCache());
+  app.use('/v1/*', limitConcurrency(env.MAX_CONCURRENT_REQUESTS));
 }
 
 function useRoutes(app: Router) {
@@ -111,6 +114,9 @@ function handleError(error: Error, c: Context) {
   if (error instanceof HTTPException) return error.getResponse();
 
   console.error(`[${c.get('requestId')}]`, error);
+
+  if (isStatementTimeout(error)) return overloadedBody(c);
+
   return errorBody(c, 500, 'internal_error', `Something went wrong (request ${c.get('requestId')})`);
 }
 

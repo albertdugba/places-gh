@@ -3,7 +3,7 @@ import { and, asc, desc, eq, gt, type SQL, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import { db } from '../../lib/db';
 import { filterConditions, type PlaceFilters, publishedLocationCondition } from './filters';
-import { district, locality, nameSearch, nameSimilarity, neighbourhood } from './name-search';
+import { type NameSearch, nameSearch } from './name-search';
 
 export type { PlaceFilters } from './filters';
 
@@ -17,6 +17,9 @@ export type FindOptions = {
 };
 
 const region = alias(adminAreas, 'region');
+const district = alias(adminAreas, 'district');
+const locality = alias(localities, 'locality');
+const neighbourhood = alias(localities, 'neighbourhood');
 
 const columns = {
   id: places.id,
@@ -57,43 +60,60 @@ const selectPlaces = (point?: SQL) =>
     .leftJoin(locality, eq(locality.id, places.localityId))
     .leftJoin(neighbourhood, eq(neighbourhood.id, places.neighbourhoodId));
 
-const selectMatching = (point: SQL | undefined, conditions: SQL[]) => selectPlaces(point).where(and(...conditions));
-
-type PlaceQuery = ReturnType<typeof selectMatching>;
-
 export type PlaceRow = Awaited<ReturnType<typeof findPlaces>>[number];
 
-function closestFirst(query: PlaceQuery, point: SQL, limit: number) {
-  return query.orderBy(sql`${places.location} <-> ${point}`, asc(places.id)).limit(limit);
+type Rank = { value: SQL<number | null>; order: (value: SQL | SQL.Aliased) => SQL[] };
+
+const unranked: Rank = { value: sql`NULL::float8`, order: () => [asc(places.id)] };
+
+const closestFirst = (point: SQL): Rank => ({
+  value: sql`${places.location} <-> ${point}`,
+  order: (value) => [asc(value), asc(places.id)],
+});
+
+const bestMatchFirst = (value: SQL<number>): Rank => ({
+  value,
+  order: (rank) => [desc(rank), asc(places.name), asc(places.id)],
+});
+
+function rankOf(point: SQL | undefined, search: NameSearch | undefined): Rank {
+  if (point) return closestFirst(point);
+
+  return search ? bestMatchFirst(search.rank) : unranked;
 }
 
-function bestMatchFirst(query: PlaceQuery, q: string, areaHit: SQL | undefined, limit: number) {
-  return query
-    .orderBy(...(areaHit ? [desc(sql`(${areaHit})`)] : []), desc(nameSimilarity(q)), asc(places.name), asc(places.id))
-    .limit(limit);
-}
-
-function byId(query: PlaceQuery, limit: number) {
-  return query.orderBy(asc(places.id)).limit(limit);
-}
-
-// The one query behind every list endpoint: closest first with near, best
-// match first with q, otherwise stable id order for paging with afterId.
-export function findPlaces(filters: PlaceFilters, options: FindOptions) {
+function findConditions(filters: PlaceFilters, options: FindOptions, search: NameSearch | undefined): SQL[] {
+  const { near, q, afterId } = options;
   const conditions = filterConditions(filters);
-  const point = options.near ? geoPoint(options.near.lng, options.near.lat) : undefined;
-  const search = options.q ? nameSearch(options.q) : undefined;
 
-  if (options.near && point) conditions.push(sql`ST_DWithin(${places.location}, ${point}, ${options.near.radius})`);
+  if (near) conditions.push(sql`ST_DWithin(${places.location}, ${geoPoint(near.lng, near.lat)}, ${near.radius})`);
   if (search) conditions.push(search.condition);
-  if (!options.near && !options.q && options.afterId) conditions.push(gt(places.id, options.afterId));
+  if (!near && !q && afterId) conditions.push(gt(places.id, afterId));
 
-  const query = selectMatching(point, conditions);
+  return conditions;
+}
 
-  if (point) return closestFirst(query, point, options.limit);
-  if (options.q) return bestMatchFirst(query, options.q, search?.areaHit, options.limit);
+/**
+ * The one query behind every list endpoint: closest first with near, best match first with q, otherwise stable id
+ * order for paging with afterId. The page is picked from places alone and area names are joined only to that page:
+ * Postgres underestimates how many rows a radius matches, and joining first made wide searches time out.
+ */
+export function findPlaces(filters: PlaceFilters, options: FindOptions) {
+  const point = options.near && geoPoint(options.near.lng, options.near.lat);
+  const search = options.q ? nameSearch(options.q) : undefined;
+  const rank = rankOf(point, search);
 
-  return byId(query, options.limit);
+  const page = db
+    .select({ id: places.id, rank: rank.value.as('rank') })
+    .from(places)
+    .where(and(...findConditions(filters, options, search)))
+    .orderBy(...rank.order(rank.value))
+    .limit(options.limit)
+    .as('page');
+
+  return selectPlaces(point)
+    .innerJoin(page, eq(page.id, places.id))
+    .orderBy(...rank.order(page.rank));
 }
 
 function findSources(placeId: string) {

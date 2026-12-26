@@ -6,9 +6,15 @@ import { LRUCache } from 'lru-cache';
 type SavedResponse = { status: number; headers: [string, string][]; body: ArrayBuffer };
 
 const MAX_ENTRIES = 500;
+const MAX_BYTES = 32 * 1024 * 1024;
 const TTL_MS = 10 * 60 * 1000;
 
-const saved = new LRUCache<string, SavedResponse>({ max: MAX_ENTRIES, ttl: TTL_MS });
+const saved = new LRUCache<string, SavedResponse>({
+  max: MAX_ENTRIES,
+  maxSize: MAX_BYTES,
+  sizeCalculation: ({ body }) => body.byteLength + 1,
+  ttl: TTL_MS,
+});
 
 const replay = (response: SavedResponse) => new Response(response.body, { status: response.status, headers: response.headers });
 

@@ -45,6 +45,7 @@ Re-running is safe — it updates places in place and never duplicates them. OSM
 Settings come from `.env` (see `.env.example`). The main ones:
 
 - `DATABASE_URL`, `REDIS_URL` — Postgres (PostGIS) and Redis.
+- `DATABASE_POOL_MAX`, `MAX_CONCURRENT_REQUESTS` — connections per API process, and requests handled at once before it answers 503. See [SCALING.md](../SCALING.md).
 - `PUBLIC_API_URL` — the URL the docs and examples show.
 - `OVERPASS_URLS`, `OVERPASS_MAX_AGE_HOURS` — Overpass mirrors and the staleness guard.
 - For the website's satellite map, add a free [Mapbox token](https://account.mapbox.com/access-tokens/) to `apps/web/.env` as `PUBLIC_MAPBOX_TOKEN`.

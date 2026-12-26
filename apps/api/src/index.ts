@@ -4,7 +4,7 @@ import { createApp } from './app';
 import { env } from './env';
 import { closeDb } from './lib/db';
 import { migrateOnStart } from './lib/migrate-on-start';
-import { redis } from './middleware/rate-limit';
+import { redis } from './lib/redis';
 import { startSweeping } from './modules/review/publish';
 
 const migrationsFolder = fileURLToPath(new URL('../../../packages/db/migrations', import.meta.url));

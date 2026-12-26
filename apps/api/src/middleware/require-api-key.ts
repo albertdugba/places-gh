@@ -4,7 +4,7 @@ import { createMiddleware } from 'hono/factory';
 import { DEMO_ORIGINS, env } from '../env';
 import { auth } from '../lib/auth';
 import { type ErrorCode, errorBody } from '../lib/errors';
-import { redis } from './rate-limit';
+import { redis } from '../lib/redis';
 
 export type Tier = 'demo' | 'free';
 export type ApiKeyContext = { id: string; userId: string; tier: Tier };
