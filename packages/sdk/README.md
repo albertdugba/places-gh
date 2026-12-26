@@ -32,15 +32,14 @@ const area = await placesgh.where(5.6505, -0.1862);
 
 ## Configuration
 
-The public API is **open and needs no key** — it's rate-limited per IP, so `createClient()` works on its own.
+The API works **without a key**, so `createClient()` is enough to start. For higher limits, [get a free key](https://placesgh.dev/keys) and pass it in. Keep it on your server: anyone who has it can use your quota.
 
 ```ts
 const placesgh = createClient({
+  apiKey: process.env.PLACESGH_API_KEY, // optional
   baseUrl: 'https://api.placesgh.dev', // default; change it to point at your own deployment
 });
 ```
-
-`createClient` also accepts an `apiKey`, which it sends as `Authorization: Bearer …`. The hosted API does not use it today — it's there for when you self-host PlacesGH behind your own authentication.
 
 ## Endpoints
 
@@ -51,8 +50,18 @@ Every list method accepts the shared filters `near`, `q`, `region`, `district`, 
 - `banks`, `atms`, `forexBureaus`, `mobileMoney`
 - `hospitals`, `clinics`, `pharmacies`
 - `emergency`, `government`, `courts`
-- `tourism`, `telecom`, `markets`
+- `accommodation`, `tourism`, `telecom`, `markets`
+- `workspaces`, `fuelStations`, `libraries`, `toilets`
 - `where(lat, lng)`, `regions()`, `districts(query)`, `localities(query)`
+
+## Upgrading from 0.1
+
+Hotels, guest houses and resorts moved from `tourism` to `accommodation`:
+
+```ts
+await placesgh.tourism({ type: 'hotel' }); // 0.1
+await placesgh.accommodation({ type: 'hotel' }); // 0.2
+```
 
 ## Pagination
 

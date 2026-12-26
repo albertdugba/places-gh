@@ -1,6 +1,6 @@
 {
   "name": "@placesgh/sdk",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "TypeScript client for the PlacesGH API — open data on places in Ghana (schools, banks, hospitals, courts and more).",
   "license": "MIT",
   "author": "PlacesGH",
