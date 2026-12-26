@@ -1,5 +1,5 @@
-// "Add a missing place": a draggable pin, a short form, and a check for places
-// that may already be on the map before the suggestion is sent.
+// "Add a missing place": tap the map to place a pin, fill a short form, and see
+// places that may already be there before the suggestion is sent.
 import type { LngLat, Marker } from 'maplibre-gl';
 import { API_URL } from '../../config';
 import { areaLine, escapeHtml } from './format';
@@ -32,8 +32,23 @@ const CATEGORY_FOR_KIND: Record<string, string> = {
 const PIN_SETTLE_MS = 250;
 const DUPLICATE_CHECK_MS = 400;
 const CLOSE_IN_ZOOM = 17.5;
+const BUILDING_ZOOM = 16;
+const LOCATE_TIMEOUT_MS = 10_000;
+
+const TEXT = {
+  start: 'Tap the building on the map',
+  startDetail: 'Zoom or drag to find it first',
+  closer: 'Closer now. Tap the building',
+  placed: 'Drag the pin, or tap again, to adjust it',
+  noLocation: "Couldn't get your location. Find it on the map instead.",
+  fix: 'Tap the place, then "Report a problem"',
+  abroad: "You're outside Ghana. Find it on the map instead.",
+};
 
 const EXAMPLE_POST_CURL = `curl -X POST "${API_URL}/v1/suggestions" -H "content-type: application/json" -d '{"name":"…","category":"health.pharmacy","location":{"lat":5.6,"lng":-0.2},"basis":"visited"}'`;
+
+const osmEditorUrl = ({ lat, lng }: LngLat) =>
+  `https://www.openstreetmap.org/edit?editor=id#map=19/${lat.toFixed(6)}/${lng.toFixed(6)}`;
 
 export function setUpAddPlace(playground: Playground, restoreView: () => void) {
   const { map, state, one } = playground;
@@ -42,6 +57,9 @@ export function setUpAddPlace(playground: Playground, restoreView: () => void) {
   const hint = one<HTMLElement>('[data-hint]');
   const duplicates = one<HTMLElement>('[data-dupes]');
   const addPin: Marker = createPin(playground.gl);
+  const locateButton = one<HTMLButtonElement>('[data-add-locate]');
+  const error = one<HTMLElement>('[data-add-error]');
+  let placed = false;
   let whereController: AbortController | undefined;
   let duplicateController: AbortController | undefined;
   let pinTimer: ReturnType<typeof setTimeout>;
@@ -68,7 +86,7 @@ export function setUpAddPlace(playground: Playground, restoreView: () => void) {
   async function checkDuplicates() {
     const name = nameInput().value.trim();
 
-    if (name.length < 2) {
+    if (!placed || name.length < 2) {
       duplicates.hidden = true;
       return;
     }
@@ -109,7 +127,7 @@ export function setUpAddPlace(playground: Playground, restoreView: () => void) {
       const area = await response.json();
       where.textContent = areaLine(area) || (area.region ? area.region.name : 'Outside Ghana');
     } catch (error) {
-      if ((error as Error).name !== 'AbortError') where.textContent = 'Drag the pin onto the entrance';
+      if ((error as Error).name !== 'AbortError') where.textContent = 'Pin placed';
     }
 
     scheduleDuplicateCheck();
@@ -117,26 +135,96 @@ export function setUpAddPlace(playground: Playground, restoreView: () => void) {
 
   function pinMoved() {
     const point = addPin.getLngLat();
-    one('[data-add-coords]').textContent = `${point.lat.toFixed(6)}, ${point.lng.toFixed(6)}`;
+    const line = one('[data-add-coords]');
+    line.textContent = `${point.lat.toFixed(6)}, ${point.lng.toFixed(6)}`;
+    line.classList.remove('area');
 
     clearTimeout(pinTimer);
     pinTimer = setTimeout(() => describePinSpot(point), PIN_SETTLE_MS);
   }
 
-  function showHint() {
-    hint.textContent = 'Drag the pin, or tap the map to move it';
+  function showHint(text: string) {
+    hint.textContent = text;
     hint.hidden = false;
   }
 
-  // Straight down and close in: easier to put the pin on the right building.
-  function dropPinAtCenter() {
-    const center = map.getCenter();
+  function describeStep(title: string, detail: string) {
+    one('[data-add-where]').textContent = title;
+    const line = one('[data-add-coords]');
+    line.textContent = detail;
+    line.classList.add('area');
+  }
 
-    addPin.setLngLat(center).addTo(map);
+  function clearPin() {
+    whereController?.abort();
+    clearTimeout(pinTimer);
+    addPin.remove();
+    placed = false;
+    locateButton.hidden = !navigator.geolocation;
+    describeStep(TEXT.start, TEXT.startDetail);
+    showHint(TEXT.start);
+  }
+
+  function closeInOn(center: Parameters<Marker['setLngLat']>[0]) {
     map.easeTo({ center, zoom: Math.max(map.getZoom(), CLOSE_IN_ZOOM), pitch: 0, bearing: 0, duration: 900 });
   }
 
+  function placePin(point: Parameters<Marker['setLngLat']>[0]) {
+    addPin.setLngLat(point).addTo(map);
+    placed = true;
+    error.hidden = true;
+    locateButton.hidden = true;
+    describeStep('Looking up the area…', '');
+    showHint(TEXT.placed);
+    pinMoved();
+  }
+
+  function tapped(point: Parameters<Marker['setLngLat']>[0]) {
+    if (placed || map.getZoom() >= BUILDING_ZOOM) {
+      placePin(point);
+      return;
+    }
+
+    closeInOn(point);
+    describeStep(TEXT.closer, '');
+    showHint(TEXT.closer);
+  }
+
+  function goToPosition({ coords }: GeolocationPosition) {
+    locateButton.disabled = false;
+    if (state.mode !== 'add' || placed) return;
+
+    const position: [number, number] = [coords.longitude, coords.latitude];
+
+    if (!map.getMaxBounds()?.contains(position)) {
+      describeStep(TEXT.start, TEXT.abroad);
+      return;
+    }
+
+    closeInOn(position);
+    describeStep(TEXT.closer, '');
+    showHint(TEXT.closer);
+  }
+
+  function locate() {
+    locateButton.disabled = true;
+    navigator.geolocation.getCurrentPosition(
+      goToPosition,
+      () => {
+        locateButton.disabled = false;
+        if (!placed) describeStep(TEXT.start, TEXT.noLocation);
+      },
+      { enableHighAccuracy: true, timeout: LOCATE_TIMEOUT_MS },
+    );
+  }
+
+  function lookedUpSpot() {
+    return one<HTMLElement>('[data-where]').hidden ? undefined : playground.pin.getLngLat();
+  }
+
   function open() {
+    const spot = lookedUpSpot();
+
     enterForm(playground, 'add', {
       title: 'Add a place',
       subtitle: 'Something missing? Put it on the map.',
@@ -145,19 +233,23 @@ export function setUpAddPlace(playground: Playground, restoreView: () => void) {
     });
     form.hidden = false;
     done.hidden = true;
-    showHint();
+    error.hidden = true;
     categorySelect().value = CATEGORY_FOR_KIND[state.kind] ?? 'religion.church';
 
-    dropPinAtCenter();
-    pinMoved();
-    nameInput().focus({ preventScroll: true });
+    clearPin();
+
+    if (spot) {
+      closeInOn(spot);
+      placePin(spot);
+    }
   }
 
   function close() {
     leaveForm(playground);
     form.hidden = true;
     done.hidden = true;
-    addPin.remove();
+    clearPin();
+    hint.hidden = true;
     restoreView();
   }
 
@@ -166,10 +258,7 @@ export function setUpAddPlace(playground: Playground, restoreView: () => void) {
     duplicates.hidden = true;
     form.hidden = false;
     done.hidden = true;
-    addPin.setLngLat(map.getCenter()).addTo(map);
-    hint.hidden = false;
-    pinMoved();
-    nameInput().focus({ preventScroll: true });
+    clearPin();
   }
 
   function suggestionBody() {
@@ -201,6 +290,7 @@ export function setUpAddPlace(playground: Playground, restoreView: () => void) {
 
   function showSent(id: string) {
     one('[data-done-url]').textContent = `GET /v1/suggestions/${id}`;
+    one<HTMLAnchorElement>('[data-done-osm]').href = osmEditorUrl(addPin.getLngLat());
     form.hidden = true;
     done.hidden = false;
     addPin.remove();
@@ -209,8 +299,12 @@ export function setUpAddPlace(playground: Playground, restoreView: () => void) {
 
   async function submit(event: SubmitEvent) {
     event.preventDefault();
-    const error = one<HTMLElement>('[data-add-error]');
     error.hidden = true;
+
+    if (!placed) {
+      showError(error, 'Tap the map to show where it is.');
+      return;
+    }
 
     if (value('name').length < 2) {
       showError(error, 'Give the place its name, as on the sign.');
@@ -238,18 +332,18 @@ export function setUpAddPlace(playground: Playground, restoreView: () => void) {
   categorySelect().addEventListener('change', scheduleDuplicateCheck);
   form.addEventListener('submit', submit);
 
+  locateButton.addEventListener('click', locate);
+  one('[data-add-fix]').addEventListener('click', () => {
+    close();
+    showHint(TEXT.fix);
+    one('[data-subtitle]').textContent = TEXT.fix;
+  });
   one('[data-add-open]').addEventListener('click', () => (state.mode === 'add' ? close() : open()));
   one('[data-add-cancel]').addEventListener('click', close);
   one('[data-add-close]').addEventListener('click', close);
   one('[data-add-again]').addEventListener('click', startAnother);
 
-  // A tap on the map while adding moves the pin there.
-  return {
-    movePinTo(point: Parameters<Marker['setLngLat']>[0]) {
-      addPin.setLngLat(point);
-      pinMoved();
-    },
-  };
+  return { movePinTo: tapped };
 }
 
 export type AddPlace = ReturnType<typeof setUpAddPlace>;

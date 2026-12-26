@@ -23,7 +23,11 @@
   white-space: nowrap;
   cursor: pointer;
   transition: font-weight 0.2s;
-  -webkit-tap-highlight-color: transparent;
+}
+@media (pointer: coarse) {
+  .segmented-tab {
+    height: 44px;
+  }
 }
 .segmented-tab[data-active] {
   font-weight: 600;

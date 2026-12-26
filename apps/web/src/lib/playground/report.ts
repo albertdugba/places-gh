@@ -59,6 +59,7 @@ export function setUpReport(playground: Playground, restoreView: () => void) {
   const error = one<HTMLElement>('[data-report-error]');
   const pin: Marker = createPin(playground.gl);
   let place: Place | undefined;
+  let moved = false;
 
   const field = <T extends HTMLElement>(name: string) => form.elements.namedItem(name) as unknown as T;
   const value = (name: string) => field<HTMLInputElement>(name).value.trim();
@@ -69,13 +70,23 @@ export function setUpReport(playground: Playground, restoreView: () => void) {
     one('[data-report-coords]').textContent = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
   }
 
+  function pinMoved() {
+    moved = true;
+    error.hidden = true;
+    one('[data-report-spot]').textContent = 'New spot';
+    showPinSpot();
+  }
+
   function placePin(current: Place) {
     const { lat, lng } = current.location;
+
+    moved = false;
+    one('[data-report-spot]').textContent = 'The pin is where we have it now. Move it to where it really is';
 
     pin.setLngLat([lng, lat]).addTo(map);
     showPinSpot();
     map.easeTo({ center: [lng, lat], zoom: Math.max(map.getZoom(), CLOSE_IN_ZOOM), pitch: 0, bearing: 0 });
-    hint.textContent = 'Drag the pin to the entrance, or tap the map';
+    hint.textContent = 'Drag the pin, or tap the map, to where it really is';
     hint.hidden = false;
   }
 
@@ -157,6 +168,7 @@ export function setUpReport(playground: Playground, restoreView: () => void) {
     if (chosen === 'wrong_category' && field<HTMLSelectElement>('category').value === place.category) {
       return 'Pick the type it really is.';
     }
+    if (chosen === 'wrong_location' && !moved) return 'Move the pin to where it really is.';
     if (chosen === 'other' && !value('note')) return "Say what's wrong.";
   }
 
@@ -211,7 +223,7 @@ export function setUpReport(playground: Playground, restoreView: () => void) {
     if ((event.target as HTMLInputElement).name === 'issue') showFieldsFor(issue());
   });
   form.addEventListener('submit', submit);
-  pin.on('dragend', showPinSpot);
+  pin.on('dragend', pinMoved);
   one('[data-report-cancel]').addEventListener('click', close);
   one('[data-report-close]').addEventListener('click', close);
 
@@ -223,7 +235,7 @@ export function setUpReport(playground: Playground, restoreView: () => void) {
       if (issue() !== 'wrong_location') return;
 
       pin.setLngLat(point);
-      showPinSpot();
+      pinMoved();
     },
   };
 }
