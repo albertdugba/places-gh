@@ -12,7 +12,7 @@ interface Props {
   image?: string;
 }
 
-const { title, description, image = '/og.png?v=9' } = Astro.props;
+const { title, description, image = '/og.png?v=10' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = new URL(image, Astro.site);
 
