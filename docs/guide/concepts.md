@@ -19,6 +19,12 @@ Ghana's administrative hierarchy is attached to every place by a point-in-polygo
 
 You can filter any list by `region=`, `district=`, `locality=` or `neighbourhood=` (id or slug). `GET /v1/where?lat=&lng=` resolves a raw point to its area.
 
+Every place carries three ways to find it:
+
+- **`address`**: a line to show people, such as `Airport Residential Area, Ayawaso West, Greater Accra`. It starts with the street where one is mapped. It is built from the nearest named areas, so treat it as a guide, not an official postal address.
+- **`plus_code`**: an [Open Location Code](https://plus.codes) such as `6CQXGQWM+JR`, accurate to about 14 m. Paste it into Google Maps to find the pin.
+- **`directions_url`**: opens directions to the pin in Google Maps.
+
 Some places also carry a **`digital_address`** — a [GhanaPostGPS](https://ghanapostgps.com) code like `GA-183-8164`.
 
 ## Confidence and verification

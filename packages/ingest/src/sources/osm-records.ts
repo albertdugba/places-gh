@@ -21,7 +21,7 @@ function splitValues(value: string | undefined): string[] | undefined {
   return parts?.length ? parts : undefined;
 }
 
-// Contact and accessibility details any OSM place can carry, under either the
+// Street, contact and accessibility details any OSM place can carry, under either the
 // plain key or a `contact:` prefix. Phone and email can be lists, so they're
 // arrays; website stays a single URL.
 export function commonAttributes(tags: Tags): Record<string, unknown> {
@@ -30,6 +30,11 @@ export function commonAttributes(tags: Tags): Record<string, unknown> {
   const email = splitValues(tags.email ?? tags['contact:email']);
   const website = splitValues(tags.website ?? tags['contact:website']);
 
+  const street = tags['addr:street']?.trim();
+  const houseNumber = tags['addr:housenumber']?.trim();
+
+  if (street) common.street = street;
+  if (street && houseNumber) common.house_number = houseNumber;
   if (phone) common.phone = phone;
   if (email) common.email = email;
   if (website) common.website = website[0];

@@ -28,7 +28,12 @@ function institutionOf(place: Place): Institution | null {
 }
 
 const textHtml = (place: Place) =>
-  `<div class="bubble-head"><span class="bubble-category" style="background:${colorFor(place.category, 'dark')}" aria-hidden="true">${svgOf(iconFor(place.category))}</span><div class="txt"><strong>${escapeHtml(place.display_name ?? place.name)}</strong><span>${escapeHtml(detailLine(place))}</span><em>${escapeHtml(areaLine(place.area))}</em></div></div>`;
+  `<div class="bubble-head"><span class="bubble-category" style="background:${colorFor(place.category, 'dark')}" aria-hidden="true">${svgOf(iconFor(place.category))}</span><div class="txt"><strong>${escapeHtml(place.display_name ?? place.name)}</strong><span>${escapeHtml(detailLine(place))}</span><em>${escapeHtml(place.address ?? areaLine(place.area))}</em></div></div>`;
+
+const addressHtml = (place: Place) =>
+  place.plus_code
+    ? `<div class="bubble-codes">Plus Code <b>${escapeHtml(place.plus_code)}</b><span class="dot">·</span><a href="${escapeHtml(place.directions_url)}" target="_blank" rel="noopener">Directions</a></div>`
+    : '';
 
 const codesHtml = (place: Place) => {
   const inst = institutionOf(place);
@@ -112,6 +117,7 @@ export function showPlace(playground: Playground, place: Place) {
       '<button type="button" class="bubble-close" data-bubble-close aria-label="Close place details">×</button>' +
         imageHtml(place) +
         textHtml(place) +
+        addressHtml(place) +
         codesHtml(place) +
         moreHtml(),
     )

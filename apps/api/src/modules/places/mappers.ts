@@ -1,4 +1,6 @@
 import { branchLabel, type Denomination } from '@placesgh/categories';
+import { plusCode } from '../../lib/plus-code';
+import { addressLine } from './address';
 import type { getPlace, PlaceRow } from './repository';
 
 type PlaceDetailRow = NonNullable<Awaited<ReturnType<typeof getPlace>>>;
@@ -21,6 +23,18 @@ function toArea(row: PlaceRow) {
   };
 }
 
+const toAddress = (row: PlaceRow) =>
+  addressLine({
+    street: row.attributes.street as string | undefined,
+    houseNumber: row.attributes.house_number as string | undefined,
+    neighbourhood: row.neighbourhoodName,
+    locality: row.localityName && row.localityType ? { name: row.localityName, type: row.localityType } : null,
+    district: row.districtName,
+    region: row.regionName,
+  });
+
+const directionsUrl = ({ lat, lng }: PlaceRow) => `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+
 export function toPlace(row: PlaceRow) {
   return {
     id: row.id,
@@ -30,7 +44,10 @@ export function toPlace(row: PlaceRow) {
     category: row.category,
     location: { lat: row.lat, lng: row.lng },
     area: toArea(row),
+    address: toAddress(row),
     digital_address: row.digitalAddress,
+    plus_code: plusCode(row.lat, row.lng),
+    directions_url: directionsUrl(row),
     attributes: row.attributes,
     image: row.image
       ? {
