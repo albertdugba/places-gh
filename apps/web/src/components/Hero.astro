@@ -1,420 +1,120 @@
 ---
-import branch from 'lucide-static/icons/git-branch.svg?raw';
-import { GITHUB_URL } from '../config';
-import stats from '../data/stats.json';
+import { DOCS_URL } from '../config';
+import coverage from '../data/coverage.json';
 import { formatCount } from '../lib/format';
 import LiveMap from './LiveMap.astro';
 
-const githubMark = `<svg viewBox="0 0 16 16" width="17" height="17" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 012-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>`;
-
-type View = [count: string, label: string];
-
-const view = (count: number, label: string): View => [formatCount(count), label];
-
-const { parts } = stats;
-
-// Each cell shows a total, then turns through two of its parts. All real counts.
-const strip: View[][] = [
-  [view(stats.schools, 'schools'), view(parts.shs, 'senior high schools'), view(parts.universities, 'universities')],
-  [view(stats.churches + stats.mosques, 'churches & mosques'), view(stats.churches, 'churches'), view(stats.mosques, 'mosques')],
-  [view(stats.banking, 'banks & ATMs'), view(parts.banks, 'bank branches'), view(parts.atms, 'ATMs')],
-  [view(stats.health, 'health facilities'), view(parts.hospitals, 'hospitals'), view(parts.pharmacies, 'pharmacies')],
-  [view(stats.public, 'public services'), view(parts.police, 'police stations'), view(parts.courts, 'courts')],
-  [view(stats.tourism, 'hotels & sights'), view(parts.hotels, 'hotels'), view(parts.heritage, 'heritage sites')],
-];
-const categories = ['Education', 'Worship', 'Banking', 'Health', 'Public services', 'Tourism'];
+const INSTALL = 'npm i @placesgh/sdk';
 ---
 
-
-<div class="hero">
-  <div class="wrap inner">
-    <div class="copy">
-      <a class="oss" href={GITHUB_URL}>
-        <span class="icon" set:html={branch} />
-        <b>Open source</b>
-        <span class="lic">MIT code · ODbL data</span>
-        <span class="go" aria-hidden="true">↗</span>
-      </a>
+<section class="hero" data-tone="gold">
+  <div class="wrap grid">
+    <div class="intro">
       <h1>Ghana's places, in one open API.</h1>
-      <p class="sub">Build with location data for schools, hospitals, banks and more. Search by name, find places nearby, and filter by region or district.</p>
+      <p class="lead">
+        {formatCount(coverage.total)} schools, hospitals, banks, churches and more. Search by name, sort by distance, filter by
+        district.
+      </p>
       <div class="cta">
-        <a class="btn primary star" href={GITHUB_URL}>
-          <span class="gh" set:html={githubMark} />
-          Star on GitHub
-        </a>
+        <a class="btn primary" href={DOCS_URL}>Read the docs</a>
+        <button type="button" class="btn install" data-install={INSTALL}>
+          <code>{INSTALL}</code>
+          <span data-label>Copy</span>
+        </button>
       </div>
-      <p class="made">Built in Ghana, by a Ghanaian developer — for developers.</p>
     </div>
-    <figure class="map">
-      <div class="map-frame">
-        <LiveMap />
-      </div>
-    </figure>
+    <div class="map"><LiveMap /></div>
   </div>
-  <div class="wrap snapshot">
-    <div class="snapshot-heading">
-      <div>
-        <h2>Places in the dataset</h2>
-      </div>
-      <a href="#data">Explore the data <span aria-hidden="true">↗</span></a>
-    </div>
-    <ul class="strip" aria-label="What's in PlacesGH" data-strip>
-      {
-        strip.map((views, index) => (
-          <li data-views={JSON.stringify(views)} aria-label={views.map(([count, label]) => `${count} ${label}`).join(', ')}>
-            <small aria-hidden="true">{categories[index]}</small>
-            <b aria-hidden="true">{views[0]![0]}</b>
-            <span class="stat-label" aria-hidden="true">{views[0]![1]}</span>
-          </li>
-        ))
-      }
-    </ul>
-  </div>
-</div>
+</section>
 
 <script>
-  import { formatCount } from '../lib/format';
+  const COPIED_FOR_MS = 1400;
 
-  // The strip counts up when it comes into view, then each cell turns through
-  // its parts, one cell after another like a wave. Letters morph with remold.
-  type View = [count: string, label: string];
+  const button = document.querySelector<HTMLButtonElement>('[data-install]')!;
+  const label = button.querySelector<HTMLElement>('[data-label]')!;
 
-  type Cell = { item: HTMLElement; count: HTMLElement; label: HTMLElement; views: View[]; shown: number; hovered: boolean };
-
-  const COUNT_UP_STEPS = [0.18, 0.52, 0.86];
-  const COUNT_UP_STAGGER_MS = 90;
-  const COUNT_UP_STEP_MS = 40;
-  const WAVE_INTERVAL_MS = 1100;
-
-  const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-
-  let morphText: typeof import('@remold-ui/dom').morphText;
-  let inView = false;
-
-  function toCell(item: HTMLElement): Cell {
-    return {
-      item,
-      count: item.querySelector('b')!,
-      label: item.querySelector('.stat-label')!,
-      views: JSON.parse(item.dataset.views ?? '[]') as View[],
-      shown: 0,
-      hovered: false,
-    };
+  async function copyInstall() {
+    await navigator.clipboard.writeText(button.dataset.install!);
+    label.textContent = 'Copied';
+    setTimeout(() => {
+      label.textContent = 'Copy';
+    }, COPIED_FOR_MS);
   }
 
-  function trackHover(cell: Cell) {
-    cell.item.addEventListener('pointerenter', () => {
-      cell.hovered = true;
-    });
-    cell.item.addEventListener('pointerleave', () => {
-      cell.hovered = false;
-    });
-  }
-
-  async function countUp(cell: Cell, index: number) {
-    const [finalCount] = cell.views[0]!;
-    const total = Number(finalCount.replaceAll(',', ''));
-
-    cell.count.textContent = '0';
-    await wait(index * COUNT_UP_STAGGER_MS);
-
-    for (const share of COUNT_UP_STEPS) {
-      await morphText(cell.count, formatCount(Math.round(total * share)));
-      await wait(COUNT_UP_STEP_MS);
-    }
-
-    await morphText(cell.count, finalCount);
-  }
-
-  async function showNextView(cell: Cell) {
-    cell.shown = (cell.shown + 1) % cell.views.length;
-    const [count, label] = cell.views[cell.shown]!;
-
-    cell.item.classList.toggle('part', cell.shown !== 0);
-    await Promise.all([morphText(cell.count, count), morphText(cell.label, label)]);
-  }
-
-  async function wave(cells: Cell[]) {
-    for (let turn = 0; ; ) {
-      await wait(WAVE_INTERVAL_MS);
-      if (document.hidden || !inView) continue;
-
-      const cell = cells[turn % cells.length]!;
-      turn += 1;
-
-      if (!cell.hovered) await showNextView(cell);
-    }
-  }
-
-  async function animate(cells: Cell[]) {
-    ({ morphText } = await import('@remold-ui/dom'));
-
-    await Promise.all(cells.map(countUp));
-    await wave(cells);
-  }
-
-  function startWhenVisible(strip: HTMLElement, cells: Cell[]) {
-    let started = false;
-
-    new IntersectionObserver(([entry]) => {
-      inView = !!entry?.isIntersecting;
-
-      if (inView && !started) {
-        started = true;
-        animate(cells).catch(() => {});
-      }
-    }).observe(strip);
-  }
-
-  const strip = document.querySelector<HTMLElement>('[data-strip]');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (strip && !reducedMotion) {
-    const cells = [...strip.querySelectorAll<HTMLElement>('li')].map(toCell);
-
-    cells.forEach(trackHover);
-    startWhenVisible(strip, cells);
-  }
+  button.addEventListener('click', () => copyInstall().catch(() => {}));
 </script>
-
 
 <style>
   .hero {
-    position: relative;
-    overflow: hidden;
+    padding-block: calc(86px + clamp(0.75rem, 1.4vw, 1.25rem)) clamp(2.5rem, 4vw, 3.5rem);
+    overflow-x: clip;
+    background: var(--sun);
+    color: var(--sun-ink);
   }
-  /* A soft neutral wash adds depth behind the map. */
-  .hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background:
-      radial-gradient(42% 52% at 76% 38%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
-      radial-gradient(60% 40% at 50% -8%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 72%);
-  }
-  :global([data-theme="light"]) .hero::before {
-    background:
-      radial-gradient(42% 52% at 76% 38%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%),
-      radial-gradient(60% 40% at 50% -8%, color-mix(in srgb, var(--accent) 6%, transparent), transparent 72%);
-  }
-  .hero > .wrap {
-    position: relative;
-    z-index: 1;
-  }
-  .inner {
-    position: relative;
-    z-index: 1;
+  .grid {
     display: grid;
-    grid-template-columns: 0.92fr 1.08fr;
-    gap: 2.5rem;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
     align-items: center;
-    min-height: min(72vh, 700px);
-    padding-block: clamp(2.5rem, 6vw, 4.5rem) 2.5rem;
   }
   h1 {
-    max-width: 12ch;
-    font-weight: 500;
+    font-size: clamp(3.25rem, 7.4vw, 7rem);
+    line-height: 0.9;
+    color: inherit;
   }
-  /* The open-source line above the heading: one quiet link to the repo. */
-  .oss {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    margin-bottom: 1.6rem;
-    padding: 0.4rem 0.85rem 0.4rem 0.6rem;
-    border: 1px solid var(--card-line-strong);
-    border-radius: 999px;
-    font-family: var(--mono);
-    font-size: 0.74rem;
-    color: var(--muted);
-    text-decoration: none;
-    transition: border-color 0.15s ease, color 0.15s ease;
-  }
-  .oss:hover {
-    border-color: var(--accent);
-    color: var(--text);
-  }
-  .oss .icon {
-    display: grid;
-    place-items: center;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--accent) 18%, transparent);
-    color: var(--accent);
-  }
-  .oss .icon :global(svg) {
-    width: 13px;
-    height: 13px;
-  }
-  :global([data-theme="light"]) .oss .icon {
-    background: #e2f1e8;
-    color: #006b3f;
-  }
-  .oss b {
-    font-weight: 500;
-    color: var(--hi);
-  }
-  .oss .lic {
-    padding-left: 0.6rem;
-    border-left: 1px solid var(--card-line-strong);
-  }
-  .oss .go {
-    color: var(--accent);
-    transition: transform 0.15s ease;
-  }
-  .oss:hover .go {
-    transform: translate(2px, -2px);
+  .lead {
+    max-width: 42ch;
+    margin: 1.75rem 0 0;
+    font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+    line-height: 1.5;
   }
   .cta {
     display: flex;
     flex-wrap: wrap;
     gap: 0.6rem;
-    margin-top: 2.25rem;
+    margin-top: 2rem;
   }
-  .cta .star .gh {
-    display: inline-flex;
+  .btn {
+    border-color: var(--sun-ink);
+    color: var(--sun-ink);
   }
-  .cta .star .gh :global(svg) {
-    display: block;
-    width: 17px;
-    height: 17px;
+  .btn.primary {
+    background: var(--sun-ink);
+    color: #fff;
   }
-  /* A quiet line of credit under the buttons. */
-  .made {
-    margin: 1.4rem 0 0;
-    font-family: var(--mono);
-    font-size: 0.76rem;
-    letter-spacing: 0.01em;
-    color: var(--muted);
+  @media (hover: hover) and (pointer: fine) {
+    .btn.primary:hover {
+      background: #3a301d;
   }
-  .made::before {
-    content: "";
-    display: inline-block;
-    width: 18px;
-    height: 4px;
-    margin-right: 0.6rem;
-    vertical-align: middle;
-    border-radius: 2px;
-    background: linear-gradient(to right, #ce1126 0 33.33%, #e5b800 33.33% 66.66%, #006b3f 66.66%);
+  }
+  .install {
+    gap: 0.9rem;
+    padding-inline: 1.1rem;
+    background: none;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .install:hover {
+      background: rgb(23 18 10 / 0.08);
+  }
+  }
+  .install code {
+    font-weight: 500;
   }
   .map {
-    margin: 0;
-    padding: 1rem 2.5rem;
-    animation: rise 1.1s var(--ease) both;
-  }
-  .map-frame {
-    position: relative;
-    max-width: 560px;
+    width: min(100%, calc((100svh - 130px) * 0.7));
     margin-inline: auto;
   }
-  .snapshot {
-    padding-top: 1.5rem;
-  }
-  .snapshot-heading {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1.1rem;
-  }
-  .snapshot-heading h2 {
-    margin: 0;
-    color: var(--hi);
-    font-size: 1rem;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-  }
-  .snapshot-heading a {
-    color: var(--text);
-    font: 0.75rem/1.4 var(--mono);
-    text-decoration: none;
-  }
-  .snapshot-heading a:hover { color: var(--accent); }
-  .snapshot-heading a span { color: var(--accent); }
-  :global([data-theme="light"]) .snapshot-heading a span { color: #006b3f; }
-  .strip {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 1px;
-    border-block: 1px solid var(--line);
-    background: var(--line);
-    font-family: var(--mono);
-    font-size: 0.8rem;
-    color: var(--muted);
-  }
-  .strip li {
-    display: grid;
-    align-content: start;
-    gap: 0.4rem;
-    min-width: 0;
-    min-height: 120px;
-    padding: 1rem;
-    background: var(--bg);
-    cursor: default;
-  }
-  .strip small {
-    min-width: 0;
-    margin-bottom: 0.45rem;
-    font: 500 0.7rem/1.25 var(--mono);
-    color: var(--muted);
-  }
-  .strip b {
-    font-family: var(--sans);
-    font-size: clamp(1.55rem, 2.3vw, 2rem);
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-    color: var(--hi);
-  }
-  .strip b,
-  .strip b :global(*) {
-    font-weight: 650;
-    font-variant-numeric: tabular-nums;
-    color: var(--hi);
-  }
-  @media (max-width: 1100px) {
-    .strip {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-  @media (max-width: 560px) {
-    .strip {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      font-size: 0.74rem;
-    }
-  }
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
+  .btn:focus-visible {
+    outline-color: var(--sun-ink);
   }
   @media (max-width: 900px) {
-    .inner {
-      grid-template-columns: 1fr;
-      min-height: 0;
-      gap: 1rem;
-      padding-block: 2rem 0.5rem;
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
     }
     .map {
-      order: 2;
-      padding: 0;
-      margin-top: 0.5rem;
-    }
-    /* A big still map that bleeds past the edges and fades out at the bottom:
-       the hero clips the sides, the mask hides the rest. */
-    .map-frame {
-      max-width: none;
-      width: 124%;
-      margin-inline: -12%;
-      -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 62%, transparent 94%);
-      mask-image: linear-gradient(to bottom, #000 0, #000 62%, transparent 94%);
+      width: min(100%, 520px);
     }
   }
 </style>

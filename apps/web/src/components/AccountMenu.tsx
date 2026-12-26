@@ -1,30 +1,20 @@
 import { Menu } from '@base-ui/react/menu';
-import { useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { authClient } from '../lib/auth-client';
 import './account-menu.css';
 
 type User = { name?: string | null; email?: string | null; image?: string | null };
 
-export default function AccountMenu() {
-  const [user, setUser] = useState<User | null | undefined>(undefined);
+type Props = { children?: ReactNode };
+
+export default function AccountMenu({ children }: Props) {
+  const [user, setUser] = useState<User | null>(null);
 
   useEffect(() => {
     authClient.getSession().then(({ data }) => setUser(data?.user ?? null));
   }, []);
 
-  if (user === undefined) return null;
-
-  if (user === null) {
-    return (
-      <button
-        className="btn primary account-cta"
-        type="button"
-        onClick={() => authClient.signIn.social({ provider: 'github', callbackURL: `${window.location.origin}/keys` })}
-      >
-        Get API keys
-      </button>
-    );
-  }
+  if (!user) return children;
 
   const label = user.name || user.email || 'Account';
   const initial = (label.trim()[0] ?? '?').toUpperCase();

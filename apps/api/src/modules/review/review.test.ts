@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
 import type { PendingReport, PendingSuggestion } from '@placesgh/db';
+import { test } from 'vitest';
 import { isMaintainer, parseCommand } from './commands';
 import { quoteSafe, reportIssue, suggestionIssue } from './issues';
 

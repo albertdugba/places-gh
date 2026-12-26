@@ -41,6 +41,40 @@ const WORSHIP: PathRule[] = [
   { any: ['muslim_place_of_worship'], category: 'religion.mosque' },
 ];
 
+const COWORKING_BRANDS = ['regus', 'africaworks', 'workshed', 'servcorp', 'impact hub', 'hapaspace', 'ispace'];
+
+const COWORKING_WORDS = [
+  'coworking',
+  'co-working',
+  'co working',
+  'workspace',
+  'work space',
+  'hot desk',
+  'hotdesk',
+  'serviced office',
+  'shared office',
+];
+
+const COWORKING_PATHS = [
+  'professional_service',
+  'real_estate_service',
+  'rental_service',
+  'corporate_or_business_office',
+  'office',
+  'cafe',
+];
+
+function classifyCoworking(path: string, name: string): string | null {
+  const lower = name.toLowerCase();
+
+  if (COWORKING_BRANDS.some((brand) => lower.includes(brand))) return 'business.coworking';
+  if (COWORKING_PATHS.some((segment) => path.includes(segment)) && COWORKING_WORDS.some((word) => lower.includes(word))) {
+    return 'business.coworking';
+  }
+
+  return null;
+}
+
 const EDUCATION_AND_PUBLIC: PathRule[] = [
   { any: ['child_care_and_day_care'], category: 'education.childcare' },
   { any: ['nursing_school'], category: 'education.college.nursing' },
@@ -138,5 +172,8 @@ export function classifyOverture(path: string, name: string): string | null {
 
   if (path.includes('religious_organization')) return classifyReligiousOrganization(name);
 
-  return applyRules(EDUCATION_AND_PUBLIC, path, name) ?? null;
+  const educationOrPublic = applyRules(EDUCATION_AND_PUBLIC, path, name);
+  if (educationOrPublic !== undefined) return educationOrPublic;
+
+  return classifyCoworking(path, name);
 }

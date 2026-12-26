@@ -1,0 +1,38 @@
+# Civic amenities: public facilities communities rely on. `osm` lists the
+# OpenStreetMap tags that map to each (used by the importer).
+- id: civic.library
+  name: Library
+  description: Public, academic and community libraries
+  osm: { amenity: library }
+  attributes:
+    - operator
+    - "operator:type"
+    - access
+    - internet_access
+    - "internet_access:fee"
+    - air_conditioning
+    - toilets
+    - changing_table
+    - level
+    - books
+    - fee
+    - description
+
+- id: civic.toilet
+  name: Public toilet
+  description: Public and paid toilets (the Ghanaian "W.C."), where location matters more than a name
+  osm: { amenity: toilets }
+  attributes:
+    - fee
+    - charge
+    - access
+    - "toilets:disposal"
+    - "toilets:position"
+    - "toilets:handwashing"
+    - changing_table
+    - drinking_water
+    - unisex
+    - male
+    - female
+    - operator
+    - description

@@ -53,7 +53,7 @@
     "build": "tsup",
     "generate": "openapi-typescript http://localhost:3000/openapi.json -o src/openapi.ts",
     "typecheck": "tsc",
-    "test": "tsx --test src/*.test.ts",
+    "test": "vitest run",
     "check:exports": "attw --pack .",
     "prepublishOnly": "pnpm run build"
   },
@@ -64,6 +64,7 @@
     "@arethetypeswrong/cli": "^0.18.6",
     "openapi-typescript": "^7.13.0",
     "tsup": "^9.0.0",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
   }
 }

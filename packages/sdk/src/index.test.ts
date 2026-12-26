@@ -1,5 +1,5 @@
 import { strict as assert } from 'node:assert';
-import { test } from 'node:test';
+import { test } from 'vitest';
 import { createClient, PlacesGHError } from './index';
 
 type Captured = { url: string; headers: Headers };
