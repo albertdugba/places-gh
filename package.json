@@ -9,7 +9,16 @@
   },
   "pnpm": {
     "overrides": {
-      "vite": "7.3.8"
+      "vite": "7.3.8",
+      "drizzle-orm": "0.45.4"
+    },
+    "peerDependencyRules": {
+      "ignoreMissing": [
+        "@prisma/client",
+        "prisma",
+        "mongodb",
+        "@types/better-sqlite3"
+      ]
     }
   },
   "scripts": {

@@ -96,7 +96,10 @@ const examplePlace = {
     locality: { id: 'gh_lc_kmt11z8kscbq', name: 'Accra', type: 'city' },
     neighbourhood: { id: 'gh_lc_ckha142sg6zk', name: 'Korle Dudor' },
   },
+  address: 'Korle Dudor, Accra, Greater Accra',
   digital_address: null,
+  plus_code: '6CQXGQWM+JR',
+  directions_url: 'https://www.google.com/maps/dir/?api=1&destination=5.546559,-0.2154766',
   attributes: { brand: 'Fidelity Bank', operator: 'Fidelity Bank' },
   image: null,
   status: 'active',
@@ -131,12 +134,21 @@ export const PlaceSchema = z
           .openapi({ description: 'Nearest neighbourhood, for places in cities and large towns.' }),
       })
       .openapi('PlaceArea'),
+    address: z.string().nullable().openapi({
+      description:
+        'A line to show people: street where mapped, then neighbourhood, town or district, and region. Made from the nearest named areas, so it is a guide, not an official postal address.',
+    }),
     digital_address: z.string().nullable().openapi({
       description:
         'GhanaPostGPS address (GA-183-8164), where OpenStreetMap mappers or contributors recorded it. Null otherwise: GhanaPostGPS has no open dataset, so we can’t look one up for every place.',
     }),
+    plus_code: z.string().openapi({
+      description:
+        'Open Location Code for the pin, accurate to about 14 m. Works in Google Maps search, offline and without a licence.',
+    }),
+    directions_url: z.string().openapi({ description: 'Opens directions to the pin in Google Maps.' }),
     attributes: z.record(z.string(), z.unknown()).openapi({
-      description: 'Category-specific details: `denomination`, `brand`, `operator`, `opening_hours`…',
+      description: 'Category-specific details: `denomination`, `brand`, `operator`, `opening_hours`, `street`, `house_number`…',
     }),
     image: z
       .object({

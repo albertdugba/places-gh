@@ -23,6 +23,14 @@ test('passes opening_hours and wheelchair through', () => {
   assert.equal(attrs.wheelchair, 'yes');
 });
 
+test('keeps a house number only with its street', () => {
+  assert.deepEqual(commonAttributes({ 'addr:street': 'Oxford Street', 'addr:housenumber': '14' }), {
+    street: 'Oxford Street',
+    house_number: '14',
+  });
+  assert.deepEqual(commonAttributes({ 'addr:housenumber': '14' }), {});
+});
+
 test('returns nothing when there are no contact tags', () => {
   assert.deepEqual(commonAttributes({ amenity: 'bank', name: 'GCB Bank' }), {});
 });

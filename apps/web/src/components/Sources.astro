@@ -7,28 +7,24 @@ const PERCENT = 100;
 
 const sources = [
   {
-    id: 'osm',
     name: 'OpenStreetMap',
     description: 'Mapped by volunteers, and the base of almost every record.',
     licence: 'ODbL 1.0',
     href: 'https://www.openstreetmap.org/copyright',
   },
   {
-    id: 'moh',
     name: 'Ministry of Health facility list',
     description: 'Published on data.gov.gh around 2016.',
     licence: 'CC BY 4.0',
     href: 'https://data.gov.gh/dataset/health-facility-ghana',
   },
   {
-    id: 'overture',
     name: 'Overture Maps',
     description: 'Used to confirm places. On its own, a record stays hidden until someone checks it.',
     licence: 'CDLA Permissive 2.0',
     href: 'https://overturemaps.org/',
   },
   {
-    id: 'bog',
     name: 'Bank of Ghana register',
     description: 'Used to check the names of banks, savings and loans, and microfinance companies. It adds no places itself.',
     licence: 'Reference only',
@@ -36,7 +32,6 @@ const sources = [
   },
 ];
 
-const countOf = (id: string) => coverage.sources.find((source) => source.id === id)?.places ?? 0;
 const mostPlaces = coverage.regions[0]!.places;
 const widthOf = (places: number) => `width: ${((places / mostPlaces) * PERCENT).toFixed(1)}%`;
 ---
@@ -65,7 +60,6 @@ const widthOf = (places: number) => `width: ${((places / mostPlaces) * PERCENT).
               <li>
                 <a href={source.href}>
                   <b>{source.name}</b>
-                  {countOf(source.id) > 0 && <strong>{formatCount(countOf(source.id))}</strong>}
                 </a>
                 <p>
                   {source.description} <span>{source.licence}</span>
@@ -142,9 +136,6 @@ const widthOf = (places: number) => `width: ${((places / mostPlaces) * PERCENT).
   }
   .origin li a {
     display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
     font-size: 1.125rem;
     color: var(--hi);
     text-decoration: none;
@@ -154,9 +145,6 @@ const widthOf = (places: number) => `width: ${((places / mostPlaces) * PERCENT).
       text-decoration: underline;
       text-underline-offset: 4px;
   }
-  }
-  .origin strong {
-    font-variant-numeric: tabular-nums;
   }
   .origin li p {
     margin: 0.3rem 0 0;

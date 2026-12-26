@@ -3,7 +3,7 @@ import { randomBytes } from 'node:crypto';
 const CROCKFORD_BASE32 = '0123456789abcdefghjkmnpqrstvwxyz';
 const ID_LENGTH = 12;
 
-function randomId(length: number): string {
+export function randomId(length: number): string {
   let id = '';
 
   for (const byte of randomBytes(length)) {

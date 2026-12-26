@@ -50,7 +50,7 @@ of it once requests are shed. The API process stayed under half a core.
 | The in-process cache was limited by entries, not size                                                 | 1 MB boundary responses × 500 made-up URLs ≈ 500 MB (calculated)                                      | 32 MB cap                                                               |
 
 With Redis stopped, limits still apply but per process: N instances allow up to
-N times the limit. With Redis frozen, each request is about 200 ms slower.
+N times the limit. With Redis frozen, each request is 0.4 to 0.8 s slower, because each one makes several Redis calls.
 
 ## Connection budget
 
@@ -103,7 +103,7 @@ Every request logs one JSON line: `id`, `method`, `path`, `params` (names only),
 | `status: 500`                          | any sustained             | A bug, or the database is unreachable        |
 | p95 of `ms`                            | over 300 ms for 5 minutes | Early sign of the above                      |
 | `event: redis_down` with no `redis_up` | after 5 minutes           | Limits are per process                       |
-| Every request about 200 ms slower      | —                         | Redis is frozen; no event is logged for this |
+| Every request 0.4 to 0.8 s slower      | —                         | Redis is frozen; no event is logged for this |
 | `/health` from outside                 | 3 failures in a row       | The API or database is down                  |
 | Database CPU, connections, storage     | 70%, 80%, 80%             | Time for a bigger plan                       |
 
