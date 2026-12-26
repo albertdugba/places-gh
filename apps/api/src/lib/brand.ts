@@ -1,10 +1,16 @@
-export const FAVICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+const INK = '#17120a';
+
+const drawMark = (style: string) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <title>PlacesGH</title>
-  <g fill="none" stroke-width="2">
-    <path d="M 4.742 9.5 A 13 13 0 0 1 27.258 9.5" stroke="#ce1126"/>
-    <path d="M 27.258 9.5 A 13 13 0 0 1 27.258 22.5" stroke="#e5b800"/>
-    <path d="M 27.258 22.5 A 13 13 0 0 1 4.742 22.5" stroke="#006b3f"/>
-    <path d="M 4.742 22.5 A 13 13 0 0 1 4.742 9.5" stroke="#e5b800"/>
-  </g>
-  <path d="M17.80 23.20 L13.02 25.32 L9.98 24.30 L10.98 24.27 L11.08 23.44 L10.93 22.78 L10.20 22.51 L9.60 19.28 L10.41 18.08 L10.91 16.01 L11.75 15.27 L11.38 13.19 L10.91 12.78 L11.27 12.22 L10.93 8.84 L10.45 8.28 L10.76 7.15 L17.18 7.43 L18.18 6.66 L18.96 6.85 L18.80 8.23 L20.13 9.16 L20.09 11.25 L19.64 11.62 L20.62 11.79 L20.51 13.32 L20.06 13.68 L21.10 14.95 L20.68 15.28 L20.48 17.43 L20.89 17.85 L20.52 19.26 L21.15 20.37 L22.45 21.34 L21.66 22.29 L19.78 22.32 L17.94 23.12 Z" fill="#111"/>
+  <style>${style}</style>
+  <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2"/>
+  <path d="M16 23.5 C12 18 11 15.5 11 13 A5 5 0 1 1 21 13 C21 15.5 20 18 16 23.5 Z M16 11.1 a1.9 1.9 0 1 0 0 3.8 a1.9 1.9 0 1 0 0 -3.8 Z" fill="currentColor" fill-rule="evenodd"/>
 </svg>`;
+
+const toDataUri = (svg: string) => `data:image/svg+xml,${encodeURIComponent(svg)}`;
+
+export const FAVICON_SVG = drawMark(`svg { color: ${INK}; } @media (prefers-color-scheme: dark) { svg { color: #fff; } }`);
+
+export const LOGO_ON_LIGHT = toDataUri(drawMark(`svg { color: ${INK}; }`));
+
+export const LOGO_ON_DARK = toDataUri(drawMark('svg { color: #fff; }'));

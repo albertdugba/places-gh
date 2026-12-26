@@ -1,9 +1,8 @@
 ---
 import { DOCS_URL, GITHUB_URL } from '../config';
-import stats from '../data/stats.json';
-import Logo from './Logo.astro';
+import coverage from '../data/coverage.json';
 
-const updated = new Date(stats.generated_at).toLocaleDateString('en-GH', {
+const updated = new Date(coverage.generated_at).toLocaleDateString('en-GH', {
   day: 'numeric',
   month: 'long',
   year: 'numeric',
@@ -22,6 +21,9 @@ const columns: { title: string; items: [string, string][] }[] = [
       ['/v1/pharmacies', DOCS_URL],
       ['/v1/markets', DOCS_URL],
       ['/v1/tourism', DOCS_URL],
+      ['/v1/accommodation', DOCS_URL],
+      ['/v1/libraries', DOCS_URL],
+      ['/v1/toilets', DOCS_URL],
     ],
   },
   {
@@ -35,6 +37,8 @@ const columns: { title: string; items: [string, string][] }[] = [
       ['/v1/government', DOCS_URL],
       ['/v1/courts', DOCS_URL],
       ['/v1/telecom', DOCS_URL],
+      ['/v1/fuel-stations', DOCS_URL],
+      ['/v1/workspaces', DOCS_URL],
     ],
   },
   {
@@ -62,7 +66,7 @@ const columns: { title: string; items: [string, string][] }[] = [
 ];
 ---
 
-<footer class="footer">
+<footer class="footer flip" data-tone="dark">
   <div class="wrap">
     <div class="cols">
       {
@@ -72,7 +76,7 @@ const columns: { title: string; items: [string, string][] }[] = [
             <ul>
               {column.items.map(([label, href]) => (
                 <li>
-                  <a href={href}>{label}</a>
+                  <a href={href} class:list={{ path: label.startsWith('/') }}>{label}</a>
                 </li>
               ))}
             </ul>
@@ -81,28 +85,36 @@ const columns: { title: string; items: [string, string][] }[] = [
       }
     </div>
 
-    <!-- A large outlined wordmark in Ghana's colours. -->
-    <div class="wordmark">
-      <Logo />
-      <svg class="mark" viewBox="0 0 1200 210" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-        <defs>
-          <!-- Ghana's flag colours across the wordmark. -->
-          <linearGradient id="markFade" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#ce1126" />
-            <stop offset="0.5" stop-color="#bd8b00" />
-            <stop offset="1" stop-color="#006b3f" />
-          </linearGradient>
-        </defs>
-        <text
-          x="600"
-          y="162"
-          text-anchor="middle"
-          fill="none"
-          stroke="url(#markFade)"
-          stroke-width="2.5"
-          vector-effect="non-scaling-stroke">PlacesGH</text>
-      </svg>
-    </div>
+    <svg class="wordmark" viewBox="0 0 1200 236" aria-hidden="true" data-wordmark>
+      <defs>
+        <g id="wordmark">
+          <g transform="translate(-4 16) scale(6.3)">
+            <circle class="line" cx="16" cy="16" r="14"></circle>
+            <circle class="line" cx="16" cy="16" r="12"></circle>
+            <path class="line" d="M16 23.5 C12 18 11 15.5 11 13 A5 5 0 1 1 21 13 C21 15.5 20 18 16 23.5 Z M16 11.1 a1.9 1.9 0 1 0 0 3.8 a1.9 1.9 0 1 0 0 -3.8 Z"></path>
+          </g>
+          <text class="line word" x="708" y="206" text-anchor="middle">PlacesGH</text>
+        </g>
+        <linearGradient id="flag" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0">
+          <stop offset="0" stop-color="#ff4d5e"></stop>
+          <stop offset="0.5" stop-color="#fbc21a"></stop>
+          <stop offset="1" stop-color="#2fc07f"></stop>
+        </linearGradient>
+        <linearGradient id="depth" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="220">
+          <stop offset="0" stop-color="#fff" stop-opacity="0.045"></stop>
+          <stop offset="1" stop-color="#fff" stop-opacity="0"></stop>
+        </linearGradient>
+        <radialGradient id="glow">
+          <stop offset="0.15" stop-color="#fff"></stop>
+          <stop offset="1" stop-color="#000"></stop>
+        </radialGradient>
+        <mask id="light" maskUnits="userSpaceOnUse" x="-400" y="-400" width="2000" height="1100">
+          <circle cx="860" cy="118" r="380" fill="url(#glow)" data-light></circle>
+        </mask>
+      </defs>
+      <use href="#wordmark" class="quiet"></use>
+      <use href="#wordmark" class="lit" mask="url(#light)"></use>
+    </svg>
 
     <div class="bar">
       <p class="status"><span class="dot"></span> Open data, free to use · updated {updated}</p>
@@ -114,30 +126,62 @@ const columns: { title: string; items: [string, string][] }[] = [
   </div>
 </footer>
 
+<script>
+  const EASE = 0.12;
+  const CLOSE_ENOUGH = 0.5;
+  const REST = { x: 860, y: 118 };
+
+  const wordmark = document.querySelector<SVGSVGElement>('[data-wordmark]')!;
+  const light = wordmark.querySelector<SVGCircleElement>('[data-light]')!;
+  const at = { ...REST };
+
+  let target = REST;
+  let moving = false;
+
+  function step() {
+    at.x += (target.x - at.x) * EASE;
+    at.y += (target.y - at.y) * EASE;
+    light.setAttribute('cx', at.x.toFixed(1));
+    light.setAttribute('cy', at.y.toFixed(1));
+    moving = Math.hypot(target.x - at.x, target.y - at.y) > CLOSE_ENOUGH;
+    if (moving) requestAnimationFrame(step);
+  }
+
+  function moveTo(next: { x: number; y: number }) {
+    target = next;
+    if (moving) return;
+    moving = true;
+    requestAnimationFrame(step);
+  }
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    wordmark.addEventListener('pointermove', (event) => {
+      const box = wordmark.getBoundingClientRect();
+      const scale = wordmark.viewBox.baseVal.width / box.width;
+      moveTo({ x: (event.clientX - box.left) * scale, y: (event.clientY - box.top) * scale });
+    });
+    wordmark.addEventListener('pointerleave', () => moveTo(REST));
+  }
+</script>
+
 <style>
   .footer {
     position: relative;
     overflow: hidden;
     --footer-green: #138a57;
-    background: var(--raise);
-    color: var(--text);
-    border-top: 1px solid var(--line);
+    background: var(--sun-ink);
     padding-block: clamp(2.5rem, 5vw, 4rem) 2rem;
   }
   .cols {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 2rem;
-    margin-top: 0;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
   }
   .col h3 {
     margin: 0 0 1rem;
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--accent);
+    font-size: 1.125rem;
+    color: var(--hi);
   }
   .col ul {
     list-style: none;
@@ -147,40 +191,44 @@ const columns: { title: string; items: [string, string][] }[] = [
     gap: 0.55rem;
   }
   .col a {
-    font-family: var(--mono);
-    font-size: 0.8rem;
-    color: var(--muted);
+    font-size: 0.9375rem;
+    color: #c9c3b6;
     text-decoration: none;
     transition: color 0.15s ease;
   }
-  .col a:hover {
-    color: var(--hi);
+  .col .path {
+    font-family: var(--mono);
+    font-size: 0.875rem;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .col a:hover {
+      color: var(--hi);
+  }
   }
   .wordmark {
-    display: flex;
-    align-items: center;
-    gap: clamp(0.5rem, 1.5vw, 1.5rem);
-    margin: clamp(2rem, 5vw, 3.5rem) 0 clamp(1.5rem, 4vw, 2.5rem);
-  }
-  .wordmark > :global(svg:first-child) {
-    width: clamp(2.5rem, 7vw, 6.5rem);
-    height: auto;
-    flex: none;
-  }
-  /* A big outline of the wordmark; the stroke carries the gradient. */
-  .mark {
     display: block;
-    width: 0;
-    min-width: 0;
-    flex: 1;
-    height: auto;
+    width: 100%;
+    margin-bottom: clamp(1rem, 2.5vw, 2rem);
     overflow: visible;
   }
-  .mark text {
+  .word {
     font-family: var(--sans);
+    font-size: 251px;
+    font-stretch: 78%;
     font-weight: 700;
-    font-size: 200px;
-    letter-spacing: -6px;
+  }
+  .line {
+    vector-effect: non-scaling-stroke;
+  }
+  .quiet {
+    fill: url(#depth);
+    stroke: rgb(255 255 255 / 0.27);
+    stroke-width: 1.25;
+  }
+  .lit {
+    fill: none;
+    stroke: url(#flag);
+    stroke-width: 1.75;
   }
   .bar {
     display: flex;
@@ -197,9 +245,8 @@ const columns: { title: string; items: [string, string][] }[] = [
     gap: 0.55rem;
     margin: 0;
     flex-shrink: 0;
-    font-family: var(--mono);
-    font-size: 0.78rem;
-    color: var(--muted);
+    font-size: 0.875rem;
+    color: #c9c3b6;
   }
   .dot {
     width: 8px;
@@ -211,9 +258,9 @@ const columns: { title: string; items: [string, string][] }[] = [
   .fine {
     margin: 0;
     max-width: 60ch;
-    font-size: 0.78rem;
+    font-size: 0.875rem;
     line-height: 1.5;
-    color: var(--muted);
+    color: #c9c3b6;
   }
   .fine a {
     color: inherit;
@@ -224,6 +271,19 @@ const columns: { title: string; items: [string, string][] }[] = [
     .cols {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.75rem;
+    }
+  }
+  @media (pointer: coarse) {
+    .col ul {
+      gap: 0;
+    }
+    .col a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+    }
+    .fine a {
+      padding-block: 0.75rem;
     }
   }
 </style>

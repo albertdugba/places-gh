@@ -18,6 +18,10 @@
   cursor: pointer;
   outline: none;
 }
+.glass-select-trigger:active {
+  scale: none;
+  opacity: 0.6;
+}
 .glass-select-trigger:focus-visible {
   outline: none;
   border-radius: 8px;
@@ -98,6 +102,12 @@
 }
 .glass-select-item > :last-child {
   grid-column: 2;
+}
+
+@media (pointer: coarse) {
+  .glass-select-item {
+    min-height: 44px;
+  }
 }
 
 .glass-select-check {

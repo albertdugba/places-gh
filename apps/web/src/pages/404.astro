@@ -1,17 +1,37 @@
 ---
 import Footer from '../components/Footer.astro';
 import Nav from '../components/Nav.astro';
+import { DOCS_URL } from '../config';
 import Base from '../layouts/Base.astro';
 ---
 
 <Base title="Page not found · PlacesGH" description="This page doesn't exist.">
-  <Nav />
-  <main id="main" class="wrap" style="padding-block: 8rem; text-align: center">
-    <p class="caption">404</p>
-    <h1 style="font-size: clamp(2rem, 5vw, 3.5rem)">This place isn't on the map.</h1>
-    <p class="body" style="margin-inline: auto">
-      Try the <a href="/">home page</a>, or the API docs to find what you need.
-    </p>
-  </main>
-  <Footer />
+  <div class="page">
+    <Nav />
+    <main id="main" data-tone="white">
+      <p class="caption">404</p>
+      <h1>This place isn't on the map.</h1>
+      <p class="body">Try the <a href="/">home page</a>, or the <a href={DOCS_URL}>API docs</a> to find what you need.</p>
+    </main>
+    <Footer />
+  </div>
 </Base>
+
+<style>
+  .page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+  }
+  main {
+    display: grid;
+    flex: 1;
+    align-content: center;
+    justify-items: center;
+    padding: 8rem 1.5rem 5rem;
+    text-align: center;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+  }
+</style>

@@ -166,13 +166,12 @@ function openListedPlace(playground: Playground, event: MouseEvent) {
 
   // On phones the sheet drops to its peek and the place sits low on the map,
   // so its card fits above it.
-  playground.sheet?.show('peek');
+  showPlace(playground, place);
   playground.map.easeTo({
     center: [place.location.lng, place.location.lat],
     zoom: Math.max(playground.map.getZoom(), 15),
     offset: playground.sheet?.placeOffset() ?? [0, 0],
   });
-  showPlace(playground, place);
 }
 
 // Selects reload at once; typing waits for a pause.

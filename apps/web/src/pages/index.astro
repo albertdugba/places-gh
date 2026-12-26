@@ -1,9 +1,10 @@
 ---
 import ApiConsole from '../components/ApiConsole.astro';
+import Contribute from '../components/Contribute.astro';
+import Covers from '../components/Covers.astro';
 import Footer from '../components/Footer.astro';
 import Hero from '../components/Hero.astro';
 import Nav from '../components/Nav.astro';
-import OpenSource from '../components/OpenSource.astro';
 import Playground from '../components/Playground.astro';
 import Sources from '../components/Sources.astro';
 import Base from '../layouts/Base.astro';
@@ -16,10 +17,11 @@ import Base from '../layouts/Base.astro';
   <Nav />
   <main id="main">
     <Hero />
+    <Covers />
     <ApiConsole />
-    <Sources />
     <Playground />
-    <OpenSource />
+    <Sources />
+    <Contribute />
   </main>
   <Footer />
 </Base>

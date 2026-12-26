@@ -153,6 +153,8 @@ function plainRequests(example: Example) {
   };
 }
 
+const indentOf = (html: string) => html.length - html.trimStart().length;
+
 // display_name is shown only when it differs from name. Built as one string,
 // because whitespace inside <pre> would show.
 function responseHtml(example: Example) {
@@ -165,7 +167,7 @@ function responseHtml(example: Example) {
   return toLines(shown as unknown as Json)
     .map(
       (line, index) =>
-        `<span class="line"${line.group ? ` data-k="${line.group}"` : ''} style="--n: ${index}"><span class="ln">${index + 1}</span>${line.html}</span>`,
+        `<span class="line"${line.group ? ` data-k="${line.group}"` : ''} style="--n: ${index}; --indent: ${indentOf(line.html)}"><span class="ln">${index + 1}</span><span class="pad">${' '.repeat(indentOf(line.html))}</span>${line.html.trimStart()}</span>`,
     )
     .join('');
 }
@@ -197,20 +199,21 @@ const panels = examples.map(toPanel);
 ---
 
 
-<section id="api" class="api">
+<section id="api" class="api" data-tone="white">
   <div class="wrap">
     <div class="head">
       <div>
-        <h2>From request to real places.</h2>
-        <p class="sub">Explore a request and response. Get coordinates, categories, location details and source information in JSON.</p>
+        <h2>Ask for a place, get the whole record.</h2>
+        <p class="sub">Real responses from the API. <span class="point">Point at a line to see what it means and where it came from.</span></p>
       </div>
       <div class="actions">
         <a class="btn primary" href={DOCS_URL}>API reference</a>
         <a class="btn" href={SDK_URL} target="_blank" rel="noopener">TypeScript SDK</a>
+        <a class="btn" href={`${API_HOST}/openapi.json`}>OpenAPI spec</a>
       </div>
     </div>
 
-    <div class="frame ticks console" data-console data-lang="curl">
+    <div class="frame console" data-console data-lang="curl">
       <div class="bar">
         <div class="examples" role="tablist" aria-label="Example requests">
           {
@@ -251,7 +254,7 @@ const panels = examples.map(toPanel);
                 <li data-k="area">
                   <span class="t">Where it is</span>
                   <p class="trail">{trail.map((name) => <span>{name}</span>)}</p>
-                  <p>From official boundaries. Filter with <code>region</code>, <code>district</code> or <code>locality</code>.</p>
+                  <p>Matched to region and district boundaries. Filter with <code>region</code>, <code>district</code> or <code>locality</code>.</p>
                 </li>
                 <li data-k="category">
                   <span class="t">What it is</span>
@@ -409,6 +412,11 @@ const panels = examples.map(toPanel);
     flex-wrap: wrap;
     margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
   }
+  .api {
+    scroll-margin-top: 112px;
+    padding-top: 0;
+    background: #fff;
+  }
   .actions {
     display: flex;
     gap: 0.6rem;
@@ -428,7 +436,7 @@ const panels = examples.map(toPanel);
     --syn-lit: #d4a6ff; /* true, false, null; keywords */
     --syn-fn: #7ee0d6; /* methods */
     --syn-punc: #999999; /* braces, commas */
-    --accent: var(--d-accent);
+    --accent: var(--sun);
     --line: rgb(255 255 255 / 0.16);
     --card-line: rgb(255 255 255 / 0.15);
     --card-line-strong: rgb(255 255 255 / 0.26);
@@ -460,7 +468,8 @@ const panels = examples.map(toPanel);
   }
   .examples {
     display: flex;
-    overflow-x: auto;
+    overflow: auto hidden;
+    overscroll-behavior-x: none;
     scrollbar-width: none;
   }
   .examples button {
@@ -481,16 +490,19 @@ const panels = examples.map(toPanel);
   .examples b {
     font-family: var(--sans);
     font-size: 0.95rem;
-    font-weight: 400;
-    letter-spacing: -0.01em;
+    font-weight: 600;
     color: var(--text);
   }
   .examples span {
     font-size: 0.68rem;
   }
-  .examples button:hover b,
   .examples button[aria-selected='true'] b {
     color: var(--hi);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .examples button:hover b {
+      color: var(--hi);
+  }
   }
   .examples button[aria-selected='true'] {
     background: var(--panel);
@@ -553,7 +565,8 @@ const panels = examples.map(toPanel);
   .req {
     flex: 1;
     min-width: 0;
-    overflow-x: auto;
+    overflow: auto hidden;
+    overscroll-behavior-x: none;
     white-space: nowrap;
     scrollbar-width: none;
     color: var(--text);
@@ -598,8 +611,10 @@ const panels = examples.map(toPanel);
     color: var(--muted);
     cursor: pointer;
   }
-  .copy:hover {
-    color: var(--hi);
+  @media (hover: hover) and (pointer: fine) {
+    .copy:hover {
+      color: var(--hi);
+  }
   }
 
   /* Response and notes */
@@ -612,7 +627,10 @@ const panels = examples.map(toPanel);
     padding: 1.1rem 0;
     font-size: 0.76rem;
     line-height: 1.75;
-    overflow-x: auto;
+    overflow: auto hidden;
+    overscroll-behavior-x: none;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 0.22) transparent;
     border-right: 1px solid var(--card-line);
   }
   .json :global(.line) {
@@ -773,17 +791,22 @@ const panels = examples.map(toPanel);
   }
   .src {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.2rem 0.6rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .src a,
   .fix {
     color: var(--accent);
     text-decoration: none;
   }
-  .src a:hover,
-  .fix:hover {
-    text-decoration: underline;
+  @media (hover: hover) and (pointer: fine) {
+    .src a:hover,
+    .fix:hover {
+      text-decoration: underline;
+  }
   }
   .fix {
     margin-left: auto;
@@ -856,6 +879,34 @@ const panels = examples.map(toPanel);
     }
   }
   @media (max-width: 640px) {
+    .notes,
+    .point {
+      display: none;
+    }
+    [data-focus] .json :global(.line:not(.lit)),
+    [data-focus] .json :global(.line.lit) {
+      background: none;
+      opacity: 1;
+    }
+    .json {
+      border-bottom: 0;
+      overflow: visible;
+    }
+    .json :global(.line) {
+      position: relative;
+      padding-left: calc(3.2em + (var(--indent) + 2) * 1ch);
+      text-indent: -2ch;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .json :global(.pad) {
+      display: none;
+    }
+    .json :global(.ln) {
+      position: absolute;
+      left: 0;
+      text-indent: 0;
+    }
     .bar {
       flex-direction: column;
       gap: 0;
@@ -873,6 +924,33 @@ const panels = examples.map(toPanel);
     }
     .fix {
       margin-left: 0;
+    }
+  }
+  .examples button:active {
+    scale: none;
+    background: var(--raise);
+  }
+  @media (pointer: coarse) {
+    .lang {
+      padding-block: 0.25rem;
+    }
+    .lang button,
+    .copy {
+      min-width: 56px;
+      min-height: 44px;
+    }
+    .request {
+      padding-block: 0.6rem;
+    }
+    .foot {
+      row-gap: 0;
+    }
+    .src {
+      row-gap: 0;
+    }
+    .src a,
+    .fix {
+      padding-block: 0.8rem;
     }
   }
 </style>

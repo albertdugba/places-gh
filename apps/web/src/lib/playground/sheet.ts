@@ -14,7 +14,7 @@ const SIDEBAR_PADDING = { left: 352, top: 24, right: 0, bottom: 64 };
 // The strip of map always left above the sheet: the request bar and the
 // Mapbox logo and attribution, which must stay visible.
 const MAP_STRIP = 96;
-const PEEK = 148;
+const PEEK = 154;
 const HALF = 0.48;
 // The request bar and basemap switch cover the top of the map.
 const MAP_TOP = 64;
@@ -43,7 +43,7 @@ export function setUpSheet(playground: Playground) {
   function setOffset(offset: number) {
     const full = heights().full;
 
-    panel.style.setProperty('--sheet-offset', `${offset}px`);
+    panel.style.transform = `translateY(${offset}px)`;
     root.style.setProperty('--sheet-visible', `${full - offset}px`);
   }
 
@@ -69,7 +69,7 @@ export function setUpSheet(playground: Playground) {
     }
 
     delete panel.dataset.detent;
-    panel.style.removeProperty('--sheet-offset');
+    panel.style.removeProperty('transform');
     root.style.removeProperty('--sheet-visible');
     map.setPadding(SIDEBAR_PADDING);
   }
@@ -86,7 +86,7 @@ export function setUpSheet(playground: Playground) {
   }
 
   function startDrag(down: PointerEvent) {
-    if (!phone.matches || down.button !== 0) return;
+    if (!phone.matches || down.button !== 0 || !down.isPrimary) return;
 
     const all = heights();
     const start = all.full - all[detent];
@@ -140,7 +140,12 @@ export function setUpSheet(playground: Playground) {
   }
 
   one('[data-sheet-grabber]').addEventListener('click', () => show(STEP[detent]));
-  one('[data-param="q"]').addEventListener('focus', () => show('full'));
+
+  function openForField(event: FocusEvent) {
+    if ((event.target as HTMLElement).matches('input, textarea, select')) show('full');
+  }
+
+  panel.addEventListener('focusin', openForField);
 
   // How far below the middle of the uncovered map a chosen place should sit,
   // so the card that opens above it has room. None on wider screens.
