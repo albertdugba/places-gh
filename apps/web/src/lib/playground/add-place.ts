@@ -23,6 +23,7 @@ const CATEGORY_FOR_KIND: Record<string, string> = {
   emergency: 'emergency.police',
   government: 'government.office',
   courts: 'justice.court',
+  accommodation: 'tourism.hotel',
   tourism: 'tourism.attraction',
   telecom: 'telecom.service_centre',
   markets: 'shopping.market',

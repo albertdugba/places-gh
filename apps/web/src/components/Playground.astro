@@ -23,6 +23,7 @@ const tabs = [
   { id: 'emergency', label: 'Emergency', color: '#ff9f43' },
   { id: 'government', label: 'Government', color: '#d6c8a8' },
   { id: 'courts', label: 'Courts', color: '#b8c4ff' },
+  { id: 'accommodation', label: 'Places to stay', color: '#e0b0ff' },
   { id: 'tourism', label: 'Tourism', color: '#ffd36e' },
   { id: 'telecom', label: 'Telecom', color: '#7ee0a0' },
   { id: 'markets', label: 'Markets', color: '#ff8fd0' },
@@ -35,7 +36,7 @@ const kindGroups: [string, string[]][] = [
   ['Money', ['banks', 'atms', 'forex-bureaus']],
   ['Health', ['hospitals', 'clinics', 'pharmacies']],
   ['Public services', ['emergency', 'government', 'courts']],
-  ['Everyday', ['markets', 'telecom', 'tourism']],
+  ['Everyday', ['markets', 'telecom', 'accommodation', 'tourism']],
 ];
 
 const bases: Choice[] = [
@@ -79,9 +80,15 @@ const agencyOptions: [string, string][] = [
     .toSorted((first, second) => first[1].localeCompare(second[1])),
 ];
 
+const accommodationTypes: [string, string][] = [
+  ['', 'All places to stay'],
+  ['hotel', 'Hotels'],
+  ['guest_house', 'Guest houses and lodges'],
+  ['resort', 'Resorts'],
+];
+
 const tourismTypes: [string, string][] = [
   ['', 'Everything'],
-  ['hotel,guest_house,resort', 'Places to stay'],
   ['heritage', 'Castles, forts and palaces'],
   ['museum', 'Museums'],
   ['park', 'Parks and reserves'],
@@ -180,8 +187,10 @@ const GROUP_NAMES: Record<string, string> = {
   justice: 'Justice',
   shopping: 'Shopping',
   telecom: 'Telecom',
-  tourism: 'Tourism',
+  tourism: 'Tourism and places to stay',
   transport: 'Transport',
+  business: 'Workspaces and venues',
+  civic: 'Libraries and toilets',
 };
 const categoriesByPrefix = Object.groupBy(categories, (category) => category.id.split('.')[0]!);
 
@@ -277,6 +286,10 @@ const cities: [string, string][] = [
           <label class="control" data-for="courts" hidden>
             <span>Level</span>
             <GlassSelect client:visible={{ rootMargin: "600px" }} label="Level" attributes={{ "data-param": "level" }} groups={[[null, courtLevels]]} />
+          </label>
+          <label class="control" data-for="accommodation" hidden>
+            <span>Type</span>
+            <GlassSelect client:visible={{ rootMargin: "600px" }} label="Type" attributes={{ "data-param": "type" }} groups={[[null, accommodationTypes]]} />
           </label>
           <label class="control" data-for="tourism" hidden>
             <span>Type</span>
