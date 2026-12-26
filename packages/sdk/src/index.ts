@@ -80,14 +80,15 @@ export function createClient({ baseUrl = DEFAULT_BASE_URL, apiKey }: ClientOptio
     government: list('/v1/government'),
     courts: list('/v1/courts'),
 
+    accommodation: list('/v1/accommodation'),
     tourism: list('/v1/tourism'),
     telecom: list('/v1/telecom'),
     markets: list('/v1/markets'),
 
-    coworking: list('/v1/coworking'),
-    hubs: list('/v1/hubs'),
-    eventSpaces: list('/v1/event-spaces'),
+    workspaces: list('/v1/workspaces'),
     fuelStations: list('/v1/fuel-stations'),
+    libraries: list('/v1/libraries'),
+    toilets: list('/v1/toilets'),
 
     where: (lat: number, lng: number) => unwrap(api.GET('/v1/where', { params: { query: { lat, lng } } })),
     regions: () => unwrap(api.GET('/v1/regions')),
