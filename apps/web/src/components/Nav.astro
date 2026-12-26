@@ -20,10 +20,7 @@ const githubMark = `<svg viewBox="0 0 16 16" width="16" height="16" fill="curren
         <AccountMenu client:load>
           <a class="btn primary" href={KEYS_URL}>Get API keys</a>
         </AccountMenu>
-        <a class="btn star" href={GITHUB_URL} aria-label="Star PlacesGH on GitHub">
-          <span class="gh" set:html={githubMark} />
-          <span class="star-label">Star on GitHub</span>
-        </a>
+        <a class="github" href={GITHUB_URL} aria-label="PlacesGH on GitHub" title="PlacesGH on GitHub" set:html={githubMark} />
         <button
           class="menu-toggle"
           type="button"
@@ -161,16 +158,29 @@ const githubMark = `<svg viewBox="0 0 16 16" width="16" height="16" fill="curren
       background: var(--solid-hover);
   }
   }
-  .actions .star {
-    gap: 0.55rem;
-  }
-  .actions .star .gh {
+  .github {
     display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    color: inherit;
+    transition:
+      background-color 0.2s ease,
+      scale 0.16s var(--ease-press);
   }
-  .actions .star .gh svg {
-    display: block;
-    width: 17px;
-    height: 17px;
+  .github :global(svg) {
+    width: 22px;
+    height: 22px;
+  }
+  .github:active {
+    scale: 0.97;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .github:hover {
+      background: color-mix(in srgb, var(--ink) 10%, transparent);
+    }
   }
 
   .menu-toggle {
@@ -278,7 +288,7 @@ const githubMark = `<svg viewBox="0 0 16 16" width="16" height="16" fill="curren
       height: 44px;
       padding-inline: 0.85rem;
     }
-    .actions .star {
+    .github {
       display: none;
     }
     .actions :global(.theme) {
