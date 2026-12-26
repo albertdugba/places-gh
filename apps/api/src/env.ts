@@ -9,6 +9,8 @@ const schema = z.object({
   PUBLIC_API_URL: z.url().optional(),
   DATABASE_URL: z.url(),
   SUGGESTION_SALT: z.string().min(16).optional(),
+  DATABASE_POOL_MAX: z.coerce.number().int().positive().default(10),
+  MAX_CONCURRENT_REQUESTS: z.coerce.number().int().positive().default(50),
   REDIS_URL: z.url().optional(),
   RATE_LIMIT_PER_MINUTE: z.coerce.number().int().positive().default(60),
   TRUST_PROXY: z.string().optional(),

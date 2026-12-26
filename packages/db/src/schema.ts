@@ -129,7 +129,11 @@ export const places = pgTable(
   (t) => [
     index('places_location_gist').using('gist', t.location),
     index('places_name_trgm').using('gin', t.name.op('gin_trgm_ops')),
-    index('places_category_region_idx').on(t.category, t.regionId),
+    index('places_category_idx').on(t.category.op('text_pattern_ops'), t.regionId),
+    index('places_alt_names_idx').on(t.id).where(sql`${t.altNames} <> '{}'`),
+    index('places_denomination_idx')
+      .on(sql`(${t.attributes}->>'denomination')`)
+      .where(sql`${t.attributes}->>'denomination' IS NOT NULL`),
     index('places_district_idx').on(t.districtId),
     index('places_locality_idx').on(t.localityId),
     index('places_neighbourhood_idx').on(t.neighbourhoodId),
@@ -150,7 +154,7 @@ export const placeSources = pgTable(
     raw: jsonb('raw'),
     fetchedAt: timestamp('fetched_at', { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [primaryKey({ columns: [t.source, t.sourceId] }), index('place_sources_place_idx').on(t.placeId)],
+  (t) => [primaryKey({ columns: [t.source, t.sourceId] }), index('place_sources_place_source_idx').on(t.placeId, t.source)],
 );
 
 // Someone says a place is wrong. The fix they propose is applied only once a

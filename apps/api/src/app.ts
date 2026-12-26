@@ -3,18 +3,20 @@ import type { Context } from 'hono';
 import { cors } from 'hono/cors';
 import { etag } from 'hono/etag';
 import { HTTPException } from 'hono/http-exception';
-import { logger } from 'hono/logger';
 import { requestId } from 'hono/request-id';
 import { secureHeaders } from 'hono/secure-headers';
-import { PUBLIC_API_URL } from './env';
+import { env, PUBLIC_API_URL } from './env';
 import { FAVICON_SVG } from './lib/brand';
 import { API_DESCRIPTION, API_TAG_GROUPS, API_TAGS } from './lib/docs';
 import { docsPage } from './lib/docs-route';
-import { errorBody } from './lib/errors';
+import { errorBody, overloadedBody } from './lib/errors';
 import { createRouter } from './lib/router';
+import { isStatementTimeout } from './lib/statement-timeout';
+import { limitConcurrency } from './middleware/limit-concurrency';
 import { memoryCache } from './middleware/memory-cache';
 import { publicCache } from './middleware/public-cache';
 import { rateLimit } from './middleware/rate-limit';
+import { requestLog } from './middleware/request-log';
 import { areasRoutes } from './modules/areas/routes';
 import { categoriesRoutes } from './modules/categories/routes';
 import { collectionsRoutes } from './modules/collections/routes';
@@ -40,7 +42,7 @@ const MEMORY_CACHED_PATHS = [
 // Order matters: the request id comes first so every log line and error carries it.
 function useMiddleware(app: Router) {
   app.use(requestId());
-  app.use(logger());
+  app.use(requestLog());
   app.use(secureHeaders());
   app.use('/v1/*', cors());
   app.use('/v1/*', rateLimit());
@@ -48,6 +50,7 @@ function useMiddleware(app: Router) {
   app.use('/v1/*', publicCache());
 
   for (const path of MEMORY_CACHED_PATHS) app.use(path, memoryCache());
+  app.use('/v1/*', limitConcurrency(env.MAX_CONCURRENT_REQUESTS));
 }
 
 function useRoutes(app: Router) {
@@ -89,6 +92,9 @@ function handleError(error: Error, c: Context) {
   if (error instanceof HTTPException) return error.getResponse();
 
   console.error(`[${c.get('requestId')}]`, error);
+
+  if (isStatementTimeout(error)) return overloadedBody(c);
+
   return errorBody(c, 500, 'internal_error', `Something went wrong (request ${c.get('requestId')})`);
 }
 

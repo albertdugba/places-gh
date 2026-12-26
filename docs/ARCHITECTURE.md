@@ -80,7 +80,7 @@ contributor where a change belongs.
 | GET    | `/v1/districts`, `/v1/districts/{id}`                                                                                                                                                         | Every MMDA; `include=boundary` adds GeoJSON                                                            |
 | GET    | `/v1/localities`, `/v1/localities/{id}`                                                                                                                                                       | Cities, towns, villages, neighbourhoods; `q=` search                                                   |
 | GET    | `/v1/where`                                                                                                                                                                                   | Reverse geocoding: region, district, town, neighbourhood for a point                                   |
-| GET    | `/health`                                                                                                                                                                                     | Liveness and DB check                                                                                  |
+| GET    | `/health`, `/health/live`                                                                                                                                                                     | Liveness and DB check                                                                                  |
 
 Every list endpoint accepts the same core parameters: `q` (fuzzy name search),
 `near=lat,lng` + `radius` (closest first, adds `distance_m`), the area filters,
@@ -118,7 +118,10 @@ maintainer's `/accept` or `/reject` comment, which GitHub sends to
 `POST /webhooks/github` signed with the webhook secret.
 
 Indexes: GiST on `places.location` (nearby), GIN trigram on `places.name`
-(search), B-tree on `(category, region_id)` and `updated_at`.
+(search), B-tree on `(category, region_id)` (also serves category prefixes) and
+`updated_at`, and small partial indexes on places with alternative names and on
+`attributes->>'denomination'`. Lists pick their page from `places` first and
+join area names only to that page.
 
 ### Location hierarchy
 
@@ -171,6 +174,9 @@ Scheduled with BullMQ repeatable jobs (and GitHub Actions for heavy weekly
 jobs).
 
 ## Scaling plan
+
+Measured limits, the connection budget and alerts are in [SCALING.md](SCALING.md).
+Cloudflare is not in front of the API yet: `api.placesgh.dev` is DNS-only.
 
 | Stage   | Setup                                                         |
 | ------- | ------------------------------------------------------------- |

@@ -61,21 +61,12 @@ function qualityConditions(filters: PlaceFilters): SQL[] {
 // Keep raw Overture leads available with include_unverified=true, but do not
 // publish a pin that has no independent source or reviewed correction. A
 // correction adds a non-Overture source, so accepted location fixes appear at
-// once and remain protected from later imports.
+// once and remain protected from later imports. One index probe per place, so
+// only the rows a page needs are checked.
 export function publishedLocationCondition(): SQL {
-  return sql`
-    NOT (
-      ${places.verification} = 'unverified'
-      AND EXISTS (
-        SELECT 1 FROM place_sources source
-        WHERE source.place_id = ${places.id} AND source.source = 'overture'
-      )
-      AND NOT EXISTS (
-        SELECT 1 FROM place_sources source
-        WHERE source.place_id = ${places.id} AND source.source <> 'overture'
-      )
-    )
-  `;
+  return sql`(${places.verification} <> 'unverified' OR (
+      SELECT bool_and(source.source = 'overture') FROM place_sources source WHERE source.place_id = ${places.id}
+    ) IS NOT TRUE)`;
 }
 
 function brandCondition(brand: string): SQL {

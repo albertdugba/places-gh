@@ -2,22 +2,15 @@
 // rate-limiter-flexible falls back to the in-memory insurance limiter instead
 // of failing requests.
 import { createMiddleware } from 'hono/factory';
-import { Redis } from 'ioredis';
 import { RateLimiterMemory, RateLimiterRedis, RateLimiterRes } from 'rate-limiter-flexible';
 import { env } from '../env';
 import { clientIp } from '../lib/client-ip';
 import { errorBody } from '../lib/errors';
+import { redis } from '../lib/redis';
 
 const POINTS = env.RATE_LIMIT_PER_MINUTE;
 const DURATION_S = 60;
 const KEY_PREFIX = 'rl';
-
-export const redis = env.REDIS_URL
-  ? new Redis(env.REDIS_URL, { enableOfflineQueue: false, maxRetriesPerRequest: 1, lazyConnect: false })
-  : null;
-
-// ioredis reconnects on its own and the insurance limiter covers the gap.
-redis?.on('error', () => {});
 
 const memoryLimiter = new RateLimiterMemory({ keyPrefix: KEY_PREFIX, points: POINTS, duration: DURATION_S });
 

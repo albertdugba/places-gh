@@ -57,6 +57,13 @@
       "when": 1798070979871,
       "tag": "0007_place_image",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798294823441,
+      "tag": "0008_read_path_indexes",
+      "breakpoints": true
     }
   ]
 }

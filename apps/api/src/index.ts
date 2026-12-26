@@ -2,7 +2,7 @@ import { serve } from '@hono/node-server';
 import { createApp } from './app';
 import { env } from './env';
 import { closeDb } from './lib/db';
-import { redis } from './middleware/rate-limit';
+import { redis } from './lib/redis';
 import { startSweeping } from './modules/review/publish';
 
 const server = serve({ fetch: createApp().fetch, port: env.PORT }, (info) => {
