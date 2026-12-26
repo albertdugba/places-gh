@@ -193,9 +193,8 @@ function tooltipLayer({ query, x, y }: Tooltip) {
 }
 
 function copyLayer(total: number) {
-  const mark = readFileSync(join(root, 'public/favicon.svg'), 'utf8')
+  const mark = readFileSync(join(root, 'scripts/mark.svg'), 'utf8')
     .replace('<svg ', `<svg x="${MARGIN}" y="54" width="50" height="50" `)
-    .replace(/<style>.*<\/style>/s, '')
     .replaceAll('currentColor', INK);
 
   return [

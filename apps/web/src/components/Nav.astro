@@ -1,5 +1,5 @@
 ---
-import { DOCS_URL, GITHUB_URL, KEYS_URL } from '../config';
+import { DOCS_URL, GITHUB_URL } from '../config';
 import AccountMenu from './AccountMenu';
 import Logo from './Logo.astro';
 
@@ -17,9 +17,7 @@ const githubMark = `<svg viewBox="0 0 16 16" width="16" height="16" fill="curren
         <a href={DOCS_URL}>Docs</a>
       </nav>
       <div class="actions">
-        <AccountMenu client:load>
-          <a class="btn primary" href={KEYS_URL}>Get API keys</a>
-        </AccountMenu>
+        <AccountMenu client:load />
         <a class="github" href={GITHUB_URL} aria-label="PlacesGH on GitHub" title="PlacesGH on GitHub" set:html={githubMark} />
         <button
           class="menu-toggle"
@@ -77,7 +75,7 @@ const githubMark = `<svg viewBox="0 0 16 16" width="16" height="16" fill="curren
       scale 0.16s var(--ease-press);
   }
   .inner,
-  .actions .btn {
+  .actions :global(.btn) {
     transition:
       background-color 0.35s ease,
       border-color 0.35s ease,
@@ -132,7 +130,7 @@ const githubMark = `<svg viewBox="0 0 16 16" width="16" height="16" fill="curren
     gap: 0.55rem;
     align-items: center;
   }
-  .actions .btn {
+  .actions :global(.btn) {
     height: 48px;
     padding-inline: 1.15rem;
     border-color: color-mix(in srgb, var(--ink) 24%, transparent);
@@ -144,17 +142,17 @@ const githubMark = `<svg viewBox="0 0 16 16" width="16" height="16" fill="curren
     white-space: nowrap;
   }
   @media (hover: hover) and (pointer: fine) {
-    .actions .btn:hover {
+    .actions :global(.btn):hover {
       border-color: var(--ink);
   }
   }
-  .actions .btn.primary {
+  .actions :global(.btn).primary {
     border-color: var(--solid);
     background: var(--solid);
     color: var(--solid-ink);
   }
   @media (hover: hover) and (pointer: fine) {
-    .actions .btn.primary:hover {
+    .actions :global(.btn).primary:hover {
       background: var(--solid-hover);
   }
   }
@@ -284,7 +282,7 @@ const githubMark = `<svg viewBox="0 0 16 16" width="16" height="16" fill="curren
     .actions {
       gap: 0.4rem;
     }
-    .actions .btn {
+    .actions :global(.btn) {
       height: 44px;
       padding-inline: 0.85rem;
     }
@@ -301,7 +299,7 @@ const githubMark = `<svg viewBox="0 0 16 16" width="16" height="16" fill="curren
       gap: 0.4rem;
       font-size: 1.1rem;
     }
-    .actions .btn {
+    .actions :global(.btn) {
       padding-inline: 0.6rem;
       font-size: 0.75rem;
     }
