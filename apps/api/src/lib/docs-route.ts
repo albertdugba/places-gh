@@ -29,7 +29,7 @@ const OPEN_TOP_GROUPS = `<script>
 const render = Scalar({
   url: '/openapi.json',
   pageTitle: 'PlacesGH API',
-  favicon: '/favicon.svg?v=2',
+  favicon: '/favicon.svg?v=3',
   hideModels: true,
   hideOpenInAiLinks: true,
   showDeveloperTools: 'never',
