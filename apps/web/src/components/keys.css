@@ -109,14 +109,16 @@
   }
 }
 .key-copy {
+  display: grid;
+  place-items: center;
   flex-shrink: 0;
-  padding: 0 14px;
+  align-self: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
   border: 1px solid var(--card-line-strong);
   border-radius: 8px;
   background: color-mix(in srgb, var(--text) 6%, transparent);
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.02em;
   color: var(--hi);
   cursor: pointer;
   transition:
@@ -128,9 +130,9 @@
   border-color: color-mix(in srgb, var(--text) 26%, transparent);
 }
 .key-copy[data-copied] {
-  color: var(--btn-ink);
-  background: var(--btn);
-  border-color: var(--btn);
+  color: #17120a;
+  background: #fbc21a;
+  border-color: #fbc21a;
 }
 
 .key-actions {
