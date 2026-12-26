@@ -8,18 +8,19 @@ const BASE_CONFIDENCE = 0.6;
 
 const QUERY = `nwr["amenity"="fuel"](area.gh);`;
 
-function nameOf(tags: Tags): string {
-  const brand = tags.brand ?? tags.operator;
-
+function nameOf(tags: Tags): string | undefined {
   if (tags.name !== undefined) return tags.name;
 
-  return brand ? `${brand} fuel station` : 'Fuel station';
+  return tags.brand ?? tags.operator;
 }
 
 export function describeFuel(tags: Tags): OsmPlace | null {
   if (tags.amenity !== 'fuel') return null;
 
-  return { name: nameOf(tags), category: 'transport.fuel_station', attributes: pickTags(tags, KEPT_TAGS) };
+  const name = nameOf(tags);
+  if (!name) return null;
+
+  return { name, category: 'transport.fuel_station', attributes: pickTags(tags, KEPT_TAGS) };
 }
 
 export default defineSource({
