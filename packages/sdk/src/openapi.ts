@@ -3461,7 +3461,10 @@ export interface components {
          *           "name": "Korle Dudor"
          *         }
          *       },
+         *       "address": "Korle Dudor, Accra, Greater Accra",
          *       "digital_address": null,
+         *       "plus_code": "6CQXGQWM+JR",
+         *       "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.546559,-0.2154766",
          *       "attributes": {
          *         "brand": "Fidelity Bank",
          *         "operator": "Fidelity Bank"
@@ -3490,9 +3493,15 @@ export interface components {
                 lng: number;
             };
             area: components["schemas"]["PlaceArea"];
+            /** @description A line to show people: street where mapped, then neighbourhood, town or district, and region. Made from the nearest named areas, so it is a guide, not an official postal address. */
+            address: string | null;
             /** @description GhanaPostGPS address (GA-183-8164), where OpenStreetMap mappers or contributors recorded it. Null otherwise: GhanaPostGPS has no open dataset, so we can’t look one up for every place. */
             digital_address: string | null;
-            /** @description Category-specific details: `denomination`, `brand`, `operator`, `opening_hours`… */
+            /** @description Open Location Code for the pin, accurate to about 14 m. Works in Google Maps search, offline and without a licence. */
+            plus_code: string;
+            /** @description Opens directions to the pin in Google Maps. */
+            directions_url: string;
+            /** @description Category-specific details: `denomination`, `brand`, `operator`, `opening_hours`, `street`, `house_number`… */
             attributes: {
                 [key: string]: unknown;
             };
@@ -3593,7 +3602,10 @@ export interface components {
          *           "name": "Korle Dudor"
          *         }
          *       },
+         *       "address": "Korle Dudor, Accra, Greater Accra",
          *       "digital_address": null,
+         *       "plus_code": "6CQXGQWM+JR",
+         *       "directions_url": "https://www.google.com/maps/dir/?api=1&destination=5.546559,-0.2154766",
          *       "attributes": {
          *         "brand": "Fidelity Bank",
          *         "operator": "Fidelity Bank"
