@@ -11,16 +11,9 @@ It lists schools, churches, mosques, banks, savings & loans, microfinance compan
 
 PlacesGH is an independent open-source project, not affiliated with or endorsed by the Government of Ghana.
 
-<table>
-  <tr>
-    <td width="72%"><img src="docs/images/live-map-current.jpg" alt="PlacesGH's satellite map showing schools in Accra, with a selected school's details"></td>
-    <td width="28%"><img src="docs/images/phone-current.jpg" alt="PlacesGH's mobile map showing nearby schools and search filters"></td>
-  </tr>
-  <tr>
-    <td align="center">Try the API on a live map</td>
-    <td align="center">It works on phones too</td>
-  </tr>
-</table>
+<p align="center">
+  <a href="https://placesgh.dev/#playground"><img src="docs/images/live-map-ipad.webp" width="900" alt="PlacesGH's live map on an iPad: opening a school in Accra, searching for Achimota, then opening Achimota School with its photo, Plus Code and directions"></a>
+</p>
 
 ## The API
 
