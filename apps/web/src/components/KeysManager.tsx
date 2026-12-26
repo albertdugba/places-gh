@@ -1,24 +1,14 @@
 import { Dialog } from '@base-ui/react/dialog';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { KEYS_URL } from '../config';
+import { type ApiKey, createKey, deleteKeys, listKeys, maskedKey, replaceKeys } from '../lib/api-keys';
 import { authClient } from '../lib/auth-client';
+import { signInWithGitHub } from '../lib/sign-in';
+import KeyDialog from './KeyDialog';
+import KeyField from './KeyField';
 import './keys.css';
 
-type ApiKey = {
-  id: string;
-  name: string | null;
-  start: string | null;
-  prefix: string | null;
-  createdAt: string | Date;
-  lastRequest: string | Date | null;
-  enabled: boolean;
-};
-
 type User = { name?: string | null; email?: string | null };
-
-function maskedKey(key: ApiKey): string {
-  const head = `${key.prefix ?? ''}${key.start ?? ''}`;
-  return `${head || 'pgh'}${'•'.repeat(24)}`;
-}
 
 function when(value: string | Date | null): string {
   if (!value) return 'never';
@@ -29,22 +19,14 @@ export default function KeysManager() {
   const [user, setUser] = useState<User | null | undefined>(undefined);
   const [keys, setKeys] = useState<ApiKey[] | null>(null);
   const [created, setCreated] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const autoTried = useRef(false);
 
   const loadKeys = useCallback(async () => {
-    const { data } = await authClient.apiKey.list();
-    const raw = Array.isArray(data) ? data : ((data as { apiKeys?: ApiKey[] } | null)?.apiKeys ?? []);
-    const list = (raw as ApiKey[]).sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+    const list = await listKeys();
     setKeys(list);
     return list;
-  }, []);
-
-  const mintKey = useCallback(async () => {
-    const { data } = await authClient.apiKey.create({ name: 'Default key' });
-    if (data?.key) setCreated(data.key);
   }, []);
 
   const bootstrap = useCallback(async () => {
@@ -56,13 +38,13 @@ export default function KeysManager() {
       const list = await loadKeys();
       if (list.length === 0 && !autoTried.current) {
         autoTried.current = true;
-        await mintKey();
+        setCreated(await createKey());
         await loadKeys();
       }
     } catch {
       setError("We couldn't load your API key. Check your connection and try again.");
     }
-  }, [loadKeys, mintKey]);
+  }, [loadKeys]);
 
   useEffect(() => {
     bootstrap();
@@ -73,9 +55,7 @@ export default function KeysManager() {
     setBusy(true);
     setError(null);
     try {
-      const previous = keys;
-      await mintKey();
-      for (const key of previous) await authClient.apiKey.delete({ keyId: key.id });
+      setCreated(await replaceKeys(keys));
       await loadKeys();
     } catch {
       setError("We couldn't regenerate your key. Try again.");
@@ -89,7 +69,7 @@ export default function KeysManager() {
     setBusy(true);
     setError(null);
     try {
-      for (const key of keys) await authClient.apiKey.delete({ keyId: key.id });
+      await deleteKeys(keys);
       await loadKeys();
     } catch {
       setError("We couldn't revoke your key. Try again.");
@@ -98,24 +78,24 @@ export default function KeysManager() {
     }
   }
 
+  async function signIn() {
+    setError(null);
+    await signInWithGitHub(new URL(KEYS_URL, window.location.origin).href).catch(() => {
+      setError("We couldn't reach GitHub. Try again.");
+    });
+  }
+
   async function generate() {
     setBusy(true);
     setError(null);
     try {
-      await mintKey();
+      setCreated(await createKey());
       await loadKeys();
     } catch {
       setError("We couldn't generate a key. Try again.");
     } finally {
       setBusy(false);
     }
-  }
-
-  async function copy() {
-    if (!created) return;
-    await navigator.clipboard.writeText(created);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1400);
   }
 
   if (user === undefined) {
@@ -127,13 +107,10 @@ export default function KeysManager() {
       <div className="keys-state">
         <h1 className="keys-state-title">Sign in to get your API key</h1>
         <p className="keys-state-sub">Sign in with GitHub and we'll generate a key for the PlacesGH API.</p>
-        <button
-          className="btn primary"
-          type="button"
-          onClick={() => authClient.signIn.social({ provider: 'github', callbackURL: `${window.location.origin}/keys` })}
-        >
+        <button className="btn primary" type="button" onClick={signIn}>
           Continue with GitHub
         </button>
+        {error ? <p className="keys-state-error">{error}</p> : null}
       </div>
     );
   }
@@ -186,44 +163,16 @@ export default function KeysManager() {
         </div>
       )}
 
-      <Dialog.Root
+      <KeyDialog
         open={created !== null}
-        onOpenChange={(open) => {
-          if (!open) {
-            setCreated(null);
-            setCopied(false);
-          }
-        }}
+        onClose={() => setCreated(null)}
+        description="Copy it now and store it safely. For your security, it won't be shown again."
       >
-        <Dialog.Portal>
-          <Dialog.Backdrop className="key-backdrop" />
-          <Dialog.Popup className="key-popup">
-            <div className="key-head">
-              <span className="key-badge" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                  <circle cx="8" cy="15" r="4" />
-                  <path d="M10.85 12.15 19 4m-3 0 3 3m-5 2 2 2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </span>
-              <Dialog.Title className="key-title">Your API key</Dialog.Title>
-              <Dialog.Description className="key-desc">
-                Copy it now and store it safely — for your security it won't be shown again.
-              </Dialog.Description>
-            </div>
-
-            <div className="key-field">
-              <code className="key-code">{created}</code>
-              <button type="button" className="key-copy" onClick={copy} data-copied={copied || undefined}>
-                {copied ? 'Copied' : 'Copy'}
-              </button>
-            </div>
-
-            <div className="key-actions">
-              <Dialog.Close className="btn primary key-done">Done</Dialog.Close>
-            </div>
-          </Dialog.Popup>
-        </Dialog.Portal>
-      </Dialog.Root>
+        {created ? <KeyField value={created} /> : null}
+        <div className="key-actions">
+          <Dialog.Close className="btn primary key-done">Done</Dialog.Close>
+        </div>
+      </KeyDialog>
     </div>
   );
 }

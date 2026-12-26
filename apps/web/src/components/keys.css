@@ -51,8 +51,8 @@
   height: 38px;
   margin-bottom: 14px;
   border-radius: 10px;
-  color: var(--btn-ink);
-  background: var(--btn);
+  color: #17120a;
+  background: #fbc21a;
 }
 .key-title {
   margin: 0 0 6px;
@@ -88,15 +88,37 @@
   word-break: break-all;
   user-select: all;
 }
+.key-waiting,
+.key-masked {
+  min-height: 46px;
+  align-items: center;
+}
+.key-masked {
+  padding: 10px 14px;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  word-break: break-all;
+  color: var(--text);
+}
+.key-waiting {
+  animation: key-wait 1s ease-in-out infinite alternate;
+}
+@keyframes key-wait {
+  to {
+    opacity: 0.45;
+  }
+}
 .key-copy {
+  display: grid;
+  place-items: center;
   flex-shrink: 0;
-  padding: 0 14px;
+  align-self: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
   border: 1px solid var(--card-line-strong);
   border-radius: 8px;
   background: color-mix(in srgb, var(--text) 6%, transparent);
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.02em;
   color: var(--hi);
   cursor: pointer;
   transition:
@@ -108,18 +130,46 @@
   border-color: color-mix(in srgb, var(--text) 26%, transparent);
 }
 .key-copy[data-copied] {
-  color: var(--btn-ink);
-  background: var(--btn);
-  border-color: var(--btn);
+  color: #17120a;
+  background: #fbc21a;
+  border-color: #fbc21a;
 }
 
 .key-actions {
   display: flex;
   justify-content: flex-end;
+  gap: 10px;
   margin-top: 20px;
 }
-.key-done {
+.key-actions .btn {
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .key-actions .btn {
+    height: 36px;
+    padding: 0 0.95rem;
+    border-radius: 8px;
+    font-size: 0.84rem;
+  }
+}
+.key-manage {
+  align-self: center;
+  margin-right: auto;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.key-manage:hover {
+  color: var(--hi);
+}
+.key-done.btn.primary {
+  border-color: #fbc21a;
+  background: #fbc21a;
+  color: #17120a;
   cursor: pointer;
+}
+.key-done.btn.primary:hover {
+  border-color: #ffd65c;
+  background: #ffd65c;
 }
 
 .keys,
@@ -140,6 +190,11 @@
 }
 .keys-state-sub {
   margin: 0 0 24px;
+  color: var(--muted);
+}
+
+.keys-state-error {
+  margin: 16px 0 0;
   color: var(--muted);
 }
 
@@ -252,5 +307,8 @@
   .key-backdrop,
   .key-popup {
     transition: none;
+  }
+  .key-waiting {
+    animation: none;
   }
 }
