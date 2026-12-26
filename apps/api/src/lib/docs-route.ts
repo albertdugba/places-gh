@@ -1,5 +1,6 @@
 import { Scalar } from '@scalar/hono-api-reference';
 import type { Context } from 'hono';
+import { LOGO_ON_DARK, LOGO_ON_LIGHT } from './brand';
 
 const SIDEBAR_CSS = `
 .t-doc__sidebar::before {
@@ -14,8 +15,11 @@ const SIDEBAR_CSS = `
   letter-spacing: -0.01em;
   color: var(--scalar-color-1);
   border-bottom: 1px solid var(--scalar-border-color);
-  background: url('/favicon.svg') no-repeat left 1rem center;
+  background: url("${LOGO_ON_LIGHT}") no-repeat left 1rem center;
   background-size: 1.35rem;
+}
+.dark-mode .t-doc__sidebar::before {
+  background-image: url("${LOGO_ON_DARK}");
 }
 `;
 
@@ -45,7 +49,7 @@ const OPEN_TOP_GROUPS = `<script>
 const render = Scalar({
   url: '/openapi.json',
   pageTitle: 'PlacesGH API',
-  favicon: '/favicon.svg',
+  favicon: '/favicon.svg?v=2',
   hideModels: true,
   hideOpenInAiLinks: true,
   showDeveloperTools: 'never',
