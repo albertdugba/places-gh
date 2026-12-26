@@ -140,11 +140,15 @@
   margin-top: 20px;
 }
 .key-actions .btn {
-  height: 36px;
-  padding: 0 0.95rem;
-  border-radius: 8px;
-  font-size: 0.84rem;
   white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .key-actions .btn {
+    height: 36px;
+    padding: 0 0.95rem;
+    border-radius: 8px;
+    font-size: 0.84rem;
+  }
 }
 .key-manage {
   align-self: center;
