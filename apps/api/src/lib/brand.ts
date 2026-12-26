@@ -12,5 +12,3 @@ const toDataUri = (svg: string) => `data:image/svg+xml,${encodeURIComponent(svg)
 export const FAVICON_SVG = drawMark(`svg { color: ${INK}; } @media (prefers-color-scheme: dark) { svg { color: #fff; } }`);
 
 export const LOGO_ON_LIGHT = toDataUri(drawMark(`svg { color: ${INK}; }`));
-
-export const LOGO_ON_DARK = toDataUri(drawMark('svg { color: #fff; }'));
