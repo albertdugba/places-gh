@@ -31,7 +31,8 @@ const MARGIN = 64;
 const SUN = '#fbc21a';
 const SUN_PALE = '#ffd65c';
 const INK = '#17120a';
-const RED = '#c40d22';
+const GREEN = '#00803f';
+const GREEN_BRIGHT = '#3ddc84';
 
 const MAP_HEIGHT = 582;
 const MAP_LEFT = 752;
@@ -169,7 +170,7 @@ function mapLayer(map: MapData, queries: Query[]) {
     <path d="${map.country}" fill="${SUN_PALE}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>
     <g fill="none" stroke="${INK}" stroke-width="0.6" opacity="0.25">${borders}</g>
     <g fill="${INK}">${gridDots(map)}</g>
-    <g fill="${RED}">${found}</g>
+    <g fill="${GREEN}">${found}</g>
   </g>`;
 }
 
@@ -187,14 +188,15 @@ function tooltipLayer({ query, x, y }: Tooltip) {
     ${drawText({ ...verb, x: left, y: y + 34, fill: '#fff' })}
     ${drawText({ ...path, x: pathLeft, y: y + 34, fill: SUN })}
     ${drawText({ ...place, x: left, y: y + 63, fill: '#d8d2c4' })}
-    <circle cx="${totalLeft - 14}" cy="${y + 57}" r="4.5" fill="#ff5468"/>
+    <circle cx="${totalLeft - 14}" cy="${y + 57}" r="4.5" fill="${GREEN_BRIGHT}"/>
     ${drawText({ ...total, x: totalLeft, y: y + 63, fill: '#fff' })}`;
 }
 
 function copyLayer(total: number) {
   const mark = readFileSync(join(root, 'public/favicon.svg'), 'utf8')
     .replace('<svg ', `<svg x="${MARGIN}" y="54" width="50" height="50" `)
-    .replaceAll(/stroke="#[0-9a-f]+"/g, `stroke="${INK}"`);
+    .replace(/<style>.*<\/style>/s, '')
+    .replaceAll('currentColor', INK);
 
   return [
     mark,
