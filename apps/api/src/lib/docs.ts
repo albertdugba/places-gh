@@ -15,9 +15,8 @@ appear here — though the hotels, schools and offices around them do.
 
 ## Authentication
 
-The playground here is pre-filled with a **shared demo key** so you can try every endpoint
-right now. It is rate-limited and works only from these docs — [create your own key](https://placesgh.dev/keys)
-for higher limits and to call the API from your own app. Send it as \`Authorization: Bearer <key>\`.
+You can try every endpoint right now **without a key**. For higher limits,
+[get a free key](https://placesgh.dev/keys) and send it as \`Authorization: Bearer <key>\`.
 
 ## Try it
 
