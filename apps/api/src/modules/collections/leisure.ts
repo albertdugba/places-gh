@@ -2,10 +2,15 @@ import { defineCollection } from './define';
 import { EXAMPLES } from './examples';
 import { categoriesOf, describe, listOf, splitList } from './params';
 
-const TOURISM_TYPES = {
+const ACCOMMODATION_TYPES = {
   hotel: 'tourism.hotel',
   guest_house: 'tourism.guest_house',
   resort: 'tourism.resort',
+} as const;
+
+const ACCOMMODATION_KEYS = Object.keys(ACCOMMODATION_TYPES);
+
+const TOURISM_TYPES = {
   heritage: 'tourism.heritage',
   museum: 'tourism.museum',
   park: 'tourism.park',
@@ -23,16 +28,33 @@ const MARKET_TYPES = {
   supermarket: 'shopping.supermarket',
 } as const;
 
+export const accommodation = defineCollection({
+  path: '/accommodation',
+  tag: 'Accommodation',
+  summary: 'Hotels, guest houses and resorts',
+  description: describe(
+    'Places to stay: hotels, guest houses, lodges and motels, and beach and holiday resorts.',
+    'Student hostels are left out.',
+    '',
+    'Places to stay near Cape Coast: `type=hotel,guest_house,resort&near=5.1053,-1.2466`.',
+  ),
+  base: { categories: Object.values(ACCOMMODATION_TYPES) },
+  query: {
+    type: listOf(ACCOMMODATION_KEYS, 'type')
+      .optional()
+      .openapi({ description: `One or more of: ${ACCOMMODATION_KEYS.join(', ')}.`, example: 'hotel' }),
+  },
+  filters: (query) => categoriesOf(ACCOMMODATION_TYPES, query.type),
+});
+
 export const tourism = defineCollection({
   path: '/tourism',
   tag: 'Tourism',
-  summary: 'Hotels, heritage sites, parks and beaches',
+  summary: 'Heritage sites, museums, parks and beaches',
   description: describe(
-    'Places to stay (hotels, guest houses and lodges, resorts) and places to see: the castles and',
-    'coastal forts, chiefs’ palaces, museums, national parks and forest reserves, waterfalls and',
-    'beaches. Student hostels are left out.',
-    '',
-    'Places to stay near Cape Coast: `type=hotel,guest_house,resort&near=5.1053,-1.2466`.',
+    'Places to see: the castles and coastal forts, chiefs’ palaces, museums, national parks and',
+    'forest reserves, waterfalls and beaches. Hotels and other places to stay are under',
+    '`/v1/accommodation`.',
   ),
   base: { categories: Object.values(TOURISM_TYPES) },
   example: EXAMPLES.tourism,

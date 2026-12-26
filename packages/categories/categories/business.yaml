@@ -1,0 +1,19 @@
+# Workspaces and venues for business: shared offices, startup hubs and the
+# places that host meetings and events. `osm` lists the OpenStreetMap tags that
+# map to it (used by the importer).
+- id: business.coworking
+  name: Coworking space
+  description: Shared and serviced offices with hot desks, private desks and meeting rooms to rent
+  osm: { office: coworking }
+  attributes: [operator, brand, internet_access]
+
+- id: business.hub
+  name: Innovation & startup hub
+  description: Technology hubs, incubators, accelerators and maker spaces for startups and entrepreneurs
+  attributes: [operator, brand]
+
+- id: business.event_space
+  name: Meeting & event space
+  description: Conference and convention centres, event venues and banquet halls for meetings and functions
+  osm: { amenity: events_venue }
+  attributes: [operator, brand, capacity]

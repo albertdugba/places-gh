@@ -7,6 +7,7 @@ import { logger } from 'hono/logger';
 import { requestId } from 'hono/request-id';
 import { secureHeaders } from 'hono/secure-headers';
 import { PUBLIC_API_URL } from './env';
+import { FAVICON_SVG } from './lib/brand';
 import { API_DESCRIPTION, API_TAG_GROUPS, API_TAGS } from './lib/docs';
 import { docsPage } from './lib/docs-route';
 import { errorBody } from './lib/errors';
@@ -75,6 +76,11 @@ function useDocs(app: Router) {
     'x-tagGroups': API_TAG_GROUPS,
   });
 
+  app.get('/favicon.svg', (c) => {
+    c.header('Content-Type', 'image/svg+xml');
+    c.header('Cache-Control', 'public, max-age=86400');
+    return c.body(FAVICON_SVG);
+  });
   app.get('/docs', docsPage());
   app.get('/', (c) => c.redirect('/docs'));
 }

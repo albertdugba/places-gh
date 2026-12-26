@@ -26,22 +26,25 @@ PlacesGH is an independent open-source project, not affiliated with or endorsed 
 
 Every list endpoint takes `near=lat,lng` (sort by distance), `q=` (typo-tolerant search) and `region=`, `district=`, `locality=` or `neighbourhood=`.
 
-| Endpoint                                                         | Its own filters                          |
-| ---------------------------------------------------------------- | ---------------------------------------- |
-| `/v1/schools`                                                    | `level`                                  |
-| `/v1/churches`, `/v1/mosques`                                    | `denomination`                           |
-| `/v1/banks`, `/v1/atms`, `/v1/forex-bureaus`, `/v1/mobile-money` | `bank`                                   |
-| `/v1/hospitals`                                                  | `ownership`, `emergency`                 |
-| `/v1/clinics`                                                    | `type`, `ownership`                      |
-| `/v1/pharmacies`                                                 | `type`                                   |
-| `/v1/emergency`                                                  | `type` (`police`, `fire`, `ambulance`)   |
-| `/v1/government`                                                 | `type`, `agency`                         |
-| `/v1/courts`                                                     | `level`                                  |
-| `/v1/tourism`, `/v1/markets`                                     | `type`                                   |
-| `/v1/telecom`                                                    | `network`                                |
-| `/v1/places`, `/v1/places/{id}`                                  | `category`                               |
-| `/v1/regions`, `/v1/districts`, `/v1/localities`                 | `region`, `type`                         |
-| `/v1/where?lat=&lng=`                                            | The region, district and town at a point |
+| Endpoint                                                         | Its own filters                                     |
+| ---------------------------------------------------------------- | --------------------------------------------------- |
+| `/v1/schools`                                                    | `level`                                             |
+| `/v1/churches`, `/v1/mosques`                                    | `denomination`                                      |
+| `/v1/banks`, `/v1/atms`, `/v1/forex-bureaus`, `/v1/mobile-money` | `bank`                                              |
+| `/v1/hospitals`                                                  | `ownership`, `emergency`                            |
+| `/v1/clinics`                                                    | `type`, `ownership`                                 |
+| `/v1/pharmacies`                                                 | `type`                                              |
+| `/v1/emergency`                                                  | `type` (`police`, `fire`, `ambulance`)              |
+| `/v1/government`                                                 | `type`, `agency`                                    |
+| `/v1/courts`                                                     | `level`                                             |
+| `/v1/accommodation`, `/v1/tourism`, `/v1/markets`                | `type`                                              |
+| `/v1/telecom`                                                    | `network`                                           |
+| `/v1/workspaces`                                                 | `type` (`coworking`, `hub`, `event_space`), `brand` |
+| `/v1/fuel-stations`                                              | `brand`                                             |
+| `/v1/libraries`, `/v1/toilets`                                   | None                                                |
+| `/v1/places`, `/v1/places/{id}`                                  | `category`                                          |
+| `/v1/regions`, `/v1/districts`, `/v1/localities`                 | `region`, `type`                                    |
+| `/v1/where?lat=&lng=`                                            | The region, district and town at a point            |
 
 ```bash
 curl "localhost:3000/v1/atms?near=5.6216,-0.1735&bank=ecobank"

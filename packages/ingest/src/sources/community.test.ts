@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { describe, test } from 'node:test';
+import { describe, test } from 'vitest';
 import { findDuplicates, parseCommunityFile } from './community';
 
 const place = (properties: Record<string, unknown>, coordinates = [-0.187, 5.6037]) => ({

@@ -4,5 +4,6 @@
 
 - id: transport.fuel_station
   name: Fuel station
+  description: Petrol and diesel filling stations
   osm: { amenity: fuel }
-  attributes: [brand]
+  attributes: [brand, operator]

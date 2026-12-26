@@ -7,20 +7,19 @@ Open data on **places in Ghana**: schools from crèche to university, churches a
 mosques, banks, savings & loans and microfinance companies, ATMs and forex bureaus,
 hospitals, clinics and pharmacies, police and
 fire stations, government offices and courts, hotels and tourist sites, network service
-centres, markets and malls, across all **16 regions**, **261 districts**
+centres, markets and malls, coworking spaces, innovation hubs and event venues, fuel
+stations, across all **16 regions**, **261 districts**
 and **9,000+ towns and neighbourhoods**.
+
+PlacesGH maps **places and institutions**, not infrastructure. Roads, bridges, dams and
+utility works are out of scope, so landmarks like the Akosombo Dam or Adomi Bridge won't
+appear here — though the hotels, schools and offices around them do.
 
 ## Try it
 
 \`\`\`bash
-# ATMs closest to Accra Mall
+# ATMs near Accra Mall
 curl "${PUBLIC_API_URL}/v1/atms?near=5.6216,-0.1735"
-
-# Nearest government or mission hospitals to Kumasi
-curl "${PUBLIC_API_URL}/v1/hospitals?near=6.6885,-1.6244&ownership=government,mission"
-
-# Nearest DVLA offices to central Accra
-curl "${PUBLIC_API_URL}/v1/government?agency=dvla&near=5.6037,-0.1870&radius=20000"
 
 # Senior high schools in Ho
 curl "${PUBLIC_API_URL}/v1/schools?level=shs&district=ho-municipal"
@@ -28,14 +27,35 @@ curl "${PUBLIC_API_URL}/v1/schools?level=shs&district=ho-municipal"
 # Methodist churches in Kumasi
 curl "${PUBLIC_API_URL}/v1/churches?denomination=methodist&district=kumasi-metropolitan"
 
-# Castles, forts and museums near Cape Coast
-curl "${PUBLIC_API_URL}/v1/tourism?type=heritage,museum&near=5.1053,-1.2466"
+# Coworking spaces in Accra
+curl "${PUBLIC_API_URL}/v1/workspaces?type=coworking&region=greater-accra"
 
-# Nearest MTN service centre
-curl "${PUBLIC_API_URL}/v1/telecom?network=mtn&near=5.6037,-0.1870"
-
-# Where is this point? (region, district, town, neighbourhood)
+# Where is this point?
 curl "${PUBLIC_API_URL}/v1/where?lat=5.6505&lng=-0.1862"
+\`\`\`
+
+## TypeScript SDK
+
+Prefer types to raw HTTP? The official **\`@placesgh/sdk\`** wraps every endpoint, and its
+types are generated from this same spec, so the client can't drift from the API.
+
+\`\`\`bash
+npm i @placesgh/sdk
+\`\`\`
+
+\`\`\`ts
+import { createClient } from '@placesgh/sdk';
+
+const placesgh = createClient(); // or createClient({ apiKey })
+
+// Coworking spaces and startup hubs in Accra
+const { data } = await placesgh.workspaces({ type: 'coworking,hub', region: 'greater-accra' });
+
+// Goil fuel stations near a point
+const { data: fuel } = await placesgh.fuelStations({ brand: 'goil', near: '5.6037,-0.1870' });
+
+// Korle Bu Teaching Hospital, with all its sources
+const place = await placesgh.places.get('gh_pl_2103yh019d6t');
 \`\`\`
 
 ## How every list works
@@ -111,12 +131,20 @@ export const API_TAGS = [
     description: 'District assemblies, ministries, state agencies (GRA, DVLA, NIA, Passport Office…), post offices, prisons.',
   },
   { name: 'Justice', description: 'Supreme Court, Court of Appeal, High, Circuit and District courts.' },
+  { name: 'Accommodation', description: 'Hotels, guest houses, lodges and resorts.' },
   {
     name: 'Tourism',
-    description: 'Hotels, guest houses, resorts, castles and forts, museums, national parks, waterfalls and beaches.',
+    description: 'Castles and forts, museums, national parks, waterfalls, beaches and other attractions.',
   },
   { name: 'Telecom', description: 'MTN, Telecel, AT and Glo service centres.' },
   { name: 'Markets and shopping', description: 'Markets, shopping malls and supermarkets.' },
+  {
+    name: 'Workspaces and venues',
+    description: 'Coworking spaces, innovation and startup hubs, and meeting and event spaces.',
+  },
+  { name: 'Fuel', description: 'Petrol and diesel filling stations, by brand.' },
+  { name: 'Libraries', description: 'Public, academic and community libraries.' },
+  { name: 'Public toilets', description: 'Public and paid toilets (the Ghanaian “W.C.”).' },
   {
     name: 'Search every place',
     description:
@@ -151,9 +179,14 @@ export const API_TAG_GROUPS = [
       'Emergency services',
       'Government',
       'Justice',
+      'Accommodation',
       'Tourism',
       'Telecom',
       'Markets and shopping',
+      'Workspaces and venues',
+      'Fuel',
+      'Libraries',
+      'Public toilets',
     ],
   },
   { name: 'Search', tags: ['Search every place'] },

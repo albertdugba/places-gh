@@ -1,10 +1,27 @@
 import { Scalar } from '@scalar/hono-api-reference';
 import type { Context } from 'hono';
-import { DOCS_CSS } from './docs-theme';
 
-// Scalar can only open every tag (defaultOpenAllTags) or none — there's no option
-// to open just the top-level groups. So open those once on load, client-side,
-// and leave the tags and endpoints under them collapsed.
+const SIDEBAR_CSS = `
+.t-doc__sidebar::before {
+  content: 'PlacesGH';
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 3.25rem;
+  padding: 0 1rem 0 2.75rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+  color: var(--scalar-color-1);
+  border-bottom: 1px solid var(--scalar-border-color);
+  background: url('/favicon.svg') no-repeat left 1rem center;
+  background-size: 1.35rem;
+}
+`;
+
+// Scalar can only open every tag (defaultOpenAllTags) or none — there's no option to open
+// just the top-level groups. So open those once on load, client-side, which keeps every
+// place type visible while the endpoints under each tag stay collapsed.
 const OPEN_TOP_GROUPS = `<script>
 (() => {
   let tries = 0;
@@ -28,14 +45,13 @@ const OPEN_TOP_GROUPS = `<script>
 const render = Scalar({
   url: '/openapi.json',
   pageTitle: 'PlacesGH API',
+  favicon: '/favicon.svg',
   hideModels: true,
   hideOpenInAiLinks: true,
   showDeveloperTools: 'never',
   defaultHttpClient: { targetKey: 'shell', clientKey: 'curl' },
-  theme: 'none',
-  darkMode: true,
-  withDefaultFonts: false,
-  customCss: DOCS_CSS,
+  theme: 'default',
+  customCss: SIDEBAR_CSS,
 });
 
 export const docsPage = () => async (c: Context) => {

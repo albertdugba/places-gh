@@ -19,6 +19,9 @@ const MAPILLARY_CATEGORIES = new Set([
   'tourism.beach',
   'tourism.resort',
   'tourism.viewpoint',
+  'business.coworking',
+  'business.hub',
+  'business.event_space',
 ]);
 
 type Candidate = {
@@ -57,6 +60,7 @@ async function main() {
           p.attributes ? 'wikidata'
           or p.attributes ? 'wikimedia_commons'
           or p.category like 'tourism.%'
+          or p.category like 'business.%'
         )
         ${categoryArg ? sql`and (p.category = ${categoryArg} or p.category like ${`${categoryArg}.%`})` : sql``}
       order by (p.attributes ? 'wikidata' or p.attributes ? 'wikimedia_commons') desc

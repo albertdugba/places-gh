@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { describe, test } from 'node:test';
+import { describe, test } from 'vitest';
 import { categoryOf, type Facility, kmFromTown, placeholderPoints, setAside, townName } from './moh-health-facilities';
 
 const facility = (town: string, lat: string, lng: string, type = 'Clinic'): Facility => ({
